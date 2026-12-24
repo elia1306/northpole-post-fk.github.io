@@ -126,7 +126,7 @@
   /* Flying Snowy Owl Courier (Hogwarts / North Pole Post!) */
   .owl-btn {
     position: fixed;
-    top: 90px;
+    top: 98px;
     left: -170px;
     z-index: 28;
     background: rgba(20, 28, 60, 0.6);
@@ -157,39 +157,46 @@
     100% { transform: translateX(calc(100vw + 220px)) translateY(0); }
   }
 
-  /* Floating Owl Post Toast Banner */
+  /* Floating Owl Post Toast Banner (docked cleanly near bottom while card is open, top in Sky View) */
   .owl-toast {
     position: fixed;
-    top: 86px;
+    bottom: 82px;
+    top: auto;
     left: 50%;
-    transform: translateX(-50%) translateY(-16px);
+    transform: translateX(-50%) translateY(14px);
     z-index: 45;
     width: min(88vw, 340px);
     background: linear-gradient(160deg, rgba(250, 245, 234, 0.97), rgba(242, 232, 212, 0.97));
     color: #2b2338;
     border: 2px solid #c5a059;
     border-radius: 16px;
-    padding: 11px 15px;
+    padding: 9px 14px;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 26px rgba(216, 180, 254, 0.45);
     text-align: center;
-    font-size: 13px;
-    line-height: 1.48;
+    font-size: 12.5px;
+    line-height: 1.45;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: opacity 0.28s ease, transform 0.28s ease;
   }
-  .owl-toast.show {
+  body.sky-mode .owl-toast {
+    top: 88px;
+    bottom: auto;
+    transform: translateX(-50%) translateY(-14px);
+  }
+  .owl-toast.show,
+  body.sky-mode .owl-toast.show {
     opacity: 1;
     pointer-events: auto;
     transform: translateX(-50%) translateY(0);
   }
   .owl-toast-title {
     font-size: 11px;
-    letter-spacing: 2px;
+    letter-spacing: 1.8px;
     text-transform: uppercase;
     color: #8b2635;
     font-weight: 700;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
 
   /* Minimized Sky Mode Pill */
@@ -220,7 +227,7 @@
   /* Constellation Star Hotspots (Clickable in Sky!) */
   .constellation-star {
     position: fixed;
-    z-index: 20;
+    z-index: 12;
     width: 38px;
     height: 38px;
     border-radius: 50%;
@@ -302,7 +309,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 62px 14px 76px;
+    padding: 86px 14px 82px;
     pointer-events: none;
   }
 
@@ -389,7 +396,7 @@
     display: none;
     width: 100%;
     max-width: 396px;
-    max-height: calc(100dvh - 142px);
+    max-height: calc(100dvh - 172px);
     overflow-y: auto;
     background: linear-gradient(165deg, rgba(251, 247, 239, 0.96), rgba(244, 235, 218, 0.96));
     color: #232a36;
@@ -415,10 +422,10 @@
   /* Clickable Wax Seal on Top-Right of Parchment */
   .wax-seal {
     position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 42px;
-    height: 42px;
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     border: 2px solid #e8c982;
     background: radial-gradient(circle at 35% 30%, #b93849, #7c1d2b);
@@ -437,17 +444,19 @@
 
   .card-badge {
     font-size: 10px;
-    letter-spacing: 2.3px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     color: #8a6f3b;
     margin-bottom: 4px;
+    padding: 0 36px;
   }
 
   .card-heading {
-    font-size: 24px;
+    font-size: 22px;
     color: #8b2635;
     margin-bottom: 2px;
     line-height: 1.2;
+    padding: 0 32px;
   }
 
   .card-subname {
@@ -643,8 +652,10 @@
     color: #f3e8ff;
     min-height: 38px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 2px;
     padding: 2px 4px;
   }
 
@@ -764,14 +775,11 @@
     overflow: visible;
     filter: drop-shadow(0 2px 3px rgba(30, 18, 52, 0.25));
   }
-  .tab-btn, .return-pill, .sparkle-btn, .secret-label {
+  .tab-btn, .sparkle-btn, .secret-label {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
-  }
-  .sparkle-btn {
-    display: inline-flex;
   }
   .p-slot, .i-ico, .spell-icon, .d-ico, .cauldron-emoji, .wax-seal, .ctrl-btn, .moon-btn {
     display: inline-flex;
@@ -794,11 +802,11 @@
 </button>
 
 <!-- CLICKABLE CONSTELLATION STARS IN SKY -->
-<button class="constellation-star" id="cStar0" style="top:17%; left:18%;" aria-label="Star 1">✦</button>
-<button class="constellation-star" id="cStar1" style="top:13%; left:44%;" aria-label="Star 2">✦</button>
-<button class="constellation-star" id="cStar2" style="top:20%; right:16%;" aria-label="Star 3">✦</button>
-<button class="constellation-star" id="cStar3" style="bottom:20%; left:14%;" aria-label="Star 4">✦</button>
-<button class="constellation-star" id="cStar4" style="bottom:19%; right:14%;" aria-label="Star 5">✦</button>
+<button class="constellation-star" id="cStar0" style="top:26%; left:14%;" aria-label="Star 1">✦</button>
+<button class="constellation-star" id="cStar1" style="top:23%; left:46%;" aria-label="Star 2">✦</button>
+<button class="constellation-star" id="cStar2" style="top:26%; right:14%;" aria-label="Star 3">✦</button>
+<button class="constellation-star" id="cStar3" style="bottom:23%; left:16%;" aria-label="Star 4">✦</button>
+<button class="constellation-star" id="cStar4" style="bottom:23%; right:16%;" aria-label="Star 5">✦</button>
 
 <!-- FLYING SNOWY OWL POST -->
 <button class="owl-btn" id="owlBtn" aria-label="Catch the Snowy Owl Post">
@@ -1684,6 +1692,7 @@
 
   function setSkyView(on) {
     if (!magicCard.classList.contains('show')) return;
+    document.body.classList.toggle('sky-mode', !!on);
     if (on) {
       magicCard.classList.add('minimized');
       returnPill.classList.add('show');
