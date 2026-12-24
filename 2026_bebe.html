@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🎅 給貝貝的 2026 聖誕小勇士魔法 ⚡</title>
+<meta name="description" content="聖誕老公公送給貝貝的 2026 北極星光魔法球與閃電小勇士互動樂園！">
+<title>🎅 給貝貝的 2026 聖誕小勇士魔法樂園 ⚡</title>
 <style>
   * {
     box-sizing: border-box;
@@ -15,11 +16,13 @@
   html, body {
     width: 100%;
     height: 100%;
+    min-height: 100dvh;
     overflow: hidden;
     font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
-    background: radial-gradient(ellipse at 50% 18%, #1e3568 0%, #0e1a3a 55%, #060b1c 100%);
+    background: radial-gradient(ellipse at 50% 16%, #1f3b77 0%, #0f1d42 56%, #070d21 100%);
     color: #fffaf0;
     user-select: none;
+    touch-action: manipulation;
   }
 
   #sky-canvas {
@@ -31,25 +34,113 @@
     pointer-events: none;
   }
 
-  /* Glowing Moon */
-  .moon {
+  /* ==================== CLICKABLE SKY HOTSPOTS ==================== */
+  .moon-btn {
     position: fixed;
-    top: 5%;
-    right: 8%;
-    width: 66px;
-    height: 66px;
+    top: 14px;
+    left: 16px;
+    width: 68px;
+    height: 68px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fffce8 0%, #ffe082 60%, #f59e0b 100%);
-    box-shadow: 0 0 32px rgba(255, 224, 130, 0.55), 0 0 70px rgba(255, 224, 130, 0.25);
-    z-index: 1;
+    border: none;
+    background: radial-gradient(circle at 35% 35%, #fffef0 0%, #ffe082 58%, #f59e0b 100%);
+    box-shadow: 0 0 32px rgba(255, 224, 130, 0.65), 0 0 68px rgba(255, 224, 130, 0.28);
+    z-index: 25;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: gentleBob 3.5s ease-in-out infinite;
+  }
+  .moon-btn:active {
+    transform: scale(0.86) rotate(-12deg);
+  }
+  .moon-hat {
+    position: absolute;
+    top: -15px;
+    right: -6px;
+    font-size: 26px;
+    transform: rotate(18deg);
     pointer-events: none;
+    display: none;
+  }
+  .moon-hat.show {
+    display: block;
+  }
+
+  /* Flying Santa Sleigh across the sky */
+  .sleigh-btn {
+    position: fixed;
+    top: 90px;
+    left: -180px;
+    z-index: 28;
+    background: rgba(15, 29, 66, 0.45);
+    border: 1.5px solid rgba(253, 224, 71, 0.55);
+    border-radius: 999px;
+    padding: 5px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 24px;
+    box-shadow: 0 0 22px rgba(253, 224, 71, 0.4);
+    backdrop-filter: blur(4px);
+    transition: transform 0.15s ease;
+    pointer-events: auto;
+  }
+  .sleigh-btn.flying {
+    animation: sleighFly 11s linear forwards;
+  }
+  .sleigh-btn:active {
+    transform: scale(0.9);
+  }
+  .sleigh-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: #fef08a;
+    white-space: nowrap;
+  }
+
+  @keyframes sleighFly {
+    0% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(32vw) translateY(-10px); }
+    50% { transform: translateX(65vw) translateY(6px); }
+    75% { transform: translateX(98vw) translateY(-8px); }
+    100% { transform: translateX(calc(100vw + 240px)) translateY(0); }
+  }
+
+  /* Falling Parachute Gift Boxes */
+  .sky-gift {
+    position: fixed;
+    z-index: 35;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid #fde047;
+    background: radial-gradient(circle, rgba(220, 38, 38, 0.92), rgba(153, 27, 27, 0.92));
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 20px rgba(253, 224, 71, 0.65);
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    animation: giftSway 1.6s ease-in-out infinite alternate;
+  }
+  .sky-gift:active {
+    transform: scale(1.25);
+  }
+  @keyframes giftSway {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(10deg); }
   }
 
   /* Top controls */
   .top-controls {
     position: fixed;
-    top: 12px;
-    right: 12px;
+    top: 14px;
+    right: 14px;
     z-index: 40;
     display: flex;
     gap: 8px;
@@ -59,8 +150,8 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    border: 1.5px solid rgba(255, 224, 130, 0.55);
-    background: rgba(14, 26, 58, 0.72);
+    border: 1.5px solid rgba(255, 224, 130, 0.6);
+    background: rgba(14, 26, 58, 0.78);
     color: #ffe082;
     font-size: 20px;
     display: flex;
@@ -71,59 +162,134 @@
     transition: transform 0.15s ease, background 0.2s ease;
   }
   .ctrl-btn:active {
-    transform: scale(0.9);
+    transform: scale(0.88);
+  }
+  .ctrl-btn.active-sky {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #fff;
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.75);
   }
 
-  /* Main stage */
+  /* ==================== INTERACTIVE SNOWBANK FOOTER ==================== */
+  .snowbank {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 76px;
+    z-index: 22;
+    background: radial-gradient(ellipse at 50% 100%, rgba(226, 232, 240, 0.26) 0%, rgba(148, 163, 184, 0.12) 55%, transparent 80%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 0 10px 8px;
+    pointer-events: none;
+  }
+
+  .snow-spot {
+    pointer-events: auto;
+    background: rgba(15, 29, 66, 0.62);
+    border: 1.5px solid rgba(253, 224, 71, 0.45);
+    border-radius: 18px;
+    padding: 5px 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
+    min-width: 68px;
+    position: relative;
+  }
+  .snow-spot:active {
+    transform: scale(0.88);
+  }
+  .snow-spot.bounce {
+    animation: spotBounce 0.55s ease;
+  }
+  .snow-spot .spot-emoji {
+    font-size: 27px;
+    line-height: 1.05;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.4));
+  }
+  .snow-spot .spot-lbl {
+    font-size: 11px;
+    font-weight: 800;
+    color: #fef08a;
+    margin-top: 2px;
+  }
+  .peek-pop {
+    position: absolute;
+    top: -30px;
+    font-size: 26px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(10px) scale(0.6);
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .peek-pop.show {
+    opacity: 1;
+    transform: translateY(0) scale(1.1);
+  }
+
+  @keyframes spotBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-16px) scale(1.14) rotate(5deg); }
+    70% { transform: translateY(-4px) scale(0.96) rotate(-4deg); }
+  }
+
+  /* ==================== MAIN STAGE ==================== */
   .stage {
     position: relative;
-    z-index: 10;
+    z-index: 15;
     width: 100%;
     height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 64px 12px 82px;
+    pointer-events: none;
   }
 
   /* ==================== INTRO SCREEN ==================== */
   .intro-box {
     text-align: center;
-    max-width: 360px;
+    max-width: 356px;
     animation: fadeInUp 0.8s ease forwards;
+    pointer-events: auto;
   }
 
   .north-pole-tag {
     display: inline-block;
     font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
     color: #ffe082;
-    border: 1.5px solid rgba(255, 224, 130, 0.45);
-    padding: 6px 16px;
+    border: 1.5px solid rgba(255, 224, 130, 0.5);
+    padding: 5px 15px;
     border-radius: 999px;
-    background: rgba(18, 32, 72, 0.65);
-    margin-bottom: 16px;
+    background: rgba(18, 32, 72, 0.72);
+    margin-bottom: 12px;
   }
 
   .intro-title {
-    font-size: 30px;
-    font-weight: 800;
-    line-height: 1.3;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.28;
     color: #ffe082;
     text-shadow: 0 3px 16px rgba(251, 191, 36, 0.5);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   .intro-sub {
-    font-size: 15px;
+    font-size: 14.5px;
     color: #dbeafe;
-    margin-bottom: 28px;
+    margin-bottom: 20px;
     line-height: 1.5;
   }
 
-  /* Original Christmas Star-Magic Orb Button */
   .orb-btn {
     position: relative;
     display: inline-flex;
@@ -137,182 +303,255 @@
   }
 
   .magic-orb-wrap {
-    width: 154px;
-    height: 154px;
+    width: 144px;
+    height: 144px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle, rgba(251, 191, 36, 0.35) 0%, rgba(239, 68, 68, 0.15) 55%, transparent 75%);
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.38) 0%, rgba(239, 68, 68, 0.16) 55%, transparent 75%);
     animation: orbFloat 2.4s ease-in-out infinite;
     transition: transform 0.2s ease;
   }
-
   .orb-btn:active .magic-orb-wrap {
     transform: scale(0.9);
   }
-
   .orb-wiggle {
     animation: orbShake 0.55s ease-in-out;
   }
 
   .tap-pill {
-    margin-top: 18px;
-    font-size: 18px;
-    font-weight: 800;
+    margin-top: 14px;
+    font-size: 17px;
+    font-weight: 900;
     letter-spacing: 1px;
     color: #fff;
     background: linear-gradient(135deg, #dc2626, #b91c1c);
     border: 2px solid #fde047;
-    padding: 12px 28px;
+    padding: 11px 26px;
     border-radius: 999px;
     box-shadow: 0 8px 24px rgba(220, 38, 38, 0.5), 0 0 18px rgba(253, 224, 71, 0.35);
     animation: pulseGlow 1.8s ease-in-out infinite;
   }
 
-  /* ==================== INTERACTIVE PLAYGROUND ==================== */
+  /* Minimized Sky Mode Banner */
+  .sky-mode-pill {
+    display: none;
+    position: fixed;
+    bottom: 88px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 32;
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.92), rgba(185, 28, 28, 0.92));
+    border: 2px solid #fde047;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 900;
+    padding: 9px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(253, 224, 71, 0.5);
+    white-space: nowrap;
+  }
+  .sky-mode-pill.show {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    animation: fadeInUp 0.35s ease forwards;
+  }
+
+  /* ==================== INTERACTIVE PLAYGROUND CARD ==================== */
   .play-card {
     display: none;
     width: 100%;
-    max-width: 400px;
-    max-height: 92vh;
+    max-width: 405px;
+    max-height: calc(100dvh - 150px);
     overflow-y: auto;
-    background: linear-gradient(170deg, rgba(22, 37, 82, 0.88), rgba(12, 22, 52, 0.92));
-    border: 2px solid rgba(253, 224, 71, 0.65);
-    border-radius: 26px;
-    padding: 18px 16px 16px;
+    background: linear-gradient(170deg, rgba(20, 35, 78, 0.88), rgba(11, 20, 48, 0.93));
+    border: 2px solid rgba(253, 224, 71, 0.68);
+    border-radius: 24px;
+    padding: 13px 14px 13px;
     box-shadow:
-      0 20px 50px rgba(0, 0, 0, 0.55),
-      0 0 36px rgba(251, 191, 36, 0.25);
+      0 18px 44px rgba(0, 0, 0, 0.58),
+      0 0 32px rgba(251, 191, 36, 0.24);
     text-align: center;
     position: relative;
     backdrop-filter: blur(10px);
+    pointer-events: auto;
   }
-
   .play-card.show {
     display: block;
-    animation: cardPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: cardPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .play-card.minimized {
+    display: none !important;
   }
 
   .card-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 8px;
+    gap: 6px;
+    margin-bottom: 6px;
   }
 
   .santa-pill {
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 12.5px;
+    font-weight: 800;
     color: #fef08a;
-    background: rgba(220, 38, 38, 0.8);
-    border: 1px solid rgba(254, 240, 138, 0.6);
-    padding: 5px 12px;
+    background: rgba(220, 38, 38, 0.85);
+    border: 1px solid rgba(254, 240, 138, 0.65);
+    padding: 4px 11px;
     border-radius: 999px;
+    cursor: pointer;
   }
 
   .star-meter {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     background: rgba(255, 255, 255, 0.1);
-    padding: 5px 10px;
+    padding: 4px 9px;
     border-radius: 999px;
-    border: 1px solid rgba(253, 224, 71, 0.35);
+    border: 1px solid rgba(253, 224, 71, 0.4);
   }
 
   .meter-star {
-    font-size: 20px;
+    font-size: 18px;
     filter: grayscale(1) opacity(0.35);
     transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
   }
-
   .meter-star.lit {
     filter: grayscale(0) opacity(1) drop-shadow(0 0 6px #fde047);
-    transform: scale(1.2);
+    transform: scale(1.18);
   }
 
-  /* Sprite Stage */
+  /* ==================== BUDDY STAGE & BODY HOTSPOTS ==================== */
+  .buddy-view {
+    display: block;
+  }
+  .buddy-view.hidden {
+    display: none;
+  }
+
   .sprite-stage {
     position: relative;
-    width: 196px;
-    height: 176px;
-    margin: 6px auto 8px;
+    width: 176px;
+    height: 154px;
+    margin: 2px auto 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
   }
 
   .aura-ring {
     position: absolute;
-    width: 158px;
-    height: 158px;
+    width: 148px;
+    height: 148px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(253, 224, 71, 0.28) 0%, rgba(56, 189, 248, 0.08) 60%, transparent 75%);
-    transition: all 0.5s ease;
+    transition: all 0.45s ease;
+    pointer-events: none;
   }
-
   .aura-ring.calm {
-    background: radial-gradient(circle, rgba(96, 165, 250, 0.45) 0%, rgba(253, 224, 71, 0.22) 60%, transparent 78%);
-    animation: breatheRing 3.6s ease-in-out infinite;
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.5) 0%, rgba(253, 224, 71, 0.22) 60%, transparent 78%);
+    animation: breatheRing 3.4s ease-in-out infinite;
   }
-
   .aura-ring.love {
-    background: radial-gradient(circle, rgba(244, 114, 182, 0.45) 0%, rgba(253, 224, 71, 0.25) 60%, transparent 78%);
+    background: radial-gradient(circle, rgba(244, 114, 182, 0.5) 0%, rgba(253, 224, 71, 0.25) 60%, transparent 78%);
   }
-
   .aura-ring.super {
-    background: radial-gradient(circle, rgba(253, 224, 71, 0.55) 0%, rgba(251, 146, 60, 0.28) 58%, transparent 78%);
-    box-shadow: 0 0 40px rgba(253, 224, 71, 0.45);
+    background: radial-gradient(circle, rgba(253, 224, 71, 0.6) 0%, rgba(251, 146, 60, 0.3) 58%, transparent 78%);
+    box-shadow: 0 0 38px rgba(253, 224, 71, 0.45);
   }
 
   .sprite-svg {
     position: relative;
     z-index: 2;
-    width: 160px;
-    height: 160px;
+    width: 152px;
+    height: 152px;
     animation: spriteBob 2.2s ease-in-out infinite;
-    transition: transform 0.25s ease;
+    overflow: visible;
   }
-
   .sprite-svg.jump {
-    animation: spriteJump 0.6s ease;
+    animation: spriteJump 0.55s ease;
+  }
+  .sprite-svg.wiggle {
+    animation: orbShake 0.5s ease;
+  }
+  .sprite-svg.breathe {
+    animation: spriteBreathe 3.2s ease-in-out;
   }
 
-  .sprite-svg.breathe {
-    animation: spriteBreathe 3.6s ease-in-out;
+  .body-hit {
+    cursor: pointer;
+    transition: filter 0.15s ease;
+  }
+  .body-hit:active {
+    filter: brightness(1.22);
+  }
+
+  /* Dress-up chips bar */
+  .dress-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 2px 0 8px;
+    flex-wrap: nowrap;
+  }
+  .dress-chip {
+    width: 36px;
+    height: 34px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(253, 224, 71, 0.42);
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .dress-chip.active {
+    background: rgba(250, 204, 21, 0.32);
+    border-color: #fde047;
+    transform: scale(1.1);
+    box-shadow: 0 0 12px rgba(253, 224, 71, 0.45);
+  }
+  .dress-chip.locked {
+    opacity: 0.45;
+    filter: grayscale(0.7);
   }
 
   /* Visual status bubble */
   .bubble-box {
     background: rgba(255, 255, 255, 0.12);
-    border: 1.5px solid rgba(253, 224, 71, 0.4);
-    border-radius: 16px;
-    padding: 10px 14px;
-    margin: 6px 0 14px;
-    min-height: 58px;
+    border: 1.5px solid rgba(253, 224, 71, 0.42);
+    border-radius: 15px;
+    padding: 8px 12px;
+    margin: 4px 0 10px;
+    min-height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.45;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
     color: #fef9c3;
   }
-
   .bubble-icon {
-    font-size: 28px;
+    font-size: 25px;
     flex-shrink: 0;
   }
 
-  /* 3 Big Picture Action Buttons */
+  /* 3 Big Mini-Game Launch Buttons */
   .action-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 10px;
   }
 
   .action-btn {
@@ -320,10 +559,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    padding: 12px 6px;
-    border-radius: 18px;
-    border: 2px solid rgba(255, 255, 255, 0.28);
+    gap: 4px;
+    padding: 10px 4px;
+    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.32);
     color: #fff;
     font-family: inherit;
     font-weight: 800;
@@ -331,66 +570,209 @@
     transition: transform 0.14s ease, box-shadow 0.2s ease;
     position: relative;
   }
-
   .action-btn:active {
     transform: scale(0.92);
   }
-
   .action-btn .big-emoji {
-    font-size: 34px;
+    font-size: 30px;
     line-height: 1;
-    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3));
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3));
   }
-
   .action-btn .btn-label {
-    font-size: 13px;
-    letter-spacing: 0.5px;
+    font-size: 12.5px;
+    letter-spacing: 0.3px;
   }
-
+  .action-btn .play-badge {
+    font-size: 10px;
+    background: rgba(0, 0, 0, 0.28);
+    padding: 1px 7px;
+    border-radius: 999px;
+    color: #fef08a;
+  }
   .action-btn.done::after {
     content: "⭐";
     position: absolute;
-    top: -7px;
+    top: -8px;
     right: -5px;
     font-size: 18px;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
   }
 
   .btn-brake {
     background: linear-gradient(145deg, #2563eb, #1d4ed8);
     border-color: #93c5fd;
-    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.4);
   }
-
   .btn-hug {
     background: linear-gradient(145deg, #ec4899, #be185d);
     border-color: #fbcfe8;
-    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.4);
+    box-shadow: 0 5px 14px rgba(236, 72, 153, 0.4);
   }
-
   .btn-spark {
     background: linear-gradient(145deg, #f59e0b, #d97706);
     border-color: #fef08a;
-    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.45);
+    box-shadow: 0 5px 14px rgba(245, 158, 11, 0.45);
+  }
+
+  /* ==================== MINI-GAME ARENA ==================== */
+  .minigame-panel {
+    display: none;
+    background: rgba(8, 16, 40, 0.78);
+    border: 2px solid rgba(253, 224, 71, 0.6);
+    border-radius: 20px;
+    padding: 10px;
+    margin: 4px 0 8px;
+  }
+  .minigame-panel.show {
+    display: block;
+    animation: fadeIn 0.25s ease forwards;
+  }
+
+  .mg-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .mg-title {
+    font-size: 14px;
+    font-weight: 900;
+    color: #fef08a;
+    text-align: left;
+  }
+  .mg-back {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mg-progress {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .mg-slot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1.5px dashed rgba(253, 224, 71, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+  }
+  .mg-slot.filled {
+    background: rgba(250, 204, 21, 0.32);
+    border-style: solid;
+    border-color: #fde047;
+    transform: scale(1.14);
+  }
+
+  .mg-arena {
+    position: relative;
+    width: 100%;
+    height: 205px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, rgba(30, 58, 138, 0.65), rgba(10, 18, 44, 0.9));
+    border: 1px solid rgba(147, 197, 253, 0.28);
+  }
+
+  /* Clickable targets inside Mini-Game Arena */
+  .mg-target {
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 31px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+    transition: transform 0.15s ease;
+    user-select: none;
+  }
+  .mg-target:active {
+    transform: scale(0.84);
+  }
+  .mg-target.puff {
+    background: radial-gradient(circle at 35% 30%, #fca5a5, #ef4444 65%, #b91c1c);
+    border-color: #fecaca;
+  }
+  .mg-target.cooled {
+    background: radial-gradient(circle at 35% 30%, #e0f2fe, #38bdf8 65%, #0284c7);
+    border-color: #bae6fd;
+    pointer-events: none;
+    animation: popOut 0.65s ease forwards;
+  }
+  .mg-target.treat {
+    background: radial-gradient(circle at 35% 30%, #fce7f3, #f472b6 70%, #db2777);
+    border-color: #fbcfe8;
+  }
+  .mg-target.star-orb {
+    background: radial-gradient(circle at 35% 30%, #fef9c3, #facc15 65%, #d97706);
+    border-color: #fff;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.8);
+  }
+
+  /* Center Plushie Buddy inside Game 2 */
+  .plushie-center {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    background: rgba(244, 114, 182, 0.22);
+    border: 2px solid rgba(251, 207, 232, 0.65);
+    border-radius: 22px;
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 36px;
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(244, 114, 182, 0.35);
+  }
+  .plushie-center.happy-hop {
+    animation: plushieHop 0.45s ease;
+  }
+  @keyframes plushieHop {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    45% { transform: translateX(-50%) translateY(-14px) scale(1.15); }
+  }
+  @keyframes popOut {
+    0% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1.55) translateY(-22px); opacity: 0; }
   }
 
   /* Bottom Voice / Medal Bar */
   .bottom-actions {
     display: flex;
-    gap: 8px;
+    gap: 7px;
     justify-content: center;
   }
 
   .voice-replay-btn {
     flex: 1;
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.13);
     border: 1.5px solid rgba(253, 224, 71, 0.55);
     color: #fef08a;
-    padding: 10px 12px;
+    padding: 9px 10px;
     border-radius: 999px;
     font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 800;
     cursor: pointer;
     transition: transform 0.15s ease;
   }
@@ -400,14 +782,14 @@
 
   .medal-btn {
     display: none;
-    flex: 1.2;
+    flex: 1.15;
     background: linear-gradient(135deg, #facc15, #f59e0b);
     border: 2px solid #fff;
     color: #451a03;
-    padding: 10px 12px;
+    padding: 9px 10px;
     border-radius: 999px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 900;
     cursor: pointer;
     box-shadow: 0 0 22px rgba(250, 204, 21, 0.7);
@@ -422,14 +804,13 @@
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 50;
-    background: rgba(6, 11, 28, 0.82);
+    z-index: 60;
+    background: rgba(6, 11, 28, 0.84);
     backdrop-filter: blur(8px);
     align-items: center;
     justify-content: center;
     padding: 20px;
   }
-
   .medal-overlay.show {
     display: flex;
     animation: fadeIn 0.35s ease forwards;
@@ -437,36 +818,46 @@
 
   .medal-modal {
     width: 100%;
-    max-width: 340px;
+    max-width: 342px;
     background: linear-gradient(160deg, #fffbeb, #fef3c7);
     color: #451a03;
     border: 3px solid #f59e0b;
     border-radius: 26px;
-    padding: 24px 20px;
+    padding: 22px 18px;
     text-align: center;
     box-shadow: 0 20px 55px rgba(0, 0, 0, 0.6), 0 0 45px rgba(250, 204, 21, 0.55);
     animation: cardPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .medal-emblem {
-    width: 120px;
-    height: 120px;
-    margin: 0 auto 12px;
+    width: 122px;
+    height: 122px;
+    margin: 0 auto 10px;
+    cursor: pointer;
     animation: orbFloat 2.2s ease-in-out infinite;
+    transition: transform 0.4s ease;
+  }
+  .medal-emblem.spin {
+    animation: spinOnce 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes spinOnce {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.18); }
+    100% { transform: rotate(360deg) scale(1); }
   }
 
   .medal-title {
-    font-size: 24px;
+    font-size: 23px;
     font-weight: 900;
     color: #b91c1c;
     margin-bottom: 6px;
   }
 
   .medal-sub {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     color: #92400e;
-    margin-bottom: 16px;
+    margin-bottom: 15px;
     line-height: 1.5;
   }
 
@@ -474,49 +865,41 @@
     background: linear-gradient(135deg, #dc2626, #b91c1c);
     color: #fff;
     border: 2px solid #fde047;
-    padding: 11px 28px;
+    padding: 11px 26px;
     border-radius: 999px;
     font-family: inherit;
     font-size: 16px;
-    font-weight: 800;
+    font-weight: 900;
     cursor: pointer;
   }
 
-  .bottom-hint {
-    margin-top: 10px;
-    font-size: 12px;
-    color: rgba(254, 240, 138, 0.8);
-    text-align: center;
-    opacity: 0;
-    transition: opacity 0.6s ease;
-  }
-  .bottom-hint.visible {
-    opacity: 1;
-  }
-
   /* Animations */
+  @keyframes gentleBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+  }
   @keyframes fadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
   }
   @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(18px); }
+    from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes cardPop {
-    from { opacity: 0; transform: scale(0.84) translateY(16px); }
+    from { opacity: 0; transform: scale(0.86) translateY(14px); }
     to { opacity: 1; transform: scale(1) translateY(0); }
   }
   @keyframes orbFloat {
     0%, 100% { transform: translateY(0px) scale(1); }
-    50% { transform: translateY(-8px) scale(1.04); }
+    50% { transform: translateY(-7px) scale(1.04); }
   }
   @keyframes orbShake {
     0%, 100% { transform: rotate(0deg) scale(1); }
-    20% { transform: rotate(-16deg) scale(1.08); }
-    45% { transform: rotate(16deg) scale(1.1); }
-    70% { transform: rotate(-10deg) scale(1.06); }
-    85% { transform: rotate(8deg) scale(1.02); }
+    20% { transform: rotate(-14deg) scale(1.07); }
+    45% { transform: rotate(14deg) scale(1.09); }
+    70% { transform: rotate(-9deg) scale(1.05); }
+    85% { transform: rotate(7deg) scale(1.02); }
   }
   @keyframes pulseGlow {
     0%, 100% { transform: scale(1); }
@@ -524,18 +907,17 @@
   }
   @keyframes spriteBob {
     0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-7px); }
+    50% { transform: translateY(-6px); }
   }
   @keyframes spriteJump {
     0% { transform: translateY(0) scale(1); }
-    35% { transform: translateY(-24px) scale(1.1); }
-    65% { transform: translateY(-6px) scale(0.96); }
+    35% { transform: translateY(-22px) scale(1.1); }
+    65% { transform: translateY(-5px) scale(0.96); }
     100% { transform: translateY(0) scale(1); }
   }
   @keyframes spriteBreathe {
     0%, 100% { transform: scale(1); }
-    45% { transform: scale(1.14); }
-    55% { transform: scale(1.14); }
+    45%, 55% { transform: scale(1.13); }
   }
   @keyframes breatheRing {
     0%, 100% { transform: scale(0.92); opacity: 0.7; }
@@ -546,24 +928,41 @@
 <body>
 
 <canvas id="sky-canvas"></canvas>
-<div class="moon"></div>
 
+<!-- CLICKABLE MOON -->
+<button class="moon-btn" id="moonBtn" aria-label="點點月亮有驚喜" title="點點月亮！">
+  <span id="moonFace">🌝</span>
+  <span class="moon-hat" id="moonHat">🎅</span>
+</button>
+
+<!-- FLYING SANTA SLEIGH -->
+<button class="sleigh-btn" id="sleighBtn" aria-label="點聖誕老公公領禮物">
+  <span>🦌🛷🎅</span>
+  <span class="sleigh-tag">點我掉禮物！🎁</span>
+</button>
+
+<!-- TOP CONTROLS -->
 <div class="top-controls">
+  <button class="ctrl-btn" id="skyModeBtn" aria-label="全景夜空遊樂場" title="看夜空放煙火" style="display:none;">🔭</button>
   <button class="ctrl-btn" id="voiceBtn" aria-label="語音開關" title="語音開關">🗣️</button>
   <button class="ctrl-btn" id="soundBtn" aria-label="音樂開關" title="音樂開關">🔇</button>
 </div>
 
-<main class="stage">
+<!-- MINIMIZED SKY PLAYGROUND PILL -->
+<button class="sky-mode-pill" id="returnCardBtn">
+  <span>⚡ 叫小精靈回來玩遊戲！</span>
+</button>
+
+<main class="stage" id="mainStage">
   <!-- INTRO SCREEN -->
   <section class="intro-box" id="introBox">
     <div class="north-pole-tag">🎅 NORTH POLE • 2026 🎄</div>
-    <h1 class="intro-title">貝貝的聖誕魔法球 ✨</h1>
-    <p class="intro-sub">點一下發光的魔法球，召喚你的聖誕小勇士夥伴！</p>
+    <h1 class="intro-title">貝貝的聖誕魔法樂園 ✨</h1>
+    <p class="intro-sub">點點發光的魔法球召喚小勇士夥伴！<br>月亮、聖誕樹、雪人跟聖誕襪也都藏了驚喜喔！</p>
 
     <button class="orb-btn" id="openBtn" aria-label="打開聖誕魔法球">
       <div class="magic-orb-wrap" id="orbWrap">
-        <!-- Original Red-White-Gold Christmas Star Magic Orb (Copyright-Free) -->
-        <svg width="132" height="132" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <svg width="128" height="128" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <radialGradient id="topRed" cx="35%" cy="28%" r="70%">
               <stop offset="0%" stop-color="#ff6b6b"/>
@@ -581,17 +980,11 @@
               <stop offset="100%" stop-color="#fde047"/>
             </linearGradient>
           </defs>
-          <!-- Outer glow -->
-          <circle cx="70" cy="70" r="62" fill="none" stroke="#fde047" stroke-width="2.5" opacity="0.7"/>
-          <!-- Top half (Christmas Red) -->
+          <circle cx="70" cy="70" r="62" fill="none" stroke="#fde047" stroke-width="2.5" opacity="0.75"/>
           <path d="M 12 70 A 58 58 0 0 1 128 70 Z" fill="url(#topRed)"/>
-          <!-- Bottom half (Snowy White) -->
           <path d="M 12 70 A 58 58 0 0 0 128 70 Z" fill="url(#botWhite)"/>
-          <!-- Golden Christmas ribbon band -->
           <rect x="11" y="64" width="118" height="12" rx="4" fill="url(#goldRing)" stroke="#78350f" stroke-width="1.5"/>
-          <!-- Highlight shine -->
           <ellipse cx="47" cy="40" rx="16" ry="9" transform="rotate(-28 47 40)" fill="rgba(255,255,255,0.42)"/>
-          <!-- Center Star Clasp -->
           <circle cx="70" cy="70" r="20" fill="#fffbeb" stroke="url(#goldRing)" stroke-width="4.5"/>
           <polygon points="70,56 74,65 84,66 76.5,72.5 78.5,82 70,77 61.5,82 63.5,72.5 56,66 66,65" fill="#f59e0b"/>
         </svg>
@@ -600,10 +993,10 @@
     </button>
   </section>
 
-  <!-- INTERACTIVE PLAYGROUND -->
+  <!-- INTERACTIVE PLAYGROUND CARD -->
   <section class="play-card" id="playCard">
     <div class="card-header">
-      <span class="santa-pill">🎅 聖誕老公公給貝貝</span>
+      <button class="santa-pill" id="santaHeaderBtn" title="聽聖誕老公公鼓勵">🎅 聖誕老公公給貝貝</button>
       <div class="star-meter" aria-label="小勇士星星能量">
         <span class="meter-star" id="star1">⭐</span>
         <span class="meter-star" id="star2">⭐</span>
@@ -611,141 +1004,221 @@
       </div>
     </div>
 
-    <!-- Original Christmas Star-Spark Sprite (Copyright-Free Fox-Dragon Buddy) -->
-    <div class="sprite-stage" id="spriteStage" title="點我摸摸頭！">
-      <div class="aura-ring" id="auraRing"></div>
-      <svg class="sprite-svg" id="spriteSvg" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="bodyGold" cx="42%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#fef08a"/>
-            <stop offset="65%" stop-color="#facc15"/>
-            <stop offset="100%" stop-color="#ea580c"/>
-          </radialGradient>
-          <linearGradient id="santaHat" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ef4444"/>
-            <stop offset="100%" stop-color="#b91c1c"/>
-          </linearGradient>
-        </defs>
+    <!-- MAIN BUDDY + DRESS UP + 3 MINI-GAME LAUNCHERS -->
+    <div class="buddy-view" id="buddyView">
+      <div class="sprite-stage" id="spriteStage">
+        <div class="aura-ring" id="auraRing"></div>
+        <svg class="sprite-svg" id="spriteSvg" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bodyGold" cx="42%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="65%" stop-color="#facc15"/>
+              <stop offset="100%" stop-color="#ea580c"/>
+            </radialGradient>
+            <linearGradient id="santaHatGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ef4444"/>
+              <stop offset="100%" stop-color="#b91c1c"/>
+            </linearGradient>
+          </defs>
 
-        <!-- Glowing Star-Spark Tail -->
-        <path d="M 122 126 Q 152 114 148 86 Q 145 72 158 64" fill="none" stroke="#f59e0b" stroke-width="11" stroke-linecap="round"/>
-        <path d="M 122 126 Q 152 114 148 86 Q 145 72 158 64" fill="none" stroke="#fef08a" stroke-width="5" stroke-linecap="round"/>
-        <polygon points="158,50 162,60 172,61 164,67 166,77 158,72 150,77 152,67 144,61 154,60" fill="#fde047" stroke="#f59e0b" stroke-width="1.2"/>
+          <!-- HOTSPOT 1: Glowing Star-Spark Tail -->
+          <g id="hitTail" class="body-hit">
+            <path d="M 122 126 Q 154 114 148 86 Q 145 72 158 64" fill="none" stroke="transparent" stroke-width="24" stroke-linecap="round"/>
+            <path d="M 122 126 Q 152 114 148 86 Q 145 72 158 64" fill="none" stroke="#f59e0b" stroke-width="11" stroke-linecap="round"/>
+            <path d="M 122 126 Q 152 114 148 86 Q 145 72 158 64" fill="none" stroke="#fef08a" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="158,48 163,59 174,60 165,67 167,78 158,72 149,78 151,67 142,60 153,59" fill="#fde047" stroke="#f59e0b" stroke-width="1.4"/>
+          </g>
 
-        <!-- Cute Fluffy Ears -->
-        <path d="M 56 76 L 34 38 L 76 62 Z" fill="url(#bodyGold)" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M 55 70 L 42 46 L 69 62 Z" fill="#fef9c3"/>
-        <path d="M 124 76 L 146 38 L 104 62 Z" fill="url(#bodyGold)" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M 125 70 L 138 46 L 111 62 Z" fill="#fef9c3"/>
+          <!-- HOTSPOT 2: Left & Right Fluffy Ears -->
+          <g id="hitEars" class="body-hit">
+            <path d="M 56 76 L 32 36 L 76 62 Z" fill="url(#bodyGold)" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M 55 70 L 41 45 L 69 62 Z" fill="#fef9c3"/>
+            <path d="M 124 76 L 148 36 L 104 62 Z" fill="url(#bodyGold)" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M 125 70 L 139 45 L 111 62 Z" fill="#fef9c3"/>
+          </g>
 
-        <!-- Round Chubby Body -->
-        <ellipse cx="90" cy="128" rx="38" ry="30" fill="url(#bodyGold)" stroke="#d97706" stroke-width="2"/>
-        <!-- Cream Belly -->
-        <ellipse cx="90" cy="133" rx="22" ry="18" fill="#fffbeb"/>
+          <!-- HOTSPOT 3: Round Chubby Belly -->
+          <g id="hitBelly" class="body-hit">
+            <ellipse cx="90" cy="128" rx="38" ry="30" fill="url(#bodyGold)" stroke="#d97706" stroke-width="2"/>
+            <ellipse cx="90" cy="134" rx="23" ry="18" fill="#fffbeb"/>
+          </g>
 
-        <!-- Cozy Red Christmas Scarf -->
-        <path d="M 58 106 Q 90 120 122 106 Q 124 116 118 119 Q 90 130 62 119 Q 56 116 58 106 Z" fill="#dc2626"/>
-        <path d="M 104 115 L 116 138 L 104 142 L 96 118 Z" fill="#b91c1c"/>
-        <circle cx="90" cy="117" r="5" fill="#fde047"/>
+          <!-- Cozy Christmas Scarf (changes color in rainbow mode!) -->
+          <g id="scarfGroup" class="body-hit">
+            <path id="scarfMain" d="M 58 106 Q 90 120 122 106 Q 124 116 118 119 Q 90 130 62 119 Q 56 116 58 106 Z" fill="#dc2626"/>
+            <path id="scarfTail" d="M 104 115 L 116 138 L 104 142 L 96 118 Z" fill="#b91c1c"/>
+            <circle cx="90" cy="117" r="5.5" fill="#fde047" stroke="#b45309" stroke-width="1"/>
+          </g>
 
-        <!-- Head -->
-        <ellipse cx="90" cy="84" rx="40" ry="33" fill="url(#bodyGold)" stroke="#d97706" stroke-width="2"/>
+          <!-- Head -->
+          <ellipse id="hitHead" class="body-hit" cx="90" cy="84" rx="40" ry="33" fill="url(#bodyGold)" stroke="#d97706" stroke-width="2"/>
 
-        <!-- Little Santa Hat -->
-        <path d="M 62 58 Q 88 22 122 44 Q 108 50 116 58 Z" fill="url(#santaHat)" stroke="#991b1b" stroke-width="1.5"/>
-        <rect x="58" y="52" width="62" height="12" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-        <circle cx="123" cy="45" r="7.5" fill="#ffffff"/>
+          <!-- ACCESSORY A: Santa Hat (Default) -->
+          <g id="accSantaHat" class="body-hit">
+            <path d="M 62 58 Q 88 22 122 44 Q 108 50 116 58 Z" fill="url(#santaHatGrad)" stroke="#991b1b" stroke-width="1.5"/>
+            <rect x="58" y="52" width="62" height="12" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+            <circle cx="123" cy="45" r="7.5" fill="#ffffff"/>
+          </g>
 
-        <!-- Expressive Sparkling Eyes -->
-        <g id="eyesNormal">
-          <circle cx="74" cy="84" r="6.5" fill="#1e293b"/>
-          <circle cx="72" cy="82" r="2.5" fill="#ffffff"/>
-          <circle cx="106" cy="84" r="6.5" fill="#1e293b"/>
-          <circle cx="104" cy="82" r="2.5" fill="#ffffff"/>
-        </g>
-        <g id="eyesHappy" style="display:none;">
-          <path d="M 67 85 Q 74 77 81 85" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M 99 85 Q 106 77 113 85" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
-        </g>
+          <!-- ACCESSORY B: Reindeer Antlers + Red Nose -->
+          <g id="accAntlers" class="body-hit" style="display:none;">
+            <path d="M 70 54 L 62 26 M 65 38 L 54 33 M 64 31 L 72 26" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 110 54 L 118 26 M 115 38 L 126 33 M 116 31 L 108 26" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="90" cy="91" r="5.5" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>
+          </g>
 
-        <!-- Glowing Star Cheeks -->
-        <circle cx="60" cy="94" r="6.5" fill="#fb7185" opacity="0.85"/>
-        <circle cx="120" cy="94" r="6.5" fill="#fb7185" opacity="0.85"/>
+          <!-- ACCESSORY C: Cool Lightning Hero Headband -->
+          <g id="accBand" class="body-hit" style="display:none;">
+            <path d="M 52 67 Q 90 54 128 67 L 126 76 Q 90 64 54 76 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+            <path d="M 126 70 L 146 62 L 142 74 Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.2"/>
+            <path d="M 125 74 L 144 82 L 136 88 Z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.2"/>
+            <rect x="78" y="55" width="24" height="16" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+            <polygon points="92,57 86,64 90,64 88,70 95,62 91,62" fill="#f59e0b"/>
+          </g>
 
-        <!-- Cute Smile -->
-        <path d="M 83 94 Q 90 101 97 94" fill="none" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- ACCESSORY D: Golden Warrior Crown -->
+          <g id="accCrown" class="body-hit" style="display:none;">
+            <polygon points="66,54 72,26 84,40 90,22 96,40 108,26 114,54" fill="#fde047" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="90" cy="39" r="4" fill="#ef4444"/>
+            <circle cx="76" cy="43" r="3" fill="#38bdf8"/>
+            <circle cx="104" cy="43" r="3" fill="#38bdf8"/>
+          </g>
 
-        <!-- Little Paws -->
-        <ellipse cx="66" cy="126" rx="8" ry="6" fill="#fde047" stroke="#d97706" stroke-width="1.5"/>
-        <ellipse cx="114" cy="126" rx="8" ry="6" fill="#fde047" stroke="#d97706" stroke-width="1.5"/>
+          <!-- Expressive Sparkling Eyes -->
+          <g id="eyesNormal" pointer-events="none">
+            <circle cx="74" cy="84" r="6.5" fill="#1e293b"/>
+            <circle cx="72" cy="82" r="2.5" fill="#ffffff"/>
+            <circle cx="106" cy="84" r="6.5" fill="#1e293b"/>
+            <circle cx="104" cy="82" r="2.5" fill="#ffffff"/>
+          </g>
+          <g id="eyesHappy" style="display:none;" pointer-events="none">
+            <path d="M 67 85 Q 74 77 81 85" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M 99 85 Q 106 77 113 85" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
 
-        <!-- Golden Warrior Crown (hidden until 3 stars unlocked) -->
-        <g id="warriorCrown" style="display:none;">
-          <polygon points="72,36 78,22 90,31 102,22 108,36" fill="#fde047" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="90" cy="29" r="3" fill="#ef4444"/>
-        </g>
-      </svg>
+          <!-- ACCESSORY E: Electric Star Sunglasses (overlay over eyes) -->
+          <g id="accGlasses" class="body-hit" style="display:none;">
+            <line x1="82" y1="83" x2="98" y2="83" stroke="#fde047" stroke-width="3"/>
+            <polygon points="73,71 76,79 85,80 78,85 80,94 73,89 66,94 68,85 61,80 70,79" fill="#0ea5e9" stroke="#fde047" stroke-width="2"/>
+            <polygon points="107,71 110,79 119,80 112,85 114,94 107,89 100,94 102,85 95,80 104,79" fill="#f59e0b" stroke="#fde047" stroke-width="2"/>
+          </g>
+
+          <!-- HOTSPOT 4: Glowing Cheeks -->
+          <g id="hitCheeks" class="body-hit">
+            <circle cx="60" cy="94" r="8" fill="#fb7185" opacity="0.88"/>
+            <circle cx="120" cy="94" r="8" fill="#fb7185" opacity="0.88"/>
+          </g>
+
+          <!-- Cute Smile -->
+          <path id="mouthSmile" d="M 83 94 Q 90 102 97 94" fill="none" stroke="#78350f" stroke-width="2.6" stroke-linecap="round" pointer-events="none"/>
+
+          <!-- Little Paws -->
+          <ellipse cx="66" cy="126" rx="8" ry="6" fill="#fde047" stroke="#d97706" stroke-width="1.5" pointer-events="none"/>
+          <ellipse cx="114" cy="126" rx="8" ry="6" fill="#fde047" stroke="#d97706" stroke-width="1.5" pointer-events="none"/>
+        </svg>
+      </div>
+
+      <!-- Dress-Up Wardrobe Chips -->
+      <div class="dress-bar" aria-label="幫小精靈換裝備">
+        <button class="dress-chip active" data-acc="hat" title="聖誕帽">🎅</button>
+        <button class="dress-chip" data-acc="antlers" title="麋鹿角">🦌</button>
+        <button class="dress-chip" data-acc="band" title="閃電勇士頭帶">🦸</button>
+        <button class="dress-chip" data-acc="glasses" title="酷炫星光墨鏡">🕶️</button>
+        <button class="dress-chip locked" id="crownChip" data-acc="crown" title="集滿3顆星解鎖皇冠">👑</button>
+      </div>
+
+      <!-- Feedback Bubble -->
+      <div class="bubble-box" id="bubbleBox">
+        <span class="bubble-icon" id="bubbleIcon">🎄</span>
+        <span id="bubbleText">摸摸小精靈的耳朵、肚肚、尾巴，或點下面玩 3 個超能力小遊戲！</span>
+      </div>
+
+      <!-- 3 Mini-Game Launchers -->
+      <div class="action-grid">
+        <button class="action-btn btn-brake" id="btnBrake">
+          <span class="big-emoji">🛡️</span>
+          <span class="btn-label">煞車拍拍球</span>
+          <span class="play-badge">▶ 玩遊戲</span>
+        </button>
+        <button class="action-btn btn-hug" id="btnHug">
+          <span class="big-emoji">🧸</span>
+          <span class="btn-label">餵餵小不點</span>
+          <span class="play-badge">▶ 玩遊戲</span>
+        </button>
+        <button class="action-btn btn-spark" id="btnSpark">
+          <span class="big-emoji">⚡</span>
+          <span class="btn-label">閃電接星星</span>
+          <span class="play-badge">▶ 玩遊戲</span>
+        </button>
+      </div>
     </div>
 
-    <!-- Visual + Text Feedback Bubble -->
-    <div class="bubble-box" id="bubbleBox">
-      <span class="bubble-icon" id="bubbleIcon">🎄</span>
-      <span id="bubbleText">點下面三個超能力按鈕，幫小精靈集滿 3 顆星！</span>
-    </div>
-
-    <!-- 3 Big Icon Buttons (Designed for Non-Readers!) -->
-    <div class="action-grid">
-      <button class="action-btn btn-brake" id="btnBrake">
-        <span class="big-emoji">🛡️</span>
-        <span class="btn-label">煞車深呼吸</span>
-      </button>
-      <button class="action-btn btn-hug" id="btnHug">
-        <span class="big-emoji">🧸</span>
-        <span class="btn-label">抱抱小不點</span>
-      </button>
-      <button class="action-btn btn-spark" id="btnSpark">
-        <span class="big-emoji">⚡</span>
-        <span class="btn-label">閃電集氣</span>
-      </button>
+    <!-- ACTIVE MINI-GAME VIEW -->
+    <div class="minigame-panel" id="minigamePanel">
+      <div class="mg-top">
+        <div class="mg-title" id="mgTitle">🛡️ 泡泡煞車盾牌</div>
+        <button class="mg-back" id="mgBackBtn">↩ 回小精靈</button>
+      </div>
+      <div class="mg-progress" id="mgProgress"></div>
+      <div class="mg-arena" id="mgArena"></div>
     </div>
 
     <div class="bottom-actions">
       <button class="voice-replay-btn" id="replayVoiceBtn">🎅 聽聖誕老公公說話</button>
-      <button class="medal-btn" id="openMedalBtn">🏆 領取勇士徽章！</button>
+      <button class="medal-btn" id="openMedalBtn">🏆 看我的勇士徽章！</button>
     </div>
   </section>
-
-  <div class="bottom-hint" id="bottomHint">✨ 點天空任何地方，都可以放閃電星星煙火喔！ ✨</div>
 </main>
+
+<!-- CLICKABLE SNOWBANK HOTSPOTS -->
+<footer class="snowbank" aria-label="北極雪地驚喜角落">
+  <button class="snow-spot" id="spotTree">
+    <span class="peek-pop" id="peekTree">🌟</span>
+    <span class="spot-emoji" id="emojiTree">🎄</span>
+    <span class="spot-lbl">點亮聖誕樹</span>
+  </button>
+  <button class="snow-spot" id="spotSnowman">
+    <span class="peek-pop" id="peekSnowman">❄️</span>
+    <span class="spot-emoji" id="emojiSnowman">⛄</span>
+    <span class="spot-lbl">跳舞小雪人</span>
+  </button>
+  <button class="snow-spot" id="spotStocking">
+    <span class="peek-pop" id="peekStocking">🧸</span>
+    <span class="spot-emoji" id="emojiStocking">🧦</span>
+    <span class="spot-lbl">躲貓貓襪子</span>
+  </button>
+  <button class="snow-spot" id="spotBell">
+    <span class="peek-pop" id="peekBell">🦌</span>
+    <span class="spot-emoji">🔔</span>
+    <span class="spot-lbl">呼叫雪橇</span>
+  </button>
+</footer>
 
 <!-- 2026 WARRIOR MEDAL MODAL -->
 <div class="medal-overlay" id="medalOverlay">
   <div class="medal-modal">
-    <div class="medal-emblem">
-      <svg viewBox="0 0 140 140" width="120" height="120" xmlns="http://www.w3.org/2000/svg">
-        <!-- Ribbon -->
+    <div class="medal-emblem" id="medalEmblem" title="點徽章轉圈圈！">
+      <svg viewBox="0 0 140 140" width="122" height="122" xmlns="http://www.w3.org/2000/svg">
         <path d="M 46 10 L 66 56 L 44 56 L 28 10 Z" fill="#dc2626"/>
         <path d="M 94 10 L 74 56 L 96 56 L 112 10 Z" fill="#b91c1c"/>
-        <!-- Gold Medal Circle -->
         <circle cx="70" cy="84" r="46" fill="#facc15" stroke="#d97706" stroke-width="5"/>
         <circle cx="70" cy="84" r="37" fill="#fef08a" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/>
-        <!-- Star + Lightning Emblem -->
         <polygon points="70,52 78,70 98,72 83,85 87,104 70,94 53,104 57,85 42,72 62,70" fill="#f59e0b"/>
         <polygon points="73,62 62,84 71,84 67,100 80,78 71,78" fill="#fffbeb"/>
       </svg>
     </div>
     <h2 class="medal-title">🏆 2026 聖誕小勇士 🏆</h2>
     <p class="medal-sub">
-      貝貝集滿了「煞車超能力、暖心小不點、閃電勇氣」三顆星星！<br>
+      貝貝完成了「泡泡煞車、照顧小不點、閃電接星星」三大挑戰，還解鎖了黃金勇士皇冠 👑！<br>
       聖誕老公公為你感到超級驕傲！🎄⚡
     </p>
-    <button class="close-medal-btn" id="closeMedalBtn">耶！繼續放煙火 🎆</button>
+    <button class="close-medal-btn" id="closeMedalBtn">耶！幫小精靈戴皇冠 👑</button>
   </div>
 </div>
 
 <script>
 (function() {
-  /* ==================== CANVAS: STARS, SNOW & ELECTRIC SPARKS ==================== */
+  /* ==================== CANVAS: STARS, SNOW, SHOOTING STARS & FIREWORKS ==================== */
   const canvas = document.getElementById('sky-canvas');
   const ctx = canvas.getContext('2d');
   let W = 0, H = 0;
@@ -760,7 +1233,7 @@
   const stars = Array.from({ length: 75 }, () => ({
     x: Math.random() * W,
     y: Math.random() * H * 0.85,
-    r: Math.random() * 1.7 + 0.5,
+    r: Math.random() * 1.8 + 0.5,
     phase: Math.random() * Math.PI * 2,
     speed: Math.random() * 0.025 + 0.01
   }));
@@ -768,23 +1241,24 @@
   const flakes = Array.from({ length: 55 }, () => ({
     x: Math.random() * W,
     y: Math.random() * H,
-    r: Math.random() * 2.4 + 1,
-    vy: Math.random() * 0.9 + 0.4,
+    r: Math.random() * 2.5 + 1,
+    vy: Math.random() * 0.85 + 0.4,
     vx: Math.random() * 0.4 - 0.2,
     alpha: Math.random() * 0.55 + 0.3
   }));
 
   const particles = [];
+  const lightningBolts = [];
 
   function spawnBurst(x, y, colors, count = 24, emoji = null) {
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
-      const sp = Math.random() * 3.8 + 1.2;
+      const sp = Math.random() * 4.2 + 1.2;
       particles.push({
         x, y,
         vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp - 1.2,
-        r: Math.random() * 3.5 + 1.5,
+        vy: Math.sin(a) * sp - 1.3,
+        r: Math.random() * 3.6 + 1.6,
         color: colors[Math.floor(Math.random() * colors.length)],
         emoji: (emoji && i % 4 === 0) ? emoji : null,
         life: 1,
@@ -793,20 +1267,32 @@
     }
   }
 
+  function spawnLightningBeam(x1, y1, x2, y2) {
+    const pts = [{ x: x1, y: y1 }];
+    const steps = 7;
+    for (let i = 1; i < steps; i++) {
+      const t = i / steps;
+      pts.push({
+        x: x1 + (x2 - x1) * t + (Math.random() - 0.5) * 34,
+        y: y1 + (y2 - y1) * t + (Math.random() - 0.5) * 18
+      });
+    }
+    pts.push({ x: x2, y: y2 });
+    lightningBolts.push({ pts, life: 1 });
+  }
+
   function animate() {
     ctx.clearRect(0, 0, W, H);
 
-    // Stars
     for (const st of stars) {
       st.phase += st.speed;
-      const a = 0.35 + Math.sin(st.phase) * 0.45;
+      const a = 0.32 + Math.sin(st.phase) * 0.45;
       ctx.fillStyle = `rgba(255, 250, 214, ${a})`;
       ctx.beginPath();
       ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Snow
     for (const f of flakes) {
       f.y += f.vy;
       f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
@@ -819,7 +1305,24 @@
       ctx.fill();
     }
 
-    // Spark particles & emojis
+    // Lightning beams
+    for (let i = lightningBolts.length - 1; i >= 0; i--) {
+      const b = lightningBolts[i];
+      b.life -= 0.055;
+      if (b.life <= 0) { lightningBolts.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = b.life;
+      ctx.strokeStyle = '#fde047';
+      ctx.shadowBlur = 16;
+      ctx.shadowColor = '#f59e0b';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      b.pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Particles & floating emojis
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.x += p.vx;
@@ -830,7 +1333,7 @@
       ctx.save();
       ctx.globalAlpha = Math.max(0, p.life);
       if (p.emoji) {
-        ctx.font = '20px sans-serif';
+        ctx.font = '22px sans-serif';
         ctx.fillText(p.emoji, p.x, p.y);
       } else {
         ctx.fillStyle = p.color;
@@ -847,7 +1350,7 @@
   }
   animate();
 
-  /* ==================== WEB AUDIO: MUSIC BOX + SOUND FX ==================== */
+  /* ==================== WEB AUDIO: MUSIC BOX + FUN SOUND FX ==================== */
   let audioCtx = null;
   let musicPlaying = false;
   let musicTimer = null;
@@ -882,18 +1385,58 @@
   function playMagicChime() {
     const ac = ensureAudio();
     if (!ac) return;
-    const notes = [523.25, 659.25, 783.99, 1046.5];
-    let t = ac.currentTime;
-    notes.forEach((f) => {
-      playTone(f, t, 0.22, 0.12, 'triangle');
-      t += 0.09;
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+      playTone(f, ac.currentTime + idx * 0.08, 0.2, 0.11, 'triangle');
+    });
+  }
+
+  function playPopSound(pitchOffset = 0) {
+    const ac = ensureAudio();
+    if (!ac) return;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = 'sine';
+    const t = ac.currentTime;
+    osc.frequency.setValueAtTime(340 + pitchOffset, t);
+    osc.frequency.exponentialRampToValueAtTime(760 + pitchOffset, t + 0.11);
+    gain.gain.setValueAtTime(0.14, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(t);
+    osc.stop(t + 0.15);
+  }
+
+  function playBoingSound() {
+    const ac = ensureAudio();
+    if (!ac) return;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = 'triangle';
+    const t = ac.currentTime;
+    osc.frequency.setValueAtTime(220, t);
+    osc.frequency.exponentialRampToValueAtTime(520, t + 0.12);
+    osc.frequency.exponentialRampToValueAtTime(290, t + 0.24);
+    gain.gain.setValueAtTime(0.14, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.27);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(t);
+    osc.stop(t + 0.28);
+  }
+
+  function playSleighBells() {
+    const ac = ensureAudio();
+    if (!ac) return;
+    [1318.5, 1567.98, 1318.5, 1760, 1567.98].forEach((f, idx) => {
+      playTone(f, ac.currentTime + idx * 0.09, 0.15, 0.08, 'sine');
     });
   }
 
   function playFanfare() {
     const ac = ensureAudio();
     if (!ac) return;
-    const notes = [[523.25, 0.14], [659.25, 0.14], [783.99, 0.14], [1046.5, 0.45]];
+    const notes = [[523.25, 0.13], [659.25, 0.13], [783.99, 0.13], [1046.5, 0.44]];
     let t = ac.currentTime;
     notes.forEach(([f, d]) => {
       playTone(f, t, d, 0.14, 'triangle');
@@ -901,7 +1444,6 @@
     });
   }
 
-  // Cheerful "Jingle Bells" chorus
   const jingleMelody = [
     [659.25, 0.24], [659.25, 0.24], [659.25, 0.48],
     [659.25, 0.24], [659.25, 0.24], [659.25, 0.48],
@@ -922,7 +1464,7 @@
       let t = ac.currentTime + 0.08;
       let total = 0;
       for (const [f, d] of jingleMelody) {
-        playTone(f, t, d, 0.06, 'sine');
+        playTone(f, t, d, 0.055, 'sine');
         t += d;
         total += d;
       }
@@ -946,20 +1488,33 @@
 
   /* ==================== MANDARIN VOICE NARRATION (FOR NON-READER) ==================== */
   let voiceEnabled = true;
+  let cachedVoices = [];
   const voiceBtn = document.getElementById('voiceBtn');
 
-  function speak(text) {
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    cachedVoices = window.speechSynthesis.getVoices() || [];
+  }
+  loadVoices();
+  if ('speechSynthesis' in window && 'onvoiceschanged' in window.speechSynthesis) {
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function speak(text, isSanta = false) {
     if (!voiceEnabled || !('speechSynthesis' in window)) return;
     try {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'zh-TW';
-      u.rate = 0.92;
-      u.pitch = 1.02;
-      const voices = window.speechSynthesis.getVoices();
-      const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('zh-tw'))
-                   || voices.find(v => v.lang && v.lang.toLowerCase().includes('zh'));
-      if (zhVoice) u.voice = zhVoice;
+      u.rate = isSanta ? 0.88 : 0.96;
+      u.pitch = isSanta ? 0.84 : 1.12;
+      const voices = cachedVoices.length ? cachedVoices : (window.speechSynthesis.getVoices() || []);
+      const twVoices = voices.filter(v => v.lang && v.lang.toLowerCase().includes('zh-tw'));
+      const zhVoices = twVoices.length ? twVoices : voices.filter(v => v.lang && v.lang.toLowerCase().includes('zh'));
+      if (zhVoices.length) {
+        const maleHint = zhVoices.find(v => /male|yun|zhi|hank|man|男/i.test(v.name));
+        u.voice = (isSanta && maleHint) ? maleHint : zhVoices[0];
+      }
       window.speechSynthesis.speak(u);
     } catch (_) {}
   }
@@ -973,33 +1528,237 @@
     }
   });
 
-  /* ==================== INTERACTIVE GAME STATE ==================== */
+  /* ==================== SKY & SNOWBANK INTERACTIVE HOTSPOTS ==================== */
+  const moonBtn = document.getElementById('moonBtn');
+  const moonFace = document.getElementById('moonFace');
+  const moonHat = document.getElementById('moonHat');
+  const sleighBtn = document.getElementById('sleighBtn');
+  let moonClicks = 0;
+  let sleighFlying = false;
+
+  function launchSleigh() {
+    if (sleighFlying) {
+      dropSkyGift();
+      return;
+    }
+    sleighFlying = true;
+    playSleighBells();
+    sleighBtn.classList.remove('flying');
+    void sleighBtn.offsetWidth;
+    sleighBtn.classList.add('flying');
+    setTimeout(() => {
+      sleighFlying = false;
+      sleighBtn.classList.remove('flying');
+    }, 11200);
+  }
+
+  // Periodic automatic sleigh flyby every 24s
+  setTimeout(launchSleigh, 6500);
+  setInterval(() => {
+    if (!sleighFlying) launchSleigh();
+  }, 24000);
+
+  function dropSkyGift(originX, originY) {
+    const rect = sleighBtn.getBoundingClientRect();
+    const startX = originX !== undefined ? originX : Math.max(40, Math.min(W - 80, rect.left + rect.width / 2));
+    const startY = originY !== undefined ? originY : Math.max(60, rect.bottom);
+
+    const gift = document.createElement('button');
+    gift.className = 'sky-gift';
+    const giftIcons = ['🎁', '🚀', '🧸', '⭐'];
+    gift.textContent = giftIcons[Math.floor(Math.random() * giftIcons.length)];
+    gift.style.left = startX + 'px';
+    gift.style.top = startY + 'px';
+    document.body.appendChild(gift);
+
+    let y = startY;
+    let popped = false;
+    const fallTimer = setInterval(() => {
+      if (popped) return;
+      y += 1.65;
+      gift.style.top = y + 'px';
+      if (y > H - 120) {
+        clearInterval(fallTimer);
+        setTimeout(() => {
+          if (!popped && gift.parentNode) gift.remove();
+        }, 2500);
+      }
+    }, 24);
+
+    gift.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (popped) return;
+      popped = true;
+      clearInterval(fallTimer);
+      playFanfare();
+      const surprises = [
+        { emoji: '🚀', msg: '哇！禮物盒衝出超帥北極星際火箭煙火！' },
+        { emoji: '🍪', msg: '耶！是聖誕老公公烤的香香薑餅人！' },
+        { emoji: '⚡', msg: '太酷了！是十萬閃電能量大星星！' },
+        { emoji: '💛', msg: '滿滿的勇氣愛心飛出來送給貝貝！' }
+      ];
+      const pick = surprises[Math.floor(Math.random() * surprises.length)];
+      const r = gift.getBoundingClientRect();
+      spawnBurst(r.left + 30, r.top + 30, ['#fde047', '#f59e0b', '#38bdf8', '#ffffff'], 34, pick.emoji);
+      setFeedback(pick.emoji, pick.msg);
+      speak(pick.msg);
+      gift.remove();
+    });
+  }
+
+  sleighBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playSleighBells();
+    const r = sleighBtn.getBoundingClientRect();
+    spawnBurst(r.left + r.width / 2, r.top + r.height / 2, ['#fde047', '#ef4444', '#ffffff'], 24, '🎁');
+    dropSkyGift(Math.max(40, Math.min(W - 90, r.left + 40)), r.bottom + 4);
+    setTimeout(() => dropSkyGift(Math.max(50, Math.min(W - 90, W * 0.55)), 95), 320);
+    setFeedback('🎅', 'Ho Ho Ho！快點點掉下來的禮物盒打開驚喜！');
+    speak('Ho Ho Ho！聖誕老公公送禮物下來囉，快點點空中的禮物盒！');
+  });
+
+  moonBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    moonClicks = (moonClicks + 1) % 4;
+    playMagicChime();
+    const r = moonBtn.getBoundingClientRect();
+    spawnBurst(r.left + 34, r.top + 34, ['#fde047', '#fef08a', '#38bdf8'], 26, '🌟');
+    if (moonClicks === 1) {
+      moonFace.textContent = '😜';
+      moonHat.classList.add('show');
+      setFeedback('🌙', '月亮公公戴上聖誕帽對貝貝眨眨眼！');
+      speak('哈哈！月亮公公戴上聖誕帽，對貝貝眨眨眼！');
+    } else if (moonClicks === 2) {
+      moonFace.textContent = '🤩';
+      launchSleigh();
+      setFeedback('🦌', '月亮召喚了聖誕老公公的麋鹿雪橇飛過來囉！');
+      speak('哇！聖誕老公公的麋鹿雪橇飛過夜空了，快點點它掉禮物！');
+    } else if (moonClicks === 3) {
+      moonFace.textContent = '🥳';
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          spawnBurst(W * (0.2 + i * 0.2), H * 0.22, ['#fde047', '#f59e0b', '#60a5fa'], 22, '🌠');
+        }, i * 180);
+      }
+      setFeedback('🌠', '下流星雨囉！祝貝貝每天都開開心心！');
+      speak('哇！是超級流星雨！祝貝貝新的一年天天開心！');
+    } else {
+      moonFace.textContent = '🌝';
+      moonHat.classList.remove('show');
+      dropSkyGift(W * 0.35, 85);
+      setFeedback('🎁', '月亮掉下一顆神秘聖誕禮物盒！快點開它！');
+      speak('月亮公公送了一顆神秘禮物盒下來喔！');
+    }
+  });
+
+  // Snowbank Footer Hotspots
+  function triggerPeek(spotEl, peekEl, emoji) {
+    spotEl.classList.remove('bounce');
+    void spotEl.offsetWidth;
+    spotEl.classList.add('bounce');
+    peekEl.textContent = emoji;
+    peekEl.classList.add('show');
+    setTimeout(() => peekEl.classList.remove('show'), 1100);
+  }
+
+  let treeStage = 0;
+  const spotTree = document.getElementById('spotTree');
+  spotTree.addEventListener('click', (e) => {
+    e.stopPropagation();
+    treeStage = (treeStage + 1) % 3;
+    playMagicChime();
+    const r = spotTree.getBoundingClientRect();
+    const decos = ['🌟', '⚡', '🔔'];
+    triggerPeek(spotTree, document.getElementById('peekTree'), decos[treeStage]);
+    spawnBurst(r.left + r.width / 2, r.top, ['#22c55e', '#fde047', '#ef4444'], 24, decos[treeStage]);
+    const msgs = [
+      '叮叮噹！聖誕樹掛上大金星，亮晶晶好漂亮！',
+      '咻碰！聖誕樹點亮超帥閃電彩燈囉！',
+      '鈴鐺響叮噹！整棵聖誕樹都在為貝貝閃閃發光！'
+    ];
+    setFeedback('🎄', msgs[treeStage]);
+    speak(msgs[treeStage]);
+  });
+
+  let snowmanStage = 0;
+  const spotSnowman = document.getElementById('spotSnowman');
+  spotSnowman.addEventListener('click', (e) => {
+    e.stopPropagation();
+    snowmanStage = (snowmanStage + 1) % 3;
+    playBoingSound();
+    const r = spotSnowman.getBoundingClientRect();
+    const icons = ['❄️', '🎩', '🫧'];
+    document.getElementById('emojiSnowman').textContent = snowmanStage === 1 ? '☃️' : '⛄';
+    triggerPeek(spotSnowman, document.getElementById('peekSnowman'), icons[snowmanStage]);
+    spawnBurst(r.left + r.width / 2, r.top, ['#bae6fd', '#ffffff', '#38bdf8'], 24, '❄️');
+    const msgs = [
+      '小雪人跳起來轉圈圈，噴出冰晶雪花泡泡！',
+      '噗通！小雪人揮揮手說：貝貝聖誕快樂！',
+      '好涼好舒服的雪花魔法，小雪人最喜歡跟貝貝玩！'
+    ];
+    setFeedback('⛄', msgs[snowmanStage]);
+    speak(msgs[snowmanStage]);
+  });
+
+  let stockingStage = 0;
+  const spotStocking = document.getElementById('spotStocking');
+  spotStocking.addEventListener('click', (e) => {
+    e.stopPropagation();
+    stockingStage = (stockingStage + 1) % 4;
+    playPopSound(120);
+    const r = spotStocking.getBoundingClientRect();
+    const peeks = [
+      { icon: '🧸', msg: '哇！小不點躲在聖誕襪裡探出頭跟你玩躲貓貓！' },
+      { icon: '🧝', msg: '北極小精靈從襪子跳出來說：貝貝好乖好棒！' },
+      { icon: '🍬', msg: '蹦！聖誕襪裡噴出甜甜的草莓糖果！' },
+      { icon: '🐶', msg: '汪汪！聖誕小狗狗也躲在襪子裡對你搖尾巴！' }
+    ];
+    const cur = peeks[stockingStage];
+    triggerPeek(spotStocking, document.getElementById('peekStocking'), cur.icon);
+    spawnBurst(r.left + r.width / 2, r.top, ['#f472b6', '#fde047', '#ef4444'], 22, cur.icon);
+    setFeedback(cur.icon, cur.msg);
+    speak(cur.msg);
+  });
+
+  const spotBell = document.getElementById('spotBell');
+  spotBell.addEventListener('click', (e) => {
+    e.stopPropagation();
+    triggerPeek(spotBell, document.getElementById('peekBell'), '🛷');
+    launchSleigh();
+    dropSkyGift(W * 0.5, 92);
+    const r = spotBell.getBoundingClientRect();
+    spawnBurst(r.left + r.width / 2, r.top, ['#fde047', '#f59e0b', '#ffffff'], 24, '🔔');
+    setFeedback('🔔', '叮噹叮噹！北極金鈴鐺把聖誕雪橇跟禮物叫來囉！');
+    speak('叮噹叮噹！聖誕老公公聽到鈴鐺聲，送禮物過來囉！');
+  });
+
+  /* ==================== BUDDY INTERACTION & DRESS-UP ==================== */
   const introBox = document.getElementById('introBox');
   const openBtn = document.getElementById('openBtn');
   const orbWrap = document.getElementById('orbWrap');
   const playCard = document.getElementById('playCard');
-  const bottomHint = document.getElementById('bottomHint');
+  const skyModeBtn = document.getElementById('skyModeBtn');
+  const returnCardBtn = document.getElementById('returnCardBtn');
 
+  const buddyView = document.getElementById('buddyView');
+  const minigamePanel = document.getElementById('minigamePanel');
   const spriteSvg = document.getElementById('spriteSvg');
   const auraRing = document.getElementById('auraRing');
   const eyesNormal = document.getElementById('eyesNormal');
   const eyesHappy = document.getElementById('eyesHappy');
-  const warriorCrown = document.getElementById('warriorCrown');
   const bubbleIcon = document.getElementById('bubbleIcon');
   const bubbleText = document.getElementById('bubbleText');
-
-  const btnBrake = document.getElementById('btnBrake');
-  const btnHug = document.getElementById('btnHug');
-  const btnSpark = document.getElementById('btnSpark');
-  const replayVoiceBtn = document.getElementById('replayVoiceBtn');
-  const openMedalBtn = document.getElementById('openMedalBtn');
-  const medalOverlay = document.getElementById('medalOverlay');
-  const closeMedalBtn = document.getElementById('closeMedalBtn');
+  const crownChip = document.getElementById('crownChip');
 
   const completed = { brake: false, hug: false, spark: false };
   let medalShownOnce = false;
 
-  function setHappyEyes(ms = 1800) {
+  function setFeedback(icon, text) {
+    bubbleIcon.textContent = icon;
+    bubbleText.textContent = text;
+  }
+
+  function setHappyEyes(ms = 1600) {
     eyesNormal.style.display = 'none';
     eyesHappy.style.display = 'block';
     setTimeout(() => {
@@ -1008,28 +1767,35 @@
     }, ms);
   }
 
-  function updateStars() {
-    const count = Object.values(completed).filter(Boolean).length;
-    for (let i = 1; i <= 3; i++) {
-      document.getElementById('star' + i).classList.toggle('lit', i <= count);
-    }
-    if (count === 3) {
-      warriorCrown.style.display = 'block';
-      auraRing.className = 'aura-ring super';
-      openMedalBtn.classList.add('unlocked');
-      if (!medalShownOnce) {
-        medalShownOnce = true;
-        setTimeout(() => showMedal(), 1600);
-      }
+  function triggerSpriteAnim(cls) {
+    spriteSvg.classList.remove('jump', 'wiggle', 'breathe');
+    void spriteSvg.offsetWidth;
+    spriteSvg.classList.add(cls);
+  }
+
+  // Sky Playground Toggle (Minimize / Restore Card)
+  function setSkyMode(on) {
+    if (on) {
+      playCard.classList.add('minimized');
+      returnCardBtn.classList.add('show');
+      skyModeBtn.classList.add('active-sky');
+      speak('夜空遊樂場打開囉！點天空放煙火，還可以點月亮、雪橇、聖誕樹跟小雪人喔！');
+    } else {
+      playCard.classList.remove('minimized');
+      returnCardBtn.classList.remove('show');
+      skyModeBtn.classList.remove('active-sky');
     }
   }
 
-  function showMedal() {
-    playFanfare();
-    medalOverlay.classList.add('show');
-    spawnBurst(W * 0.5, H * 0.35, ['#fde047', '#f59e0b', '#ef4444', '#38bdf8'], 45, '⭐');
-    speak('太厲害了！恭喜貝貝獲得 2026 聖誕小勇士徽章！聖誕老公公看見你很聰明、很有正義感，也在努力練習煞車，我為你感到驕傲，聖誕快樂！');
-  }
+  skyModeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setSkyMode(!playCard.classList.contains('minimized'));
+  });
+  returnCardBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playPopSound(100);
+    setSkyMode(false);
+  });
 
   // Open Magic Orb
   openBtn.addEventListener('click', (e) => {
@@ -1037,99 +1803,199 @@
     orbWrap.classList.add('orb-wiggle');
     playMagicChime();
     const rect = openBtn.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    spawnBurst(cx, cy, ['#fde047', '#f97316', '#ef4444', '#ffffff'], 42, '⚡');
+    spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ['#fde047', '#f97316', '#ef4444', '#ffffff'], 42, '⚡');
 
     setTimeout(() => {
       startMusicLoop();
       introBox.style.display = 'none';
       playCard.classList.add('show');
-      bottomHint.classList.add('visible');
-      speak('Ho Ho Ho！貝貝聖誕快樂！聖誕老公公從北極送來一顆星光魔法球，裡面住著你的閃電小勇士夥伴喔！點下面三個按鈕，幫它集滿三顆星星吧！');
-    }, 450);
+      skyModeBtn.style.display = 'flex';
+      speak('Ho Ho Ho！貝貝聖誕快樂！你的閃電小勇士夥伴跳出來囉！你可以摸摸它的耳朵、肚肚跟尾巴，或是點下面三個按鈕玩超能力小遊戲！');
+    }, 420);
   });
 
-  // Tap Sprite directly
-  document.getElementById('spriteStage').addEventListener('click', (e) => {
+  // 5 Distinct Body Part Hotspots on the Buddy!
+  document.getElementById('hitEars').addEventListener('click', (e) => {
     e.stopPropagation();
-    playMagicChime();
-    spriteSvg.classList.remove('jump');
-    void spriteSvg.offsetWidth;
-    spriteSvg.classList.add('jump');
+    playPopSound(240);
+    triggerSpriteAnim('wiggle');
     setHappyEyes(1400);
-    const rect = spriteSvg.getBoundingClientRect();
-    spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ['#fde047', '#fef08a', '#fb923c'], 20, '✨');
-    bubbleIcon.textContent = '⚡';
-    bubbleText.textContent = '小精靈好開心！貝貝是最棒的小勇士！';
-    speak('嘿嘿，貝貝摸摸頭好開心！你是我的超級小勇士！');
+    const r = spriteSvg.getBoundingClientRect();
+    spawnBurst(r.left + r.width / 2, r.top + 30, ['#fde047', '#38bdf8'], 18, '🎵');
+    setFeedback('🎵', '耳朵抖抖抖～貝貝說的悄悄話我都聽見囉！');
+    speak('嘿嘿，耳朵癢癢的！貝貝說的話我都有認真聽喔！');
   });
 
-  // Action 1: Emotional Brake Deep Breath
-  btnBrake.addEventListener('click', (e) => {
+  document.getElementById('hitCheeks').addEventListener('click', (e) => {
     e.stopPropagation();
     playMagicChime();
-    completed.brake = true;
-    btnBrake.classList.add('done');
-    auraRing.className = 'aura-ring calm';
-    spriteSvg.classList.remove('breathe', 'jump');
-    void spriteSvg.offsetWidth;
-    spriteSvg.classList.add('breathe');
-    setHappyEyes(3200);
-    const rect = btnBrake.getBoundingClientRect();
-    spawnBurst(rect.left + rect.width / 2, rect.top, ['#60a5fa', '#93c5fd', '#fde047'], 28, '🛡️');
-    bubbleIcon.textContent = '🛡️';
-    bubbleText.textContent = '啟動煞車盾牌！吸氣～吐氣～生氣怪獸變不見！';
-    speak('哇！貝貝啟動了超級煞車盾牌！深吸一口氣，慢慢吐氣，生氣怪獸變不見了，你好棒！');
-    updateStars();
-  });
-
-  // Action 2: Hug Little Buddy (小不點)
-  btnHug.addEventListener('click', (e) => {
-    e.stopPropagation();
-    playMagicChime();
-    completed.hug = true;
-    btnHug.classList.add('done');
+    triggerSpriteAnim('wiggle');
+    setHappyEyes(1600);
     auraRing.className = 'aura-ring love';
-    spriteSvg.classList.remove('jump', 'breathe');
-    void spriteSvg.offsetWidth;
-    spriteSvg.classList.add('jump');
-    setHappyEyes(2200);
-    const rect = btnHug.getBoundingClientRect();
-    spawnBurst(rect.left + rect.width / 2, rect.top, ['#f472b6', '#fbcfe8', '#fde047'], 28, '💛');
-    bubbleIcon.textContent = '🧸';
-    bubbleText.textContent = '抱抱小不點！心裡暖呼呼，溫柔又有勇氣！';
-    speak('抱抱小不點，心裡暖呼呼的！貝貝會照顧自己的情緒，也會好好說話，是好溫柔的小勇士！');
-    updateStars();
+    const r = spriteSvg.getBoundingClientRect();
+    spawnBurst(r.left + r.width / 2, r.top + 78, ['#f472b6', '#fbcfe8', '#fde047'], 20, '💖');
+    setFeedback('💖', '紅撲撲臉頰發射愛心光波～最喜歡溫柔的貝貝！');
+    speak('臉紅紅暖呼呼，最喜歡溫柔又可愛的貝貝了！');
   });
 
-  // Action 3: Electric Courage Cheer
-  btnSpark.addEventListener('click', (e) => {
+  document.getElementById('hitBelly').addEventListener('click', (e) => {
     e.stopPropagation();
-    playMagicChime();
-    completed.spark = true;
-    btnSpark.classList.add('done');
+    playBoingSound();
+    triggerSpriteAnim('jump');
+    setHappyEyes(1500);
+    const r = spriteSvg.getBoundingClientRect();
+    spawnBurst(r.left + r.width / 2, r.top + 112, ['#fde047', '#fb923c', '#ffffff'], 18, '🍪');
+    setFeedback('😆', '咕嚕咕嚕～圓滾滾肚肚好癢喔！哈哈哈！');
+    speak('哈哈哈，肚肚好癢喔！貝貝拍拍肚肚太好玩了！');
+  });
+
+  document.getElementById('hitTail').addEventListener('click', (e) => {
+    e.stopPropagation();
+    playFanfare();
+    triggerSpriteAnim('jump');
+    setHappyEyes(1700);
     auraRing.className = 'aura-ring super';
-    spriteSvg.classList.remove('jump', 'breathe');
-    void spriteSvg.offsetWidth;
-    spriteSvg.classList.add('jump');
-    setHappyEyes(2200);
-    const rect = btnSpark.getBoundingClientRect();
-    spawnBurst(rect.left + rect.width / 2, rect.top, ['#fde047', '#f59e0b', '#fb923c', '#ffffff'], 34, '⚡');
-    bubbleIcon.textContent = '⚡';
-    bubbleText.textContent = '閃電集氣成功！守信用又認真的貝貝超讚！';
-    speak('咻碰！閃電能量滿滿！聖誕老公公看見貝貝很守信用，也很認真幫忙，給你一個大大的讚！');
-    updateStars();
+    const r = spriteSvg.getBoundingClientRect();
+    const tx = r.right - 14;
+    const ty = r.top + 56;
+    spawnLightningBeam(tx, ty, W * 0.5, H * 0.14);
+    spawnBurst(W * 0.5, H * 0.14, ['#fde047', '#f59e0b', '#38bdf8', '#ffffff'], 38, '⚡');
+    setFeedback('⚡', '咻碰！！閃電星星尾巴發射超級空中大煙火！');
+    speak('咻碰！閃電尾巴發射十萬星光大煙火，太帥了！');
   });
 
-  // Replay Santa's full blessing
-  replayVoiceBtn.addEventListener('click', (e) => {
+  let scarfColorIdx = 0;
+  const scarfColors = [
+    ['#dc2626', '#b91c1c', '暖暖聖誕紅圍巾'],
+    ['#2563eb', '#1d4ed8', '帥氣閃電藍圍巾'],
+    ['#f59e0b', '#d97706', '黃金閃電圍巾'],
+    ['#16a34a', '#15803d', '森林聖誕綠圍巾']
+  ];
+  document.getElementById('scarfGroup').addEventListener('click', (e) => {
+    e.stopPropagation();
+    scarfColorIdx = (scarfColorIdx + 1) % scarfColors.length;
+    const [c1, c2, name] = scarfColors[scarfColorIdx];
+    document.getElementById('scarfMain').setAttribute('fill', c1);
+    document.getElementById('scarfTail').setAttribute('fill', c2);
+    playPopSound(160);
+    triggerSpriteAnim('wiggle');
+    setFeedback('🧣', `變身！換上「${name}」囉！`);
+    speak(`哇！換上${name}，好帥喔！`);
+  });
+
+  document.getElementById('hitHead').addEventListener('click', (e) => {
     e.stopPropagation();
     playMagicChime();
-    setHappyEyes(2600);
-    bubbleIcon.textContent = '🎅';
-    bubbleText.textContent = 'Ho Ho Ho！聖誕老公公最喜歡勇敢又努力的貝貝！';
-    speak('Ho Ho Ho！貝貝聖誕快樂！聖誕老公公知道你點子很多、很善良、也很努力練習踩煞車。不管遇到什麼困難，深呼吸、抱抱小不點，你永遠都是最棒的聖誕小勇士！');
+    triggerSpriteAnim('jump');
+    setHappyEyes(1400);
+    const r = spriteSvg.getBoundingClientRect();
+    spawnBurst(r.left + r.width / 2, r.top + 50, ['#fde047', '#fef08a'], 18, '✨');
+    setFeedback('✨', '摸摸頭好開心！貝貝是最棒的聖誕小勇士！');
+    speak('嘿嘿，摸摸頭好舒服，貝貝是最棒的小勇士！');
+  });
+
+  // Dress-up Accessories Switcher
+  const accMap = {
+    hat: document.getElementById('accSantaHat'),
+    antlers: document.getElementById('accAntlers'),
+    band: document.getElementById('accBand'),
+    glasses: document.getElementById('accGlasses'),
+    crown: document.getElementById('accCrown')
+  };
+
+  function equipAccessory(key) {
+    if (key === 'crown' && crownChip.classList.contains('locked')) {
+      playBoingSound();
+      setFeedback('👑', '完成下面 3 個小遊戲集滿 3 顆星，就能戴黃金勇士皇冠喔！');
+      speak('完成下面三個小遊戲，集滿三顆星星，就可以幫小精靈戴上黃金勇士皇冠喔！');
+      return;
+    }
+    playMagicChime();
+    triggerSpriteAnim('jump');
+    setHappyEyes(1500);
+
+    if (key === 'glasses') {
+      const g = accMap.glasses;
+      const showing = g.style.display !== 'none';
+      g.style.display = showing ? 'none' : 'block';
+      document.querySelector('[data-acc="glasses"]').classList.toggle('active', !showing);
+      setFeedback('🕶️', !showing ? '戴上超酷星光墨鏡！帥氣度一百分！' : '拿下星光墨鏡，眨眨亮晶晶大眼睛！');
+      speak(!showing ? '哇！戴上星光墨鏡超帥的！' : '拿下墨鏡囉！');
+      return;
+    }
+
+    ['hat', 'antlers', 'band', 'crown'].forEach((k) => {
+      accMap[k].style.display = (k === key) ? 'block' : 'none';
+      const chip = document.querySelector(`[data-acc="${k}"]`);
+      if (chip) chip.classList.toggle('active', k === key);
+    });
+
+    const names = {
+      hat: '戴上紅通通聖誕帽！叮叮噹！',
+      antlers: '變身紅鼻子小麋鹿！準備拉雪橇囉！',
+      band: '綁上閃電勇士頭帶，帥氣出擊！',
+      crown: '戴上 2026 黃金小勇士皇冠！閃閃發亮！'
+    };
+    setFeedback('✨', names[key]);
+    speak(names[key]);
+  }
+
+  document.querySelectorAll('.dress-chip').forEach((chip) => {
+    chip.addEventListener('click', (e) => {
+      e.stopPropagation();
+      equipAccessory(chip.dataset.acc);
+    });
+  });
+
+  // Tap current hat/crown on SVG cycles hats too!
+  ['accSantaHat', 'accAntlers', 'accBand', 'accCrown'].forEach((id) => {
+    document.getElementById(id).addEventListener('click', (e) => {
+      e.stopPropagation();
+      const order = crownChip.classList.contains('locked')
+        ? ['hat', 'antlers', 'band']
+        : ['hat', 'antlers', 'band', 'crown'];
+      const curIdx = order.findIndex(k => accMap[k].style.display !== 'none');
+      equipAccessory(order[(curIdx + 1) % order.length]);
+    });
+  });
+
+  /* ==================== STARS & MEDAL PROGRESSION ==================== */
+  const openMedalBtn = document.getElementById('openMedalBtn');
+  const medalOverlay = document.getElementById('medalOverlay');
+  const closeMedalBtn = document.getElementById('closeMedalBtn');
+  const medalEmblem = document.getElementById('medalEmblem');
+
+  function updateStars() {
+    const count = Object.values(completed).filter(Boolean).length;
+    for (let i = 1; i <= 3; i++) {
+      document.getElementById('star' + i).classList.toggle('lit', i <= count);
+    }
+    if (count === 3) {
+      crownChip.classList.remove('locked');
+      auraRing.className = 'aura-ring super';
+      openMedalBtn.classList.add('unlocked');
+      if (!medalShownOnce) {
+        medalShownOnce = true;
+        setTimeout(() => showMedal(), 900);
+      }
+    }
+  }
+
+  function showMedal() {
+    playFanfare();
+    medalOverlay.classList.add('show');
+    spawnBurst(W * 0.5, H * 0.35, ['#fde047', '#f59e0b', '#ef4444', '#38bdf8'], 48, '🏆');
+    speak('太厲害了！恭喜貝貝三大挑戰全部過關，獲得 2026 聖誕小勇士徽章，還解鎖了黃金皇冠！聖誕老公公看見你很聰明、很有正義感，也在努力練習踩煞車，我為你感到超級驕傲！');
+  }
+
+  medalEmblem.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playFanfare();
+    medalEmblem.classList.remove('spin');
+    void medalEmblem.offsetWidth;
+    medalEmblem.classList.add('spin');
+    const r = medalEmblem.getBoundingClientRect();
+    spawnBurst(r.left + 60, r.top + 60, ['#fde047', '#f59e0b', '#ef4444'], 32, '⭐');
   });
 
   openMedalBtn.addEventListener('click', (e) => {
@@ -1140,13 +2006,398 @@
   closeMedalBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     medalOverlay.classList.remove('show');
-    spawnBurst(W * 0.5, H * 0.5, ['#fde047', '#ef4444', '#60a5fa'], 36, '🎆');
+    equipAccessory('crown');
+    spawnBurst(W * 0.5, H * 0.45, ['#fde047', '#ef4444', '#60a5fa'], 38, '👑');
   });
 
-  // Tap anywhere on the starry sky to launch electric star fireworks
-  document.addEventListener('click', (e) => {
-    if (e.target.closest('button') || e.target.closest('.medal-modal')) return;
-    spawnBurst(e.clientX, e.clientY, ['#fde047', '#f59e0b', '#38bdf8', '#ffffff'], 18, Math.random() > 0.5 ? '⚡' : '⭐');
+  /* ==================== 3 INTERACTIVE MINI-GAMES ==================== */
+  const mgTitle = document.getElementById('mgTitle');
+  const mgProgress = document.getElementById('mgProgress');
+  const mgArena = document.getElementById('mgArena');
+  const mgBackBtn = document.getElementById('mgBackBtn');
+  let activeGameLoop = null;
+
+  function closeMiniGame() {
+    if (activeGameLoop) {
+      cancelAnimationFrame(activeGameLoop);
+      activeGameLoop = null;
+    }
+    mgArena.innerHTML = '';
+    minigamePanel.classList.remove('show');
+    buddyView.classList.remove('hidden');
+  }
+
+  mgBackBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playPopSound();
+    closeMiniGame();
+  });
+
+  function buildSlots(total, emptyEmoji) {
+    mgProgress.innerHTML = '';
+    const slots = [];
+    for (let i = 0; i < total; i++) {
+      const s = document.createElement('div');
+      s.className = 'mg-slot';
+      s.textContent = emptyEmoji;
+      mgProgress.appendChild(s);
+      slots.push(s);
+    }
+    return slots;
+  }
+
+  // ---------- MINI-GAME 1: 🛡️ 泡泡煞車盾牌（拍拍生氣噗噗球變雪花！） ----------
+  function startBrakeGame() {
+    buddyView.classList.add('hidden');
+    minigamePanel.classList.add('show');
+    mgTitle.textContent = '🛡️ 點點生氣球，深呼吸變雪花！';
+    mgArena.innerHTML = '';
+    const TOTAL = 5;
+    const slots = buildSlots(TOTAL, '🫧');
+    let score = 0;
+
+    speak('生氣噗噗球跳出來了！貝貝快點點它們，深呼吸把生氣變成涼涼的笑臉雪花吧！');
+
+    const W_A = () => mgArena.clientWidth || 340;
+    const H_A = () => mgArena.clientHeight || 205;
+    const puffs = [];
+
+    for (let i = 0; i < TOTAL; i++) {
+      const el = document.createElement('button');
+      el.className = 'mg-target puff';
+      el.textContent = i % 2 === 0 ? '😤' : '💢';
+      mgArena.appendChild(el);
+
+      const colStep = (W_A() - 74) / Math.max(1, TOTAL - 1);
+      const obj = {
+        el,
+        x: 8 + i * colStep,
+        y: (i % 2 === 0 ? 16 : 112),
+        vx: (0.75 + (i % 3) * 0.25) * (i % 2 === 0 ? 1 : -1),
+        vy: (0.65 + ((i + 1) % 3) * 0.22) * (i % 2 === 0 ? 1 : -1),
+        done: false
+      };
+      puffs.push(obj);
+
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (obj.done) return;
+        obj.done = true;
+        playPopSound(score * 70);
+        el.className = 'mg-target cooled';
+        el.textContent = '❄️';
+        slots[score].textContent = '❄️';
+        slots[score].classList.add('filled');
+        score++;
+
+        const r = el.getBoundingClientRect();
+        spawnBurst(r.left + 28, r.top + 28, ['#60a5fa', '#bae6fd', '#ffffff'], 20, '❄️');
+
+        const cheers = ['吸氣～啵！變雪花囉！', '好棒！慢慢吐氣～', '又趕走一顆生氣球！', '貝貝煞車超穩的！', '全部變成涼涼雪花了！太厲害了！'];
+        speak(cheers[score - 1]);
+
+        if (score >= TOTAL) {
+          completed.brake = true;
+          document.getElementById('btnBrake').classList.add('done');
+          playFanfare();
+          setTimeout(() => {
+            closeMiniGame();
+            auraRing.className = 'aura-ring calm';
+            triggerSpriteAnim('breathe');
+            setHappyEyes(2600);
+            setFeedback('🛡️', '泡泡煞車大成功！生氣怪獸全都變成笑臉雪花了！⭐');
+            updateStars();
+          }, 950);
+        }
+      });
+    }
+
+    function step() {
+      const maxW = W_A() - 62;
+      const maxH = H_A() - 62;
+      for (const p of puffs) {
+        if (p.done) continue;
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 6 || p.x > maxW) p.vx *= -1;
+        if (p.y < 6 || p.y > maxH) p.vy *= -1;
+        p.x = Math.max(6, Math.min(maxW, p.x));
+        p.y = Math.max(6, Math.min(maxH, p.y));
+      }
+      // Keep bubbles gently bouncing off each other so none overlap
+      for (let i = 0; i < puffs.length; i++) {
+        if (puffs[i].done) continue;
+        for (let j = i + 1; j < puffs.length; j++) {
+          if (puffs[j].done) continue;
+          const dx = puffs[j].x - puffs[i].x;
+          const dy = puffs[j].y - puffs[i].y;
+          const dist = Math.hypot(dx, dy) || 1;
+          const minDist = 64;
+          if (dist < minDist) {
+            const overlap = (minDist - dist) / 2;
+            const nx = dx / dist, ny = dy / dist;
+            puffs[i].x = Math.max(6, Math.min(maxW, puffs[i].x - nx * overlap));
+            puffs[i].y = Math.max(6, Math.min(maxH, puffs[i].y - ny * overlap));
+            puffs[j].x = Math.max(6, Math.min(maxW, puffs[j].x + nx * overlap));
+            puffs[j].y = Math.max(6, Math.min(maxH, puffs[j].y + ny * overlap));
+            const tmpVx = puffs[i].vx; puffs[i].vx = puffs[j].vx; puffs[j].vx = tmpVx;
+            const tmpVy = puffs[i].vy; puffs[i].vy = puffs[j].vy; puffs[j].vy = tmpVy;
+          }
+        }
+      }
+      for (const p of puffs) {
+        if (p.done) continue;
+        p.el.style.left = p.x + 'px';
+        p.el.style.top = p.y + 'px';
+      }
+      activeGameLoop = requestAnimationFrame(step);
+    }
+    step();
+  }
+
+  // ---------- MINI-GAME 2: 🧸 小不點暖心點心＆抱抱派對！ ----------
+  function startHugGame() {
+    buddyView.classList.add('hidden');
+    minigamePanel.classList.add('show');
+    mgTitle.textContent = '🧸 點愛心點心送給小不點！';
+    mgArena.innerHTML = '';
+    const TOTAL = 5;
+    const slots = buildSlots(TOTAL, '🤍');
+    let score = 0;
+
+    speak('小不點肚子餓又想抱抱囉！快點點飄過來的愛心跟小點心送給小不點吧！');
+
+    const plushie = document.createElement('button');
+    plushie.className = 'plushie-center';
+    plushie.innerHTML = '<span>🧸</span><span style="font-size:15px;font-weight:900;color:#fbcfe8;">小不點</span>';
+    mgArena.appendChild(plushie);
+
+    plushie.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playPopSound(180);
+      plushie.classList.remove('happy-hop');
+      void plushie.offsetWidth;
+      plushie.classList.add('happy-hop');
+      const r = plushie.getBoundingClientRect();
+      spawnBurst(r.left + r.width / 2, r.top, ['#f472b6', '#fde047'], 14, '💛');
+    });
+
+    const goodies = ['🍓', '🍪', '🥛', '🧣', '💖', '🍰'];
+    const floaters = [];
+    const W_A = () => mgArena.clientWidth || 340;
+
+    function spawnTreat(idx) {
+      const el = document.createElement('button');
+      el.className = 'mg-target treat';
+      el.textContent = goodies[idx % goodies.length];
+      mgArena.appendChild(el);
+
+      const item = {
+        el,
+        x: 16 + (idx % 4) * ((W_A() - 80) / 3.2),
+        baseY: 16 + (idx % 2) * 52,
+        phase: Math.random() * Math.PI * 2,
+        vx: (Math.random() * 0.9 + 0.5) * (idx % 2 === 0 ? 1 : -1),
+        collected: false
+      };
+      floaters.push(item);
+
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (item.collected || score >= TOTAL) return;
+        item.collected = true;
+        playMagicChime();
+        el.style.transition = 'all 0.35s ease';
+        el.style.left = (W_A() / 2 - 28) + 'px';
+        el.style.top = '135px';
+        el.style.transform = 'scale(0.3)';
+        el.style.opacity = '0';
+
+        plushie.classList.remove('happy-hop');
+        void plushie.offsetWidth;
+        plushie.classList.add('happy-hop');
+
+        slots[score].textContent = '💖';
+        slots[score].classList.add('filled');
+        score++;
+
+        const r = plushie.getBoundingClientRect();
+        spawnBurst(r.left + r.width / 2, r.top, ['#f472b6', '#fbcfe8', '#fde047'], 22, '💖');
+
+        const cheers = ['阿姆阿姆～真好吃！', '小不點好開心喔！', '暖呼呼抱抱！', '貝貝最溫柔了！', '小不點愛心滿滿！過關囉！'];
+        speak(cheers[score - 1]);
+
+        if (score >= TOTAL) {
+          completed.hug = true;
+          document.getElementById('btnHug').classList.add('done');
+          playFanfare();
+          setTimeout(() => {
+            closeMiniGame();
+            auraRing.className = 'aura-ring love';
+            triggerSpriteAnim('jump');
+            setHappyEyes(2400);
+            setFeedback('🧸', '小不點吃飽飽抱緊緊！溫柔的貝貝拿到暖心星星！⭐');
+            updateStars();
+          }, 950);
+        }
+      });
+    }
+
+    for (let i = 0; i < TOTAL; i++) spawnTreat(i);
+
+    function step() {
+      const maxW = W_A() - 64;
+      for (const f of floaters) {
+        if (f.collected) continue;
+        f.phase += 0.045;
+        f.x += f.vx;
+        if (f.x < 8 || f.x > maxW) f.vx *= -1;
+        f.x = Math.max(8, Math.min(maxW, f.x));
+        const y = f.baseY + Math.sin(f.phase) * 14;
+        f.el.style.left = f.x + 'px';
+        f.el.style.top = y + 'px';
+      }
+      activeGameLoop = requestAnimationFrame(step);
+    }
+    step();
+  }
+
+  // ---------- MINI-GAME 3: ⚡ 閃電接星星大作戰！ ----------
+  function startSparkGame() {
+    buddyView.classList.add('hidden');
+    minigamePanel.classList.add('show');
+    mgTitle.textContent = '⚡ 快點接住 6 顆閃電魔法星！';
+    mgArena.innerHTML = '';
+    const TOTAL = 6;
+    const slots = buildSlots(TOTAL, '⚡');
+    let score = 0;
+
+    speak('閃電星星掉下來囉！貝貝快用小手點點它們，幫小精靈充滿十萬閃電能量吧！');
+
+    const W_A = () => mgArena.clientWidth || 340;
+    const H_A = () => mgArena.clientHeight || 205;
+    const orbs = [];
+
+    for (let i = 0; i < TOTAL; i++) {
+      const el = document.createElement('button');
+      el.className = 'mg-target star-orb';
+      el.textContent = i % 2 === 0 ? '⭐' : '⚡';
+      mgArena.appendChild(el);
+
+      const orb = {
+        el,
+        x: 12 + (i * ((W_A() - 70) / (TOTAL - 0.6))) % (W_A() - 66),
+        y: -20 - i * 28,
+        vy: 1.05 + (i % 3) * 0.28,
+        vx: (i % 2 === 0 ? 0.55 : -0.55),
+        caught: false
+      };
+      orbs.push(orb);
+
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (orb.caught) return;
+        orb.caught = true;
+        playPopSound(120 + score * 80);
+        const r = el.getBoundingClientRect();
+        spawnLightningBeam(r.left + 28, r.top + 28, W * 0.5, 60);
+        spawnBurst(r.left + 28, r.top + 28, ['#fde047', '#f59e0b', '#ffffff'], 24, '⚡');
+        el.remove();
+
+        slots[score].textContent = '⭐';
+        slots[score].classList.add('filled');
+        score++;
+
+        if (score < TOTAL) {
+          if (score % 2 === 1) speak('咻碰！接到閃電星了！');
+        } else {
+          completed.spark = true;
+          document.getElementById('btnSpark').classList.add('done');
+          playFanfare();
+          speak('太神啦！六顆閃電星星全部接住了，超級閃電大爆發！');
+          setTimeout(() => {
+            closeMiniGame();
+            auraRing.className = 'aura-ring super';
+            triggerSpriteAnim('jump');
+            setHappyEyes(2600);
+            setFeedback('⚡', '閃電能量百分百！守信用又勇敢的貝貝超讚！⭐');
+            updateStars();
+          }, 950);
+        }
+      });
+    }
+
+    function step() {
+      const maxW = W_A() - 62;
+      const maxH = H_A() - 62;
+      for (const o of orbs) {
+        if (o.caught) continue;
+        o.y += o.vy;
+        o.x += o.vx;
+        if (o.x < 6 || o.x > maxW) o.vx *= -1;
+        // Gentle bounce at bottom so a young kid never misses or loses!
+        if (o.y > maxH) {
+          o.y = maxH;
+          o.vy = -Math.abs(o.vy) * 0.92;
+        }
+        if (o.y < 6 && o.vy < 0) {
+          o.vy = Math.abs(o.vy);
+        }
+        o.el.style.left = o.x + 'px';
+        o.el.style.top = o.y + 'px';
+      }
+      activeGameLoop = requestAnimationFrame(step);
+    }
+    step();
+  }
+
+  document.getElementById('btnBrake').addEventListener('click', (e) => {
+    e.stopPropagation();
+    playMagicChime();
+    startBrakeGame();
+  });
+  document.getElementById('btnHug').addEventListener('click', (e) => {
+    e.stopPropagation();
+    playMagicChime();
+    startHugGame();
+  });
+  document.getElementById('btnSpark').addEventListener('click', (e) => {
+    e.stopPropagation();
+    playMagicChime();
+    startSparkGame();
+  });
+
+  // Replay Santa's full voice blessing
+  function playSantaVoice() {
+    playMagicChime();
+    setHappyEyes(2600);
+    setFeedback('🎅', 'Ho Ho Ho！聖誕老公公最喜歡聰明、善良又努力踩煞車的貝貝！');
+    speak('Ho Ho Ho！貝貝聖誕快樂！聖誕老公公知道你點子很多、很善良、也很努力練習踩煞車。不管遇到什麼困難，深呼吸、抱抱小不點，你永遠都是最棒的聖誕小勇士！', true);
+  }
+  document.getElementById('replayVoiceBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    playSantaVoice();
+  });
+  document.getElementById('santaHeaderBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    playSantaVoice();
+  });
+
+  // Tap or drag anywhere on the open sky to launch electric star fireworks
+  let lastDragSpark = 0;
+  document.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button') || e.target.closest('.play-card') || e.target.closest('.medal-modal') || e.target.closest('.snowbank')) return;
+    playPopSound(Math.floor(Math.random() * 200));
+    spawnBurst(e.clientX, e.clientY, ['#fde047', '#f59e0b', '#38bdf8', '#f472b6', '#ffffff'], 22, Math.random() > 0.5 ? '⚡' : '⭐');
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (e.buttons === 0 && e.pointerType === 'mouse') return;
+    if (e.target.closest('.play-card') || e.target.closest('.medal-modal')) return;
+    const now = performance.now();
+    if (now - lastDragSpark > 75) {
+      lastDragSpark = now;
+      spawnBurst(e.clientX, e.clientY, ['#fde047', '#38bdf8', '#ffffff'], 5, null);
+    }
   });
 })();
 </script>

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="Official North Pole Express interactive magic experience for Nala — glowing butterflies, owl post, secret ink, and Santa's potion workshop.">
 <title>Merry Christmas, Nala! ✨ North Pole Magic</title>
 <style>
   * {
@@ -15,11 +16,13 @@
   html, body {
     width: 100%;
     height: 100%;
+    min-height: 100dvh;
     overflow: hidden;
     font-family: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
-    background: radial-gradient(ellipse at 50% 20%, #1d2d57 0%, #0d1630 55%, #070b1a 100%);
+    background: radial-gradient(ellipse at 50% 18%, #212e5e 0%, #0f1838 55%, #070b1a 100%);
     color: #fdf6e3;
     user-select: none;
+    touch-action: manipulation;
   }
 
   #sky-canvas {
@@ -31,31 +34,77 @@
     pointer-events: none;
   }
 
-  /* Glowing Moon */
-  .moon {
+  /* ==================== INTERACTIVE SKY ELEMENTS ==================== */
+  /* Clickable Glowing Moon */
+  .moon-btn {
     position: fixed;
-    top: 7%;
-    right: 10%;
-    width: 74px;
-    height: 74px;
+    top: 16px;
+    left: 16px;
+    width: 68px;
+    height: 68px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fff9e6 0%, #fae09c 60%, #e5b961 100%);
-    box-shadow: 0 0 35px rgba(252, 233, 181, 0.55), 0 0 75px rgba(252, 233, 181, 0.25);
-    z-index: 1;
-    pointer-events: none;
+    border: none;
+    background: radial-gradient(circle at 35% 35%, #fff9e6 0%, #fae09c 58%, #e5b961 100%);
+    box-shadow: 0 0 34px rgba(252, 233, 181, 0.58), 0 0 76px rgba(252, 233, 181, 0.25);
+    z-index: 25;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: rgba(120, 75, 18, 0.72);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+  }
+  .moon-btn:active {
+    transform: scale(0.88);
+  }
+  .moon-btn.aurora-lit {
+    box-shadow: 0 0 40px rgba(216, 180, 254, 0.85), 0 0 90px rgba(167, 139, 250, 0.45);
   }
 
-  /* Sound toggle */
-  .sound-btn {
+  /* Butterfly Stardust Counter Pill */
+  .dust-pill {
+    position: fixed;
+    top: 18px;
+    left: 94px;
+    z-index: 25;
+    background: rgba(15, 25, 54, 0.72);
+    border: 1px solid rgba(232, 208, 148, 0.5);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    color: #fce9b5;
+    display: none;
+    align-items: center;
+    gap: 5px;
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.25s ease;
+  }
+  .dust-pill.show {
+    display: inline-flex;
+  }
+  .dust-pill.pop {
+    transform: scale(1.14);
+    box-shadow: 0 0 18px rgba(216, 180, 254, 0.75);
+  }
+
+  /* Top-Right Controls */
+  .top-controls {
     position: fixed;
     top: 14px;
     right: 14px;
-    z-index: 30;
+    z-index: 35;
+    display: flex;
+    gap: 8px;
+  }
+
+  .ctrl-btn {
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    border: 1px solid rgba(246, 224, 168, 0.45);
-    background: rgba(15, 25, 54, 0.65);
+    border: 1px solid rgba(246, 224, 168, 0.5);
+    background: rgba(15, 25, 54, 0.72);
     color: #fce9b5;
     font-size: 18px;
     display: flex;
@@ -63,23 +112,198 @@
     justify-content: center;
     cursor: pointer;
     backdrop-filter: blur(6px);
-    transition: transform 0.2s ease, background 0.2s ease;
+    transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
   }
-  .sound-btn:active {
-    transform: scale(0.92);
+  .ctrl-btn:active {
+    transform: scale(0.9);
+  }
+  .ctrl-btn.active {
+    background: linear-gradient(135deg, #6d4596, #8b5fbf);
+    border-color: #fce9b5;
+    box-shadow: 0 0 16px rgba(192, 132, 252, 0.65);
   }
 
-  /* Main stage */
+  /* Flying Snowy Owl Courier (Hogwarts / North Pole Post!) */
+  .owl-btn {
+    position: fixed;
+    top: 90px;
+    left: -170px;
+    z-index: 28;
+    background: rgba(20, 28, 60, 0.6);
+    border: 1px solid rgba(246, 224, 168, 0.55);
+    border-radius: 999px;
+    padding: 5px 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #fce9b5;
+    font-family: inherit;
+    font-size: 12px;
+    box-shadow: 0 0 22px rgba(252, 233, 181, 0.35);
+    backdrop-filter: blur(5px);
+  }
+  .owl-btn.flying {
+    animation: owlGlide 12.5s linear forwards;
+  }
+  .owl-emoji {
+    font-size: 22px;
+  }
+  @keyframes owlGlide {
+    0% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(30vw) translateY(-10px); }
+    50% { transform: translateX(62vw) translateY(8px); }
+    75% { transform: translateX(92vw) translateY(-8px); }
+    100% { transform: translateX(calc(100vw + 220px)) translateY(0); }
+  }
+
+  /* Floating Owl Post Toast Banner */
+  .owl-toast {
+    position: fixed;
+    top: 86px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    z-index: 45;
+    width: min(88vw, 340px);
+    background: linear-gradient(160deg, rgba(250, 245, 234, 0.97), rgba(242, 232, 212, 0.97));
+    color: #2b2338;
+    border: 2px solid #c5a059;
+    border-radius: 16px;
+    padding: 11px 15px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 26px rgba(216, 180, 254, 0.45);
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.48;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .owl-toast.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+  .owl-toast-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8b2635;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  /* Minimized Sky Mode Pill */
+  .return-pill {
+    display: none;
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 32;
+    background: linear-gradient(135deg, #6d4596, #8b5fbf);
+    border: 1.5px solid #fce9b5;
+    color: #fffaf0;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 9px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(192, 132, 252, 0.55);
+    white-space: nowrap;
+  }
+  .return-pill.show {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Constellation Star Hotspots (Clickable in Sky!) */
+  .constellation-star {
+    position: fixed;
+    z-index: 20;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    color: rgba(252, 233, 181, 0.85);
+    text-shadow: 0 0 10px rgba(252, 233, 181, 0.85);
+    transition: transform 0.25s ease, color 0.25s ease;
+    animation: starPulse 2.4s ease-in-out infinite;
+  }
+  .constellation-star.lit {
+    color: #e9d5ff;
+    transform: scale(1.35);
+    text-shadow: 0 0 16px #d8b4fe, 0 0 28px #fce9b5;
+  }
+  @keyframes starPulse {
+    0%, 100% { opacity: 0.72; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.14); }
+  }
+
+  /* ==================== BOTTOM ENCHANTED PROP DOCK ==================== */
+  .magic-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 26;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 10px 10px;
+    background: linear-gradient(to top, rgba(7, 11, 26, 0.82), transparent);
+    pointer-events: none;
+  }
+
+  .dock-btn {
+    pointer-events: auto;
+    background: rgba(16, 26, 56, 0.78);
+    border: 1px solid rgba(232, 208, 148, 0.48);
+    border-radius: 15px;
+    padding: 6px 10px;
+    min-width: 72px;
+    color: #fce9b5;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    backdrop-filter: blur(6px);
+    transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .dock-btn:active {
+    transform: scale(0.9);
+  }
+  .dock-btn .d-ico {
+    font-size: 20px;
+    line-height: 1.1;
+  }
+  .dock-btn .d-lbl {
+    font-size: 10.5px;
+    letter-spacing: 0.3px;
+    color: #e8d094;
+  }
+
+  /* ==================== MAIN STAGE ==================== */
   .stage {
     position: relative;
-    z-index: 10;
+    z-index: 15;
     width: 100%;
     height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 62px 14px 76px;
+    pointer-events: none;
   }
 
   /* ==================== INTRO SCREEN ==================== */
@@ -87,35 +311,36 @@
     text-align: center;
     max-width: 360px;
     animation: fadeInUp 0.9s ease forwards;
+    pointer-events: auto;
   }
 
   .north-pole-tag {
     display: inline-block;
     font-size: 11px;
-    letter-spacing: 3px;
+    letter-spacing: 2.8px;
     text-transform: uppercase;
     color: #e8d094;
-    border: 1px solid rgba(232, 208, 148, 0.4);
+    border: 1px solid rgba(232, 208, 148, 0.45);
     padding: 5px 14px;
     border-radius: 20px;
-    background: rgba(16, 26, 56, 0.55);
-    margin-bottom: 18px;
+    background: rgba(16, 26, 56, 0.65);
+    margin-bottom: 14px;
   }
 
   .intro-title {
-    font-size: 30px;
+    font-size: 29px;
     line-height: 1.25;
     color: #fce9b5;
     text-shadow: 0 2px 14px rgba(246, 206, 118, 0.45);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   .intro-sub {
-    font-size: 14px;
+    font-size: 13.5px;
     font-style: italic;
     color: #cbd5e1;
-    margin-bottom: 30px;
-    line-height: 1.6;
+    margin-bottom: 24px;
+    line-height: 1.55;
   }
 
   .gift-btn {
@@ -131,178 +356,397 @@
   }
 
   .envelope-orb {
-    width: 132px;
-    height: 132px;
+    width: 128px;
+    height: 128px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, rgba(167, 139, 250, 0.35), rgba(246, 206, 118, 0.22) 55%, rgba(15, 25, 54, 0.7) 100%);
-    border: 1.5px solid rgba(246, 224, 168, 0.65);
-    box-shadow: 0 0 32px rgba(192, 132, 252, 0.38), 0 0 60px rgba(246, 206, 118, 0.22);
+    background: radial-gradient(circle at 35% 30%, rgba(167, 139, 250, 0.36), rgba(246, 206, 118, 0.22) 55%, rgba(15, 25, 54, 0.72) 100%);
+    border: 1.5px solid rgba(246, 224, 168, 0.68);
+    box-shadow: 0 0 32px rgba(192, 132, 252, 0.4), 0 0 60px rgba(246, 206, 118, 0.22);
     display: flex;
     align-items: center;
     justify-content: center;
     animation: floatPulse 2.8s ease-in-out infinite;
     transition: transform 0.25s ease;
   }
-
   .gift-btn:active .envelope-orb {
     transform: scale(0.92);
   }
 
   .tap-hint {
-    margin-top: 18px;
+    margin-top: 16px;
     font-size: 14px;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
     color: #fce9b5;
     background: linear-gradient(135deg, #8b2635, #a83244);
     border: 1px solid #e8c982;
     padding: 10px 24px;
     border-radius: 999px;
-    box-shadow: 0 6px 20px rgba(139, 38, 53, 0.45);
+    box-shadow: 0 6px 20px rgba(139, 38, 53, 0.48);
   }
 
-  /* ==================== REVEAL CARD ==================== */
+  /* ==================== REVEALED PARCHMENT MAGIC CARD ==================== */
   .magic-card {
     display: none;
     width: 100%;
-    max-width: 390px;
-    max-height: 86vh;
+    max-width: 396px;
+    max-height: calc(100dvh - 142px);
     overflow-y: auto;
-    background: linear-gradient(165deg, rgba(250, 246, 238, 0.96), rgba(245, 237, 222, 0.96));
+    background: linear-gradient(165deg, rgba(251, 247, 239, 0.96), rgba(244, 235, 218, 0.96));
     color: #232a36;
     border-radius: 18px;
-    padding: 24px 22px 20px;
+    padding: 16px 18px 16px;
     border: 2px solid #c5a059;
     box-shadow:
-      0 18px 50px rgba(0, 0, 0, 0.55),
-      0 0 35px rgba(192, 132, 252, 0.28),
+      0 18px 50px rgba(0, 0, 0, 0.58),
+      0 0 36px rgba(192, 132, 252, 0.3),
       inset 0 0 0 5px rgba(197, 160, 89, 0.22);
     text-align: center;
     position: relative;
+    pointer-events: auto;
   }
-
   .magic-card.show {
     display: block;
-    animation: cardUnfold 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: cardUnfold 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .magic-card.minimized {
+    display: none !important;
+  }
+
+  /* Clickable Wax Seal on Top-Right of Parchment */
+  .wax-seal {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid #e8c982;
+    background: radial-gradient(circle at 35% 30%, #b93849, #7c1d2b);
+    color: #fce9b5;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(124, 29, 43, 0.45);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .wax-seal:active {
+    transform: scale(0.86) rotate(-12deg);
   }
 
   .card-badge {
     font-size: 10px;
-    letter-spacing: 2.5px;
+    letter-spacing: 2.3px;
     text-transform: uppercase;
     color: #8a6f3b;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
 
   .card-heading {
-    font-size: 27px;
+    font-size: 24px;
     color: #8b2635;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     line-height: 1.2;
   }
 
   .card-subname {
-    font-size: 13px;
+    font-size: 12px;
     font-style: italic;
     color: #5b3a7a;
-    margin-bottom: 14px;
-  }
-
-  .divider {
-    width: 68%;
-    height: 1px;
-    margin: 0 auto 14px;
-    background: linear-gradient(90deg, transparent, #c5a059, transparent);
-  }
-
-  .card-msg {
-    font-size: 14.5px;
-    line-height: 1.65;
-    color: #2b3240;
-    margin-bottom: 14px;
-    text-align: left;
-  }
-
-  .card-msg p {
     margin-bottom: 10px;
   }
 
+  /* Mode Switch Tabs (Letter / Potion Workshop / Secret Spells) */
+  .card-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    background: rgba(197, 160, 89, 0.14);
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    border-radius: 10px;
+    padding: 6px 4px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5b4320;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #6d4596, #8b5fbf);
+    border-color: #c5a059;
+    color: #fffaf0;
+    box-shadow: 0 4px 12px rgba(91, 58, 122, 0.3);
+  }
+
+  .tab-pane {
+    display: none;
+  }
+  .tab-pane.active {
+    display: block;
+    animation: fadeIn 0.28s ease forwards;
+  }
+
+  /* TAB 1: LETTER + INVISIBLE INK */
+  .card-msg {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: #2b3240;
+    margin-bottom: 10px;
+    text-align: left;
+  }
+  .card-msg p {
+    margin-bottom: 8px;
+  }
   .card-msg p:last-child {
     margin-bottom: 0;
   }
 
-  .wish-box {
-    background: rgba(157, 123, 181, 0.12);
-    border: 1px dashed rgba(139, 92, 173, 0.45);
+  /* Invisible Ink Secret Box */
+  .secret-ink {
+    background: rgba(91, 58, 122, 0.08);
+    border: 1.5px dashed rgba(139, 92, 173, 0.48);
     border-radius: 12px;
-    padding: 12px 14px;
-    margin: 14px 0;
-    font-size: 13.5px;
+    padding: 10px 12px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: all 0.35s ease;
+  }
+  .secret-ink.revealed {
+    background: linear-gradient(135deg, rgba(233, 213, 255, 0.45), rgba(254, 243, 199, 0.6));
+    border-style: solid;
+    border-color: #c5a059;
+    box-shadow: 0 0 18px rgba(192, 132, 252, 0.25);
+  }
+  .secret-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #6d4596;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .secret-text {
+    font-size: 13px;
     font-style: italic;
     color: #4c2d6e;
-    min-height: 54px;
+    line-height: 1.45;
+  }
+
+  .wish-box {
+    background: rgba(157, 123, 181, 0.12);
+    border: 1px solid rgba(197, 160, 89, 0.42);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin: 8px 0 10px;
+    font-size: 13px;
+    font-style: italic;
+    color: #4c2d6e;
+    min-height: 48px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: opacity 0.25s ease;
+    cursor: pointer;
+    transition: opacity 0.22s ease;
   }
 
   .sparkle-btn {
     background: linear-gradient(135deg, #6d4596, #8b5fbf);
     color: #fffaf0;
     border: 1px solid #e6c989;
-    padding: 10px 18px;
+    padding: 9px 18px;
     border-radius: 999px;
     font-family: inherit;
-    font-size: 13.5px;
+    font-size: 13px;
     cursor: pointer;
     box-shadow: 0 5px 15px rgba(91, 58, 122, 0.32);
     transition: transform 0.15s ease;
   }
-
   .sparkle-btn:active {
     transform: scale(0.95);
   }
 
   .card-sign {
-    margin-top: 14px;
-    font-size: 13px;
+    margin-top: 10px;
+    font-size: 12px;
     font-style: italic;
     color: #6b7280;
   }
-
   .card-sign strong {
     display: block;
     margin-top: 2px;
-    font-size: 18px;
+    font-size: 16px;
     font-style: normal;
     color: #8b2635;
   }
 
-  .bottom-hint {
-    margin-top: 14px;
-    font-size: 11.5px;
-    color: rgba(252, 233, 181, 0.78);
-    letter-spacing: 0.4px;
-    text-align: center;
-    opacity: 0;
-    transition: opacity 0.8s ease;
+  /* TAB 2: POTION CAULDRON WORKSHOP */
+  .potion-intro {
+    font-size: 12.5px;
+    color: #4b5563;
+    margin-bottom: 8px;
+    font-style: italic;
   }
-  .bottom-hint.visible {
-    opacity: 1;
+  .cauldron-box {
+    background: radial-gradient(circle at 50% 60%, #2e1065, #1e1b4b);
+    border: 2px solid #c5a059;
+    border-radius: 16px;
+    padding: 12px 10px;
+    margin-bottom: 10px;
+    color: #fef3c7;
+    position: relative;
+    overflow: hidden;
+  }
+  .cauldron-emoji {
+    font-size: 38px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+  .cauldron-emoji.brew-shake {
+    animation: brewShake 0.55s ease;
+  }
+  @keyframes brewShake {
+    0%, 100% { transform: rotate(0) scale(1); }
+    25% { transform: rotate(-12deg) scale(1.14); }
+    55% { transform: rotate(12deg) scale(1.14); }
+    80% { transform: rotate(-6deg) scale(1.06); }
+  }
+  .cauldron-slots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 6px 0;
+  }
+  .p-slot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px dashed rgba(252, 233, 181, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .p-slot.filled {
+    border-style: solid;
+    border-color: #fde047;
+    background: rgba(192, 132, 252, 0.32);
+  }
+  .potion-result {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #f3e8ff;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 4px;
   }
 
+  .ing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .ing-btn {
+    background: #fffdf8;
+    border: 1.5px solid rgba(197, 160, 89, 0.55);
+    border-radius: 12px;
+    padding: 8px 4px;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .ing-btn:active {
+    transform: scale(0.92);
+  }
+  .ing-btn.picked {
+    background: #f3e8ff;
+    border-color: #8b5fbf;
+  }
+  .ing-btn .i-ico {
+    font-size: 22px;
+  }
+  .ing-btn .i-name {
+    font-size: 10.5px;
+    color: #3b2d4d;
+    font-weight: 700;
+  }
+
+  /* TAB 3: WAND SPELLBOOK */
+  .spell-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .spell-card {
+    background: #fffdf8;
+    border: 1.5px solid rgba(197, 160, 89, 0.55);
+    border-radius: 13px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .spell-card:active {
+    transform: scale(0.96);
+  }
+  .spell-card:hover {
+    border-color: #8b5fbf;
+    box-shadow: 0 4px 12px rgba(109, 69, 150, 0.18);
+  }
+  .spell-icon {
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .spell-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #5b3a7a;
+  }
+  .spell-desc {
+    font-size: 11.5px;
+    color: #6b7280;
+    line-height: 1.35;
+  }
+
+  .quest-bar {
+    background: rgba(109, 69, 150, 0.1);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    color: #4c2d6e;
+    line-height: 1.4;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
   @keyframes floatPulse {
     0%, 100% { transform: translateY(0px) scale(1); }
     50% { transform: translateY(-7px) scale(1.03); }
   }
-
   @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(18px); }
     to { opacity: 1; transform: translateY(0); }
   }
-
   @keyframes cardUnfold {
-    from { opacity: 0; transform: scale(0.86) translateY(20px); }
+    from { opacity: 0; transform: scale(0.88) translateY(18px); }
     to { opacity: 1; transform: scale(1) translateY(0); }
   }
 </style>
@@ -310,20 +754,54 @@
 <body>
 
 <canvas id="sky-canvas"></canvas>
-<div class="moon"></div>
-<button class="sound-btn" id="soundBtn" aria-label="Toggle music">🔇</button>
 
-<main class="stage" id="stage">
-  <!-- INTRO -->
+<!-- CLICKABLE MOON -->
+<button class="moon-btn" id="moonBtn" aria-label="Tap the glowing moon" title="Tap the moon for starlight!">✨</button>
+
+<!-- BUTTERFLY STARDUST COUNTER -->
+<button class="dust-pill" id="dustPill" title="Tap flying butterflies in the sky to catch Stardust!">
+  <span>🦋</span>
+  <span id="dustCount">0 / 7</span>
+</button>
+
+<!-- CLICKABLE CONSTELLATION STARS IN SKY -->
+<button class="constellation-star" id="cStar0" style="top:17%; left:18%;" aria-label="Star 1">✦</button>
+<button class="constellation-star" id="cStar1" style="top:13%; left:44%;" aria-label="Star 2">✦</button>
+<button class="constellation-star" id="cStar2" style="top:20%; right:16%;" aria-label="Star 3">✦</button>
+<button class="constellation-star" id="cStar3" style="bottom:20%; left:14%;" aria-label="Star 4">✦</button>
+<button class="constellation-star" id="cStar4" style="bottom:19%; right:14%;" aria-label="Star 5">✦</button>
+
+<!-- FLYING SNOWY OWL POST -->
+<button class="owl-btn" id="owlBtn" aria-label="Catch the Snowy Owl Post">
+  <span class="owl-emoji">🦉</span>
+  <span>✉️ Owl Post! Tap me</span>
+</button>
+
+<!-- OWL POST / SECRET TOAST -->
+<div class="owl-toast" id="owlToast" role="status">
+  <div class="owl-toast-title" id="toastTitle">🦉 North Pole Owl Post</div>
+  <div id="toastBody"></div>
+</div>
+
+<!-- TOP-RIGHT CONTROLS -->
+<div class="top-controls">
+  <button class="ctrl-btn" id="skyToggleBtn" aria-label="Explore Night Sky" title="Explore Night Sky" style="display:none;">🔭</button>
+  <button class="ctrl-btn" id="soundBtn" aria-label="Toggle music" title="Toggle music">🔇</button>
+</div>
+
+<!-- RETURN TO PARCHMENT PILL -->
+<button class="return-pill" id="returnPill">📜 Open Santa’s Parchment Card</button>
+
+<main class="stage">
+  <!-- INTRO SCREEN -->
   <section class="intro-box" id="introBox">
     <div class="north-pole-tag">North Pole Express • Dec 25</div>
     <h1 class="intro-title">A Special Delivery<br>for Nala ✨</h1>
-    <p class="intro-sub">A little bit of Christmas magic flew all the way from the North Pole just for you.</p>
+    <p class="intro-sub">A bit of Hogwarts-style Christmas magic &amp; glowing wisteria butterflies flew all the way from the North Pole just for you.</p>
 
     <button class="gift-btn" id="openBtn">
       <div class="envelope-orb">
-        <!-- Glowing violet-gold butterfly icon -->
-        <svg width="76" height="62" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+        <svg width="74" height="60" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#e9d5ff"/>
@@ -340,40 +818,140 @@
           <path d="M50,26 Q57,14 64,16" fill="none" stroke="#fce9b5" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
       </div>
-      <span class="tap-hint">✨ Tap to Open the Magic ✨</span>
+      <span class="tap-hint">✨ Tap to Break the Seal ✨</span>
     </button>
   </section>
 
-  <!-- REVEALED MAGIC CARD -->
+  <!-- REVEALED MAGIC CARD WITH 3 INTERACTIVE TABS -->
   <section class="magic-card" id="magicCard">
+    <button class="wax-seal" id="waxSeal" title="Official North Pole Wax Seal">🦋</button>
+
     <div class="card-badge">★ Official North Pole Magic ★</div>
     <h2 class="card-heading">Merry Christmas, Nala!</h2>
     <div class="card-subname">Certified Nice List • 2026</div>
-    <div class="divider"></div>
 
-    <div class="card-msg">
-      <p><strong>Ho Ho Ho!</strong> You found the secret North Pole magic! 🎄✨</p>
-      <p>The elves and I sent these glowing butterflies across the snowy night sky to bring you extra courage, laughter, and sparkles for your 11th year.</p>
-      <p>Just like Shinobu, remember how wonderful it is to be gentle, clever, and brave—and always keep smiling!</p>
+    <!-- 3 Interactive Tabs -->
+    <div class="card-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="letter">📜 Letter</button>
+      <button class="tab-btn" data-tab="potions">🧪 Potions</button>
+      <button class="tab-btn" data-tab="spells">🪄 Spells</button>
     </div>
 
-    <div class="wish-box" id="wishBox">
-      “May your new year shine bright with magic, joy, and sweet surprises!” ✨
+    <!-- TAB 1: SANTA'S LETTER + INVISIBLE INK + BLESSINGS -->
+    <div class="tab-pane active" id="tab-letter">
+      <div class="card-msg">
+        <p><strong>Ho Ho Ho!</strong> You unlocked the secret North Pole magic! 🎄✨</p>
+        <p>The elves and I sent these glowing butterflies across the snowy sky to bring you extra courage, laughter, and sparkles for your 11th year. Just like Shinobu, remember how wonderful it is to be gentle, clever, and brave—and always keep smiling!</p>
+      </div>
+
+      <!-- Clickable Invisible Ink Secret P.S. -->
+      <div class="secret-ink" id="secretInk" role="button" tabindex="0">
+        <div class="secret-label" id="secretLabel">🪄 Tap to Cast “Revelio” on Secret Ink</div>
+        <div class="secret-text" id="secretText">• • • Hidden North Pole Message Sealed in Starlight • • •</div>
+      </div>
+
+      <div class="wish-box" id="wishBox" title="Tap for another blessing!">
+        “May your new year shine bright with magic, joy, and sweet surprises!” ✨
+      </div>
+
+      <button class="sparkle-btn" id="sparkleBtn">🦋 Another Magic Blessing</button>
+
+      <div class="card-sign">
+        Always cheering for you,
+        <strong>Santa Claus &amp; the Elves 🎅</strong>
+      </div>
     </div>
 
-    <button class="sparkle-btn" id="sparkleBtn">🦋 Tap for Another Magic Blessing</button>
+    <!-- TAB 2: NORTH POLE POTION CAULDRON -->
+    <div class="tab-pane" id="tab-potions">
+      <p class="potion-intro">Pick any 3 magical ingredients to brew a Christmas elixir!</p>
+      <div class="cauldron-box">
+        <div class="cauldron-emoji" id="cauldronEmoji">⚗️</div>
+        <div class="cauldron-slots">
+          <div class="p-slot" id="pSlot0">?</div>
+          <div class="p-slot" id="pSlot1">?</div>
+          <div class="p-slot" id="pSlot2">?</div>
+        </div>
+        <div class="potion-result" id="potionResult">Tap 3 bottles below to start brewing...</div>
+      </div>
 
-    <div class="card-sign">
-      Always cheering for you,
-      <strong>Santa Claus &amp; the Elves 🎅</strong>
+      <div class="ing-grid">
+        <button class="ing-btn" data-ing="wisteria" data-ico="🟣">
+          <span class="i-ico">🟣</span><span class="i-name">Wisteria Glow</span>
+        </button>
+        <button class="ing-btn" data-ing="star" data-ico="⭐">
+          <span class="i-ico">⭐</span><span class="i-name">Starlight Dust</span>
+        </button>
+        <button class="ing-btn" data-ing="snow" data-ico="❄️">
+          <span class="i-ico">❄️</span><span class="i-name">Snowdrop Dew</span>
+        </button>
+        <button class="ing-btn" data-ing="cocoa" data-ico="🍫">
+          <span class="i-ico">🍫</span><span class="i-name">Elf Cocoa</span>
+        </button>
+        <button class="ing-btn" data-ing="owl" data-ico="🦉">
+          <span class="i-ico">🦉</span><span class="i-name">Owl Feather</span>
+        </button>
+        <button class="ing-btn" data-ing="pine" data-ico="🎄">
+          <span class="i-ico">🎄</span><span class="i-name">Pine Sparkle</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 3: WAND SPELLBOOK & NIGHT SKY QUEST -->
+    <div class="tab-pane" id="tab-spells">
+      <div class="spell-list">
+        <button class="spell-card" id="spellButterfly">
+          <span class="spell-icon">🦋</span>
+          <div>
+            <div class="spell-name">Butterfly Dance (Shinobu Charm)</div>
+            <div class="spell-desc">Summon a swirling ring of glowing violet &amp; gold wisteria butterflies!</div>
+          </div>
+        </button>
+        <button class="spell-card" id="spellLumos">
+          <span class="spell-icon">🕯️</span>
+          <div>
+            <div class="spell-name">Lumos Maxima! (Great Hall Candles)</div>
+            <div class="spell-desc">Float enchanted golden candles &amp; warm starlight upward across the night sky.</div>
+          </div>
+        </button>
+        <button class="spell-card" id="spellAurora">
+          <span class="spell-icon">🌌</span>
+          <div>
+            <div class="spell-name">Expecto Aurora! (Northern Lights)</div>
+            <div class="spell-desc">Paint violet-emerald North Pole auroras &amp; shooting stars across the sky!</div>
+          </div>
+        </button>
+      </div>
+      <div class="quest-bar" id="questBar">
+        ✨ <strong>Sky Secrets:</strong> Tap 🔭 to explore! Catch <strong>7 flying butterflies</strong>, connect the <strong>5 glowing stars (✦)</strong>, or catch the <strong>Snowy Owl 🦉</strong>!
+      </div>
     </div>
   </section>
-
-  <div class="bottom-hint" id="bottomHint">✨ Tip: Tap anywhere on the starry sky to summon glowing butterflies! ✨</div>
 </main>
+
+<!-- BOTTOM INTERACTIVE MAGIC PROP DOCK -->
+<footer class="magic-dock" aria-label="Interactive Christmas Magic Props">
+  <button class="dock-btn" id="dockCandle">
+    <span class="d-ico">🕯️</span>
+    <span class="d-lbl">Float Candle</span>
+  </button>
+  <button class="dock-btn" id="dockOwl">
+    <span class="d-ico">🦉</span>
+    <span class="d-lbl">Owl Post</span>
+  </button>
+  <button class="dock-btn" id="dockSwarm">
+    <span class="d-ico">🦋</span>
+    <span class="d-lbl">Butterflies</span>
+  </button>
+  <button class="dock-btn" id="dockSky">
+    <span class="d-ico">🔭</span>
+    <span class="d-lbl" id="dockSkyLbl">Sky View</span>
+  </button>
+</footer>
 
 <script>
 (function() {
+  /* ==================== CANVAS: STARS, AURORA, CANDLES, SHOOTING STARS & CATCHABLE BUTTERFLIES ==================== */
   const canvas = document.getElementById('sky-canvas');
   const ctx = canvas.getContext('2d');
   let W = 0, H = 0;
@@ -385,63 +963,88 @@
   window.addEventListener('resize', resize);
   resize();
 
-  // Stars
-  const stars = Array.from({ length: 75 }, () => ({
+  const stars = Array.from({ length: 85 }, () => ({
     x: Math.random() * W,
-    y: Math.random() * H * 0.85,
+    y: Math.random() * H * 0.88,
     r: Math.random() * 1.6 + 0.4,
     phase: Math.random() * Math.PI * 2,
     speed: Math.random() * 0.025 + 0.01
   }));
 
-  // Snowflakes
-  const flakes = Array.from({ length: 65 }, () => ({
+  const flakes = Array.from({ length: 60 }, () => ({
     x: Math.random() * W,
     y: Math.random() * H,
-    r: Math.random() * 2.6 + 1,
-    vy: Math.random() * 0.9 + 0.45,
-    vx: Math.random() * 0.5 - 0.25,
-    alpha: Math.random() * 0.6 + 0.3
+    r: Math.random() * 2.5 + 1,
+    vy: Math.random() * 0.85 + 0.4,
+    vx: Math.random() * 0.45 - 0.22,
+    alpha: Math.random() * 0.55 + 0.3
   }));
 
-  // Magical glowing butterflies
   const butterflies = [];
   const sparkles = [];
+  const floatingCandles = [];
+  const shootingStars = [];
+  let auroraIntensity = 0.22;
+  let auroraTarget = 0.22;
+  let auroraPhase = 0;
 
   function spawnButterfly(x, y, burst = false) {
     const angle = Math.random() * Math.PI * 2;
-    const speed = burst ? (Math.random() * 1.8 + 0.9) : (Math.random() * 0.9 + 0.45);
+    const speed = burst ? (Math.random() * 1.8 + 0.85) : (Math.random() * 0.9 + 0.45);
     butterflies.push({
       x: x !== undefined ? x : Math.random() * W,
-      y: y !== undefined ? y : H * (0.25 + Math.random() * 0.55),
+      y: y !== undefined ? y : H * (0.18 + Math.random() * 0.65),
       vx: Math.cos(angle) * speed,
-      vy: (burst ? Math.sin(angle) * speed - 0.5 : (Math.random() - 0.55) * 0.7),
-      size: Math.random() * 7 + 9,
+      vy: burst ? (Math.sin(angle) * speed - 0.4) : (Math.random() - 0.55) * 0.65,
+      size: Math.random() * 8 + 11,
       flap: Math.random() * Math.PI * 2,
       flapSpeed: Math.random() * 0.14 + 0.14,
-      hue: Math.random() > 0.35 ? 275 : 44, // violet & gold
+      hue: Math.random() > 0.32 ? 275 : 44,
       life: 1,
-      decay: burst ? 0.0022 : 0.0005
+      decay: burst ? 0.0014 : 0.00035
     });
   }
 
-  function spawnSparkles(x, y, count = 14) {
+  function spawnSparkles(x, y, count = 16, palette = ['#fce9b5', '#d8b4fe', '#ffffff']) {
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
-      const sp = Math.random() * 2.8 + 0.8;
+      const sp = Math.random() * 3.2 + 0.7;
       sparkles.push({
         x, y,
         vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp - 0.4,
-        r: Math.random() * 2.5 + 1,
-        color: Math.random() > 0.4 ? '#fce9b5' : '#d8b4fe',
+        vy: Math.sin(a) * sp - 0.5,
+        r: Math.random() * 2.7 + 1.1,
+        color: palette[Math.floor(Math.random() * palette.length)],
         life: 1
       });
     }
   }
 
-  // Initial ambient butterflies
-  for (let i = 0; i < 6; i++) spawnButterfly();
+  function spawnFloatingCandle(x, y) {
+    floatingCandles.push({
+      x: x !== undefined ? x : (W * 0.12 + Math.random() * W * 0.76),
+      y: y !== undefined ? y : (H - 55),
+      vy: -(Math.random() * 0.65 + 0.55),
+      sway: Math.random() * Math.PI * 2,
+      life: 1
+    });
+  }
+
+  function spawnShootingStar() {
+    shootingStars.push({
+      x: Math.random() * W * 0.7 + W * 0.15,
+      y: Math.random() * H * 0.28 + 20,
+      vx: (Math.random() > 0.5 ? 1 : -1) * (Math.random() * 5 + 6),
+      vy: Math.random() * 2.5 + 2.2,
+      life: 1
+    });
+  }
+
+  for (let i = 0; i < 8; i++) spawnButterfly();
+
+  // Constellation link tracking
+  const constellationStars = [0, 1, 2, 3, 4].map(i => document.getElementById('cStar' + i));
+  const litConstellation = new Set();
 
   function drawButterfly(b) {
     const wingScale = 0.35 + Math.abs(Math.sin(b.flap)) * 0.65;
@@ -450,28 +1053,24 @@
     ctx.rotate(Math.atan2(b.vy, b.vx) * 0.25);
     ctx.globalAlpha = Math.max(0, Math.min(1, b.life));
 
-    // Soft glow
-    ctx.shadowBlur = 14;
-    ctx.shadowColor = b.hue === 275 ? 'rgba(216, 180, 254, 0.9)' : 'rgba(252, 233, 181, 0.9)';
+    ctx.shadowBlur = 16;
+    ctx.shadowColor = b.hue === 275 ? 'rgba(216, 180, 254, 0.95)' : 'rgba(252, 233, 181, 0.95)';
 
     const s = b.size;
-    ctx.fillStyle = b.hue === 275 ? 'rgba(192, 132, 252, 0.85)' : 'rgba(252, 224, 150, 0.85)';
+    ctx.fillStyle = b.hue === 275 ? 'rgba(192, 132, 252, 0.88)' : 'rgba(252, 224, 150, 0.88)';
     ctx.strokeStyle = '#fce9b5';
-    ctx.lineWidth = 0.8;
+    ctx.lineWidth = 0.9;
 
-    // Left wing
     ctx.beginPath();
     ctx.ellipse(-s * 0.55 * wingScale, -s * 0.2, s * 0.62 * wingScale, s * 0.42, -0.35, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
-    // Right wing
     ctx.beginPath();
     ctx.ellipse(s * 0.55 * wingScale, -s * 0.2, s * 0.62 * wingScale, s * 0.42, 0.35, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
-    // Lower wings
     ctx.beginPath();
     ctx.ellipse(-s * 0.35 * wingScale, s * 0.32, s * 0.38 * wingScale, s * 0.28, 0.3, 0, Math.PI * 2);
     ctx.ellipse(s * 0.35 * wingScale, s * 0.32, s * 0.38 * wingScale, s * 0.28, -0.3, 0, Math.PI * 2);
@@ -480,10 +1079,53 @@
     ctx.restore();
   }
 
+  function drawAurora() {
+    auroraPhase += 0.008;
+    auroraIntensity += (auroraTarget - auroraIntensity) * 0.025;
+    if (auroraTarget > 0.25) auroraTarget -= 0.0012;
+
+    const grad = ctx.createLinearGradient(0, 0, W, H * 0.55);
+    grad.addColorStop(0, `rgba(168, 85, 247, ${auroraIntensity * 0.42})`);
+    grad.addColorStop(0.5, `rgba(52, 211, 153, ${auroraIntensity * 0.34})`);
+    grad.addColorStop(1, `rgba(252, 233, 181, ${auroraIntensity * 0.25})`);
+
+    ctx.save();
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    for (let x = 0; x <= W; x += 36) {
+      const y = H * 0.22 + Math.sin(x * 0.008 + auroraPhase) * 34 + Math.cos(x * 0.015 - auroraPhase) * 18;
+      ctx.lineTo(x, y);
+    }
+    ctx.lineTo(W, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawConstellationLines() {
+    if (litConstellation.size < 2) return;
+    const pts = Array.from(litConstellation).map((idx) => {
+      const r = constellationStars[idx].getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    });
+    ctx.save();
+    ctx.strokeStyle = 'rgba(233, 213, 255, 0.55)';
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = '#d8b4fe';
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+    if (litConstellation.size === 5) ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function animate() {
     ctx.clearRect(0, 0, W, H);
+    drawAurora();
 
-    // Draw stars
     for (const st of stars) {
       st.phase += st.speed;
       const a = 0.35 + Math.sin(st.phase) * 0.45;
@@ -493,7 +1135,58 @@
       ctx.fill();
     }
 
-    // Draw snow
+    drawConstellationLines();
+
+    // Shooting stars
+    for (let i = shootingStars.length - 1; i >= 0; i--) {
+      const s = shootingStars[i];
+      s.x += s.vx;
+      s.y += s.vy;
+      s.life -= 0.025;
+      if (s.life <= 0) { shootingStars.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = s.life;
+      ctx.strokeStyle = '#fce9b5';
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = '#d8b4fe';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(s.x - s.vx * 5, s.y - s.vy * 5);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Floating Hogwarts-style Candles
+    for (let i = floatingCandles.length - 1; i >= 0; i--) {
+      const c = floatingCandles[i];
+      c.sway += 0.04;
+      c.y += c.vy;
+      c.x += Math.sin(c.sway) * 0.3;
+      if (c.y < -30) c.life -= 0.05;
+      if (c.life <= 0) { floatingCandles.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, c.life);
+      // Warm glow halo
+      const halo = ctx.createRadialGradient(c.x, c.y - 12, 2, c.x, c.y - 12, 26);
+      halo.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
+      halo.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y - 12, 26, 0, Math.PI * 2);
+      ctx.fill();
+      // Candle wax body
+      ctx.fillStyle = '#fffbeb';
+      ctx.fillRect(c.x - 4, c.y - 6, 8, 22);
+      // Flame
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.ellipse(c.x, c.y - 11, 3.2, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Snowflakes
     for (const f of flakes) {
       f.y += f.vy;
       f.x += f.vx + Math.sin(f.y * 0.015) * 0.3;
@@ -506,7 +1199,7 @@
       ctx.fill();
     }
 
-    // Draw butterflies
+    // Butterflies
     for (let i = butterflies.length - 1; i >= 0; i--) {
       const b = butterflies[i];
       b.flap += b.flapSpeed;
@@ -520,9 +1213,9 @@
       drawButterfly(b);
       if (b.life <= 0) butterflies.splice(i, 1);
     }
-    if (butterflies.length < 6) spawnButterfly();
+    if (butterflies.length < 8) spawnButterfly();
 
-    // Draw sparkles
+    // Sparkles
     for (let i = sparkles.length - 1; i >= 0; i--) {
       const sp = sparkles[i];
       sp.x += sp.vx;
@@ -542,11 +1235,44 @@
   }
   animate();
 
-  // Gentle Music Box (Web Audio API - "We Wish You a Merry Christmas")
+  /* ==================== WEB AUDIO: MUSIC BOX + SPELL CHIMES ==================== */
   let audioCtx = null;
   let musicPlaying = false;
   let musicTimer = null;
   const soundBtn = document.getElementById('soundBtn');
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playNote(freq, startTime, dur, vol = 0.1, type = 'sine') {
+    const ac = ensureAudio();
+    if (!ac) return;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, startTime);
+    gain.gain.setValueAtTime(0.001, startTime);
+    gain.gain.exponentialRampToValueAtTime(vol, startTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0008, startTime + dur * 1.4);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(startTime);
+    osc.stop(startTime + dur * 1.5);
+  }
+
+  function playSparkleChime(high = false) {
+    const ac = ensureAudio();
+    if (!ac) return;
+    const notes = high ? [659.25, 880, 1046.5, 1318.5] : [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((f, idx) => playNote(f, ac.currentTime + idx * 0.075, 0.24, 0.09, 'triangle'));
+  }
 
   const melody = [
     [392.00, 0.35], [523.25, 0.35], [523.25, 0.18], [587.33, 0.18], [523.25, 0.18], [493.88, 0.18],
@@ -558,37 +1284,18 @@
     [440.00, 0.35], [587.33, 0.35], [493.88, 0.35], [523.25, 0.70]
   ];
 
-  function playNote(freq, startTime, dur) {
-    if (!audioCtx) return;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, startTime);
-    gain.gain.setValueAtTime(0.001, startTime);
-    gain.gain.exponentialRampToValueAtTime(0.11, startTime + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0008, startTime + dur * 1.4);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(startTime);
-    osc.stop(startTime + dur * 1.5);
-  }
-
   function startMusicLoop() {
-    if (!audioCtx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      audioCtx = new AC();
-    }
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const ac = ensureAudio();
+    if (!ac) return;
     musicPlaying = true;
     soundBtn.textContent = '🔊';
 
     function scheduleMelody() {
       if (!musicPlaying) return;
-      let t = audioCtx.currentTime + 0.05;
+      let t = ac.currentTime + 0.05;
       let total = 0;
       for (const [freq, dur] of melody) {
-        playNote(freq, t, dur);
+        playNote(freq, t, dur, 0.09, 'sine');
         t += dur;
         total += dur;
       }
@@ -610,57 +1317,435 @@
     else startMusicLoop();
   });
 
-  // Open interaction
+  /* ==================== TOAST HELPER ==================== */
+  const owlToast = document.getElementById('owlToast');
+  const toastTitle = document.getElementById('toastTitle');
+  const toastBody = document.getElementById('toastBody');
+  let toastTimer = null;
+
+  function showToast(title, body, ms = 4200) {
+    toastTitle.textContent = title;
+    toastBody.textContent = body;
+    owlToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => owlToast.classList.remove('show'), ms);
+  }
+  owlToast.addEventListener('click', (e) => {
+    e.stopPropagation();
+    owlToast.classList.remove('show');
+  });
+
+  /* ==================== SKY HOTSPOTS: MOON, OWL POST, CONSTELLATION, BUTTERFLY CATCHING ==================== */
+  const moonBtn = document.getElementById('moonBtn');
+  let moonStage = 0;
+  const moonIcons = ['✨', '🌙', '🦋', '⭐'];
+  moonBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    moonStage = (moonStage + 1) % 4;
+    moonBtn.textContent = moonIcons[moonStage];
+    moonBtn.classList.toggle('aurora-lit', moonStage % 2 === 1);
+    playSparkleChime(true);
+    const r = moonBtn.getBoundingClientRect();
+    spawnSparkles(r.left + 34, r.top + 34, 24, ['#fce9b5', '#d8b4fe', '#ffffff']);
+    for (let i = 0; i < 3; i++) setTimeout(spawnShootingStar, i * 240);
+    auroraTarget = 0.88;
+    const notes = [
+      'The silver moon just sent a wisteria shooting-star wish for Nala! 🌠',
+      'Crescent Moon Charm activated — extra glowing butterflies are arriving! 🦋',
+      'North Pole Aurora shimmered brighter just for your 11th year! 🌌',
+      'Starlight blessing: may your curiosity always lead to wonder! ✨'
+    ];
+    showToast('🌙 Moonlit Magic', notes[moonStage]);
+  });
+
+  // Snowy Owl Post
+  const owlBtn = document.getElementById('owlBtn');
+  let owlFlying = false;
+  let owlNoteIdx = 0;
+  const owlNotes = [
+    '🦉 Secret Elf Dispatch: Rudolph tried a purple wisteria cookie today and loved it!',
+    '📜 North Pole Postmark #2026: Your kindness and bright ideas made Santa smile all year!',
+    '✨ Wizarding Weather Report: 100% chance of sparkling snow & gentle butterflies tonight!',
+    '🎅 Santa’s P.S.: Even real magic starts with a brave heart and a curious mind, Nala!'
+  ];
+
+  function launchOwl() {
+    if (owlFlying) return;
+    owlFlying = true;
+    owlBtn.classList.remove('flying');
+    void owlBtn.offsetWidth;
+    owlBtn.classList.add('flying');
+    setTimeout(() => {
+      owlFlying = false;
+      owlBtn.classList.remove('flying');
+    }, 12600);
+  }
+
+  setTimeout(launchOwl, 5500);
+  setInterval(() => {
+    if (!owlFlying) launchOwl();
+  }, 25000);
+
+  owlBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playSparkleChime(true);
+    const r = owlBtn.getBoundingClientRect();
+    spawnSparkles(r.left + 40, r.top + 16, 26, ['#fce9b5', '#e9d5ff', '#ffffff']);
+    showToast('🦉 Snowy Owl Post Delivered!', owlNotes[owlNoteIdx]);
+    owlNoteIdx = (owlNoteIdx + 1) % owlNotes.length;
+  });
+
+  // 5 Clickable Constellation Stars
+  constellationStars.forEach((starEl, idx) => {
+    starEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playSparkleChime(idx % 2 === 0);
+      litConstellation.add(idx);
+      starEl.classList.add('lit');
+      const r = starEl.getBoundingClientRect();
+      spawnSparkles(r.left + 17, r.top + 17, 20);
+      spawnButterfly(r.left + 17, r.top + 17, true);
+
+      if (litConstellation.size === 5) {
+        auroraTarget = 1.0;
+        for (let i = 0; i < 6; i++) setTimeout(spawnShootingStar, i * 200);
+        for (let i = 0; i < 10; i++) spawnButterfly(W * 0.5, H * 0.4, true);
+        showToast('🌌 Constellation Unlocked!', 'You connected all 5 North Pole stars into Nala’s Butterfly Constellation! ✨');
+      } else {
+        showToast('✦ Star Awakened!', `Constellation progress: ${litConstellation.size} / 5 glowing stars connected!`);
+      }
+    });
+  });
+
+  // Catchable Butterflies Counter
+  const dustPill = document.getElementById('dustPill');
+  const dustCountEl = document.getElementById('dustCount');
+  let caughtButterflies = 0;
+  let stardustFinaleShown = false;
+
+  dustPill.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playSparkleChime();
+    showToast('🦋 Butterfly Stardust Quest', `You’ve caught ${caughtButterflies} glowing butterflies! Tap flying butterflies in the sky (use 🔭 Sky View for full space!).`);
+  });
+
+  function tryCatchButterfly(clientX, clientY) {
+    for (let i = butterflies.length - 1; i >= 0; i--) {
+      const b = butterflies[i];
+      const dist = Math.hypot(b.x - clientX, b.y - clientY);
+      if (dist < 38) {
+        butterflies.splice(i, 1);
+        caughtButterflies++;
+        dustCountEl.textContent = caughtButterflies >= 7 ? `${caughtButterflies} ✨` : `${caughtButterflies} / 7`;
+        dustPill.classList.remove('pop');
+        void dustPill.offsetWidth;
+        dustPill.classList.add('pop');
+        setTimeout(() => dustPill.classList.remove('pop'), 320);
+
+        playSparkleChime(true);
+        spawnSparkles(b.x, b.y, 26, ['#d8b4fe', '#fce9b5', '#c084fc', '#ffffff']);
+
+        if (caughtButterflies === 7 && !stardustFinaleShown) {
+          stardustFinaleShown = true;
+          auroraTarget = 1.0;
+          for (let j = 0; j < 6; j++) spawnFloatingCandle();
+          for (let j = 0; j < 10; j++) spawnButterfly(W / 2, H / 2, true);
+          showToast('🦋 Master of Wisteria Magic!', 'You caught 7 glowing butterflies and unlocked the North Pole Aurora Finale! ✨🌌', 5200);
+        }
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /* ==================== CARD REVEAL, SKY MODE & TABS ==================== */
   const introBox = document.getElementById('introBox');
   const magicCard = document.getElementById('magicCard');
   const openBtn = document.getElementById('openBtn');
-  const bottomHint = document.getElementById('bottomHint');
+  const skyToggleBtn = document.getElementById('skyToggleBtn');
+  const returnPill = document.getElementById('returnPill');
+  const dockSkyLbl = document.getElementById('dockSkyLbl');
+
+  function setSkyView(on) {
+    if (!magicCard.classList.contains('show')) return;
+    if (on) {
+      magicCard.classList.add('minimized');
+      returnPill.classList.add('show');
+      skyToggleBtn.classList.add('active');
+      dockSkyLbl.textContent = 'Open Card';
+      showToast('🔭 Night Sky Explorer', 'Tap flying butterflies to catch them, connect the 5 ✦ stars, or drag your finger to paint wand sparkles!');
+    } else {
+      magicCard.classList.remove('minimized');
+      returnPill.classList.remove('show');
+      skyToggleBtn.classList.remove('active');
+      dockSkyLbl.textContent = 'Sky View';
+    }
+  }
+
+  skyToggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setSkyView(!magicCard.classList.contains('minimized'));
+  });
+  returnPill.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playSparkleChime();
+    setSkyView(false);
+  });
 
   openBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     const rect = openBtn.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    spawnSparkles(cx, cy, 32);
-    for (let i = 0; i < 8; i++) spawnButterfly(cx, cy, true);
+    spawnSparkles(cx, cy, 36);
+    for (let i = 0; i < 9; i++) spawnButterfly(cx, cy, true);
+    for (let i = 0; i < 4; i++) spawnFloatingCandle();
 
     startMusicLoop();
-
     introBox.style.display = 'none';
     magicCard.classList.add('show');
-    setTimeout(() => bottomHint.classList.add('visible'), 600);
+    skyToggleBtn.style.display = 'flex';
+    dustPill.classList.add('show');
   });
 
-  // Magic blessings cycle
+  // Tabs switching
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanes = document.querySelectorAll('.tab-pane');
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playSparkleChime();
+      const target = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+      tabPanes.forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
+    });
+  });
+
+  // Wax Seal Click
+  let sealTaps = 0;
+  document.getElementById('waxSeal').addEventListener('click', (e) => {
+    e.stopPropagation();
+    sealTaps++;
+    playSparkleChime(true);
+    const r = e.currentTarget.getBoundingClientRect();
+    spawnSparkles(r.left + 21, r.top + 21, 24);
+    spawnButterfly(r.left + 21, r.top + 21, true);
+    showToast('🔖 Official North Pole Seal', `Certificate #NP-2026-NALA • Verified Nice List Legend (Stamped ${sealTaps}x ✨)`);
+  });
+
+  // Invisible Ink Secret Message
+  const secretInk = document.getElementById('secretInk');
+  const secretLabel = document.getElementById('secretLabel');
+  const secretText = document.getElementById('secretText');
+  let secretStep = 0;
+  const secrets = [
+    '“P.S. Look closely at the night sky—Santa hid 5 glowing ✦ stars and a Snowy Owl courier just for you!” 🦉✨',
+    '“Secret Elf Note: Nala’s curiosity, kind heart, and creative spark scored 100/100 on the North Pole Magic Meter!” ⭐',
+    '“Shinobu’s Winter Whisper: Even the gentlest butterfly can light up the darkest winter night. Stay fearless & kind!” 🦋💜'
+  ];
+  secretInk.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playSparkleChime(true);
+    secretInk.classList.add('revealed');
+    secretLabel.textContent = '✨ Revelio! Secret Ink Unlocked (Tap for next)';
+    secretText.textContent = secrets[secretStep];
+    secretStep = (secretStep + 1) % secrets.length;
+    const r = secretInk.getBoundingClientRect();
+    spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, 22);
+  });
+
+  // Magic Blessings Cycle (both wishBox and sparkleBtn are clickable!)
   const blessings = [
     '“May your new year shine bright with magic, joy, and sweet surprises!” ✨',
     '“You are braver than you believe, smarter than you think, and loved more than you know!” 💜',
     '“Like a butterfly in the winter night, may you always fly light, free, and happy!” 🦋',
     '“The North Pole Elves officially declare Nala an A+ Awesome Kid for 2026!” 🎅⭐',
-    '“Whenever you look at the stars, remember magic is always right beside you!” 🌙✨'
+    '“Whenever you look at the stars, remember magic is always right beside you!” 🌙✨',
+    '“May every book you open feel like stepping through Platform 9¾!” 🦉📚',
+    '“Keep that gentle Shinobu smile—it’s one of the brightest superpowers in the world!” 🌸🦋'
   ];
   let bIdx = 0;
   const wishBox = document.getElementById('wishBox');
   const sparkleBtn = document.getElementById('sparkleBtn');
 
-  sparkleBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
+  function nextBlessing(originEl) {
     bIdx = (bIdx + 1) % blessings.length;
+    playSparkleChime();
     wishBox.style.opacity = '0';
-    const rect = sparkleBtn.getBoundingClientRect();
-    spawnSparkles(rect.left + rect.width / 2, rect.top, 18);
+    const rect = originEl.getBoundingClientRect();
+    spawnSparkles(rect.left + rect.width / 2, rect.top, 20);
     spawnButterfly(rect.left + rect.width / 2, rect.top, true);
     setTimeout(() => {
       wishBox.textContent = blessings[bIdx];
       wishBox.style.opacity = '1';
-    }, 220);
+    }, 200);
+  }
+
+  sparkleBtn.addEventListener('click', (e) => { e.stopPropagation(); nextBlessing(sparkleBtn); });
+  wishBox.addEventListener('click', (e) => { e.stopPropagation(); nextBlessing(wishBox); });
+
+  /* ==================== TAB 2: POTION BREWING WORKSHOP ==================== */
+  const cauldronEmoji = document.getElementById('cauldronEmoji');
+  const potionResult = document.getElementById('potionResult');
+  const pSlots = [0, 1, 2].map(i => document.getElementById('pSlot' + i));
+  const ingBtns = document.querySelectorAll('.ing-btn');
+  let pickedIngs = [];
+
+  function brewPotion(items) {
+    const set = new Set(items);
+    if (set.has('wisteria') && set.has('star')) {
+      return { ico: '🦋', title: 'Shinobu’s Wisteria Starlight Elixir!', effect: 'butterflies', desc: 'A swirl of violet-gold butterflies dances across the sky!' };
+    }
+    if (set.has('owl') && set.has('star')) {
+      return { ico: '🦉', title: 'Hogwarts Midnight Express Brew!', effect: 'owl', desc: 'Golden candles float upward and the Snowy Owl takes flight!' };
+    }
+    if (set.has('cocoa') && set.has('snow')) {
+      return { ico: '☕', title: 'Santa’s Cozy Marshmallow Potion!', effect: 'candles', desc: 'Warm golden sparkles & sweet winter magic fill the air!' };
+    }
+    if (set.has('pine') && set.has('wisteria')) {
+      return { ico: '🌌', title: 'Aurora Forest Charm!', effect: 'aurora', desc: 'Violet-emerald Northern Lights illuminate the night!' };
+    }
+    return { ico: '✨', title: 'Nala’s Wonder Sparkle Elixir!', effect: 'all', desc: 'Pure 2026 Christmas luck, laughter, and shooting stars!' };
+  }
+
+  ingBtns.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (pickedIngs.length >= 3) {
+        pickedIngs = [];
+        pSlots.forEach(s => { s.textContent = '?'; s.classList.remove('filled'); });
+        ingBtns.forEach(b => b.classList.remove('picked'));
+      }
+
+      const key = btn.dataset.ing;
+      const ico = btn.dataset.ico;
+      pickedIngs.push(key);
+      btn.classList.add('picked');
+      const slot = pSlots[pickedIngs.length - 1];
+      slot.textContent = ico;
+      slot.classList.add('filled');
+
+      playSparkleChime(pickedIngs.length === 3);
+      cauldronEmoji.classList.remove('brew-shake');
+      void cauldronEmoji.offsetWidth;
+      cauldronEmoji.classList.add('brew-shake');
+
+      const r = cauldronEmoji.getBoundingClientRect();
+      spawnSparkles(r.left + 20, r.top + 20, 14);
+
+      if (pickedIngs.length < 3) {
+        potionResult.textContent = `Added ${ico}! Choose ${3 - pickedIngs.length} more ingredient(s)...`;
+      } else {
+        const res = brewPotion(pickedIngs);
+        cauldronEmoji.textContent = res.ico;
+        potionResult.innerHTML = `<strong>${res.title}</strong><br>${res.desc}`;
+        spawnSparkles(W / 2, H / 2, 34);
+
+        if (res.effect === 'butterflies' || res.effect === 'all') {
+          for (let i = 0; i < 8; i++) spawnButterfly(W / 2, H / 2, true);
+        }
+        if (res.effect === 'owl' || res.effect === 'all') {
+          launchOwl();
+          for (let i = 0; i < 5; i++) spawnFloatingCandle();
+        }
+        if (res.effect === 'candles') {
+          for (let i = 0; i < 7; i++) spawnFloatingCandle();
+        }
+        if (res.effect === 'aurora' || res.effect === 'all') {
+          auroraTarget = 0.95;
+          for (let i = 0; i < 3; i++) setTimeout(spawnShootingStar, i * 200);
+        }
+      }
+    });
   });
 
-  // Tap anywhere on sky to summon butterflies
-  document.addEventListener('click', (e) => {
-    if (e.target.closest('button')) return;
-    spawnSparkles(e.clientX, e.clientY, 12);
-    spawnButterfly(e.clientX, e.clientY, true);
+  /* ==================== TAB 3 SPELLS & BOTTOM PROP DOCK ==================== */
+  function castButterflySwarm() {
+    playSparkleChime(true);
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2;
+      spawnButterfly(W / 2 + Math.cos(a) * 60, H / 2 + Math.sin(a) * 60, true);
+    }
+    spawnSparkles(W / 2, H / 2, 28);
+  }
+
+  function castFloatingCandles() {
+    playSparkleChime();
+    for (let i = 0; i < 6; i++) spawnFloatingCandle();
+    spawnSparkles(W / 2, H * 0.72, 20, ['#fde047', '#fffbeb', '#f59e0b']);
+  }
+
+  function castAuroraSpell() {
+    playSparkleChime(true);
+    auroraTarget = 1.0;
+    for (let i = 0; i < 5; i++) setTimeout(spawnShootingStar, i * 180);
+    spawnSparkles(W / 2, H * 0.25, 30, ['#d8b4fe', '#34d399', '#fce9b5']);
+  }
+
+  document.getElementById('spellButterfly').addEventListener('click', (e) => {
+    e.stopPropagation();
+    castButterflySwarm();
+    showToast('🦋 Butterfly Dance!', 'Glowing violet & gold butterflies surround the snowy night!');
+  });
+  document.getElementById('spellLumos').addEventListener('click', (e) => {
+    e.stopPropagation();
+    castFloatingCandles();
+    showToast('🕯️ Lumos Maxima!', 'Enchanted Great Hall candles are floating into the night sky!');
+  });
+  document.getElementById('spellAurora').addEventListener('click', (e) => {
+    e.stopPropagation();
+    castAuroraSpell();
+    showToast('🌌 Expecto Aurora!', 'North Pole Northern Lights & shooting stars are glowing for Nala!');
+  });
+
+  document.getElementById('dockCandle').addEventListener('click', (e) => {
+    e.stopPropagation();
+    castFloatingCandles();
+  });
+  document.getElementById('dockOwl').addEventListener('click', (e) => {
+    e.stopPropagation();
+    playSparkleChime();
+    if (owlFlying) {
+      showToast('🦉 Snowy Owl Post Delivered!', owlNotes[owlNoteIdx]);
+      owlNoteIdx = (owlNoteIdx + 1) % owlNotes.length;
+    } else {
+      launchOwl();
+      showToast('🦉 Calling Owl Post!', 'Look up! The Snowy Owl is gliding across the starry sky—tap it to read its note!');
+    }
+  });
+  document.getElementById('dockSwarm').addEventListener('click', (e) => {
+    e.stopPropagation();
+    castButterflySwarm();
+  });
+  document.getElementById('dockSky').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!magicCard.classList.contains('show')) {
+      openBtn.click();
+    } else {
+      setSkyView(!magicCard.classList.contains('minimized'));
+    }
+  });
+
+  /* ==================== TAP SKY TO CATCH BUTTERFLIES OR SUMMON NEW ONES + WAND TRAIL ==================== */
+  let lastTrail = 0;
+  document.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button') || e.target.closest('.magic-card') || e.target.closest('.owl-toast')) return;
+    const caught = tryCatchButterfly(e.clientX, e.clientY);
+    if (!caught) {
+      playSparkleChime();
+      spawnSparkles(e.clientX, e.clientY, 16);
+      spawnButterfly(e.clientX, e.clientY, true);
+    }
+  });
+
+  document.addEventListener('pointermove', (e) => {
+    if (e.buttons === 0 && e.pointerType === 'mouse') return;
+    if (e.target.closest('.magic-card')) return;
+    const now = performance.now();
+    if (now - lastTrail > 65) {
+      lastTrail = now;
+      spawnSparkles(e.clientX, e.clientY, 3);
+    }
   });
 })();
 </script>
