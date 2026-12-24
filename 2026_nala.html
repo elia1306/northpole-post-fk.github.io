@@ -1235,80 +1235,217 @@
   }
   animate();
 
-  /* ==================== WEB AUDIO: MUSIC BOX + SPELL CHIMES ==================== */
+  /* ==================== AUDIO: CELESTA MUSIC BOX WAV LOOP (iOS SILENT-MODE SAFE) + SPELL CHIMES ==================== */
   let audioCtx = null;
   let musicPlaying = false;
   let musicTimer = null;
+  let usingFallbackSynth = false;
+  let bgmAudio = null;
   const soundBtn = document.getElementById('soundBtn');
 
+  function enablePlaybackAudioSession() {
+    try {
+      if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+        navigator.audioSession.type = 'playback';
+      }
+    } catch (_) {}
+  }
+
   function ensureAudio() {
+    enablePlaybackAudioSession();
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       audioCtx = new AC();
     }
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (audioCtx.state !== 'running') {
+      try { audioCtx.resume().catch(() => {}); } catch (_) {}
+    }
     return audioCtx;
   }
 
-  function playNote(freq, startTime, dur, vol = 0.1, type = 'sine') {
+  function playNote(freq, startTime, dur, vol = 0.14, type = 'sine') {
     const ac = ensureAudio();
     if (!ac) return;
+    const t0 = Math.max(startTime, ac.currentTime);
     const osc = ac.createOscillator();
     const gain = ac.createGain();
     osc.type = type;
-    osc.frequency.setValueAtTime(freq, startTime);
-    gain.gain.setValueAtTime(0.001, startTime);
-    gain.gain.exponentialRampToValueAtTime(vol, startTime + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0008, startTime + dur * 1.4);
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0.001, t0);
+    gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0008, t0 + dur * 1.4);
     osc.connect(gain);
     gain.connect(ac.destination);
-    osc.start(startTime);
-    osc.stop(startTime + dur * 1.5);
+    osc.start(t0);
+    osc.stop(t0 + dur * 1.5);
   }
 
   function playSparkleChime(high = false) {
     const ac = ensureAudio();
     if (!ac) return;
     const notes = high ? [659.25, 880, 1046.5, 1318.5] : [523.25, 659.25, 783.99, 1046.5];
-    notes.forEach((f, idx) => playNote(f, ac.currentTime + idx * 0.075, 0.24, 0.09, 'triangle'));
+    notes.forEach((f, idx) => playNote(f, ac.currentTime + idx * 0.075, 0.24, 0.14, 'triangle'));
   }
 
+  // Dreamy "We Wish You a Merry Christmas" celesta music box [freq, dur, harmonyBassFreq]
   const melody = [
-    [392.00, 0.35], [523.25, 0.35], [523.25, 0.18], [587.33, 0.18], [523.25, 0.18], [493.88, 0.18],
-    [440.00, 0.35], [440.00, 0.35], [440.00, 0.35],
-    [587.33, 0.35], [587.33, 0.18], [659.25, 0.18], [587.33, 0.18], [523.25, 0.18],
-    [493.88, 0.35], [392.00, 0.35], [392.00, 0.35],
-    [659.25, 0.35], [659.25, 0.18], [698.46, 0.18], [659.25, 0.18], [587.33, 0.18],
-    [523.25, 0.35], [440.00, 0.35], [392.00, 0.18], [392.00, 0.18],
-    [440.00, 0.35], [587.33, 0.35], [493.88, 0.35], [523.25, 0.70]
+    [392.00, 0.35, 196.00], [523.25, 0.35, 261.63], [523.25, 0.18, 0], [587.33, 0.18, 0], [523.25, 0.18, 329.63], [493.88, 0.18, 0],
+    [440.00, 0.35, 220.00], [440.00, 0.35, 0], [440.00, 0.35, 261.63],
+    [587.33, 0.35, 293.66], [587.33, 0.18, 0], [659.25, 0.18, 0], [587.33, 0.18, 349.23], [523.25, 0.18, 0],
+    [493.88, 0.35, 246.94], [392.00, 0.35, 196.00], [392.00, 0.35, 0],
+    [659.25, 0.35, 329.63], [659.25, 0.18, 0], [698.46, 0.18, 0], [659.25, 0.18, 392.00], [587.33, 0.18, 0],
+    [523.25, 0.35, 220.00], [440.00, 0.35, 261.63], [392.00, 0.18, 196.00], [392.00, 0.18, 0],
+    [440.00, 0.35, 174.61], [587.33, 0.35, 293.66], [493.88, 0.35, 196.00], [523.25, 0.90, 261.63]
   ];
 
-  function startMusicLoop() {
+  function buildMusicBoxWavUrl(notes, tailPad = 0.95) {
+    try {
+      const sr = 22050;
+      const totalSec = notes.reduce((s, n) => s + n[1], 0) + tailPad;
+      const numSamples = Math.ceil(totalSec * sr);
+      const mix = new Float32Array(numSamples);
+
+      let cursor = 0.06;
+      for (const [freq, dur, bass] of notes) {
+        const startIdx = Math.floor(cursor * sr);
+        const ringSec = Math.min(dur * 2.5 + 0.45, 1.55);
+        const len = Math.min(Math.floor(ringSec * sr), numSamples - startIdx);
+        const decay = Math.max(0.36, dur * 1.35);
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          const attack = t < 0.012 ? t / 0.012 : 1;
+          const env = attack * Math.exp(-t / decay);
+          const w = 2 * Math.PI * freq * t;
+          const sample =
+            Math.sin(w) * 0.70 +
+            Math.sin(w * 2) * 0.30 * Math.exp(-t * 4.5) +
+            Math.sin(w * 3) * 0.12 * Math.exp(-t * 7.5);
+          mix[startIdx + i] += sample * env * 0.55;
+        }
+        if (bass && bass > 0) {
+          const bRing = Math.min(dur * 2.8 + 0.55, 1.6);
+          const bLen = Math.min(Math.floor(bRing * sr), numSamples - startIdx);
+          for (let i = 0; i < bLen; i++) {
+            const t = i / sr;
+            const attack = t < 0.03 ? t / 0.03 : 1;
+            const env = attack * Math.exp(-t / 0.85);
+            const wb = 2 * Math.PI * bass * t;
+            mix[startIdx + i] += (Math.sin(wb) * 0.82 + Math.sin(wb * 2) * 0.18) * env * 0.26;
+          }
+        }
+        cursor += dur;
+      }
+
+      let peak = 0.001;
+      for (let i = 0; i < numSamples; i++) {
+        const a = Math.abs(mix[i]);
+        if (a > peak) peak = a;
+      }
+      const scale = 0.82 / peak;
+      const buf = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buf);
+      const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sr, true);
+      view.setUint32(28, sr * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+      let off = 44;
+      for (let i = 0; i < numSamples; i++) {
+        const v = Math.max(-1, Math.min(1, mix[i] * scale));
+        view.setInt16(off, v < 0 ? v * 32768 : v * 32767, true);
+        off += 2;
+      }
+      return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function initBgmAudio() {
+    if (bgmAudio) return bgmAudio;
+    const url = buildMusicBoxWavUrl(melody, 0.95);
+    if (!url) return null;
+    const a = new Audio(url);
+    a.loop = true;
+    a.playsInline = true;
+    a.setAttribute('playsinline', '');
+    a.preload = 'auto';
+    a.volume = 0.72;
+    bgmAudio = a;
+    return bgmAudio;
+  }
+  initBgmAudio();
+
+  function startFallbackWebAudioLoop() {
     const ac = ensureAudio();
     if (!ac) return;
-    musicPlaying = true;
-    soundBtn.textContent = '🔊';
-
+    usingFallbackSynth = true;
     function scheduleMelody() {
-      if (!musicPlaying) return;
-      let t = ac.currentTime + 0.05;
-      let total = 0;
-      for (const [freq, dur] of melody) {
-        playNote(freq, t, dur, 0.09, 'sine');
-        t += dur;
-        total += dur;
+      if (!musicPlaying || !usingFallbackSynth) return;
+      const run = () => {
+        if (!musicPlaying || !usingFallbackSynth) return;
+        let t = ac.currentTime + 0.05;
+        let total = 0;
+        for (const [freq, dur, bass] of melody) {
+          playNote(freq, t, dur, 0.16, 'sine');
+          if (bass) playNote(bass, t, dur * 1.5, 0.08, 'triangle');
+          t += dur;
+          total += dur;
+        }
+        musicTimer = setTimeout(scheduleMelody, (total + 0.8) * 1000);
+      };
+      if (ac.state !== 'running') {
+        ac.resume().then(run).catch(() => {});
+      } else {
+        run();
       }
-      musicTimer = setTimeout(scheduleMelody, (total + 0.8) * 1000);
     }
     clearTimeout(musicTimer);
     scheduleMelody();
   }
 
+  function startMusicLoop() {
+    enablePlaybackAudioSession();
+    ensureAudio();
+    musicPlaying = true;
+    soundBtn.textContent = '🔊';
+    clearTimeout(musicTimer);
+
+    const a = initBgmAudio();
+    if (a) {
+      usingFallbackSynth = false;
+      a.volume = 0.72;
+      try {
+        const p = a.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            if (musicPlaying) startFallbackWebAudioLoop();
+          });
+        }
+        return;
+      } catch (_) {}
+    }
+    startFallbackWebAudioLoop();
+  }
+
   function stopMusic() {
     musicPlaying = false;
+    usingFallbackSynth = false;
     soundBtn.textContent = '🔇';
     clearTimeout(musicTimer);
+    if (bgmAudio) {
+      try { bgmAudio.pause(); } catch (_) {}
+    }
   }
 
   soundBtn.addEventListener('click', (e) => {
