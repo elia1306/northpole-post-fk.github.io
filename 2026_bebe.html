@@ -756,37 +756,20 @@
     100% { transform: scale(1.55) translateY(-22px); opacity: 0; }
   }
 
-  /* Bottom Voice / Medal Bar */
+  /* Bottom Medal Bar */
   .bottom-actions {
     display: flex;
     gap: 7px;
     justify-content: center;
   }
 
-  .voice-replay-btn {
-    flex: 1;
-    background: rgba(255, 255, 255, 0.13);
-    border: 1.5px solid rgba(253, 224, 71, 0.55);
-    color: #fef08a;
-    padding: 9px 10px;
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: transform 0.15s ease;
-  }
-  .voice-replay-btn:active {
-    transform: scale(0.95);
-  }
-
   .medal-btn {
     display: none;
-    flex: 1.15;
+    flex: 1;
     background: linear-gradient(135deg, #facc15, #f59e0b);
     border: 2px solid #fff;
     color: #451a03;
-    padding: 9px 10px;
+    padding: 10px 14px;
     border-radius: 999px;
     font-family: inherit;
     font-size: 14px;
@@ -794,9 +777,49 @@
     cursor: pointer;
     box-shadow: 0 0 22px rgba(250, 204, 21, 0.7);
     animation: pulseGlow 1.4s ease-in-out infinite;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
   }
   .medal-btn.unlocked {
-    display: inline-block;
+    display: inline-flex;
+  }
+
+  /* Hand-Drawn Illustrated Icon Styling */
+  .hd-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .hd-ico svg {
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.28));
+  }
+  .santa-pill, .sky-mode-pill, .mg-title, .north-pole-tag, .tap-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .bubble-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .dress-chip, .ctrl-btn, .meter-star {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .snow-spot .spot-emoji, .action-btn .big-emoji {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   /* ==================== MEDAL MODAL ==================== */
@@ -931,32 +954,32 @@
 
 <!-- CLICKABLE MOON -->
 <button class="moon-btn" id="moonBtn" aria-label="點點月亮有驚喜" title="點點月亮！">
-  <span id="moonFace">🌝</span>
-  <span class="moon-hat" id="moonHat">🎅</span>
+  <span id="moonFace" class="hd-ico" data-ico="moonSmile" data-sz="46"></span>
+  <span class="moon-hat" id="moonHat"><span class="hd-ico" data-ico="santaHat" data-sz="28"></span></span>
 </button>
 
 <!-- FLYING SANTA SLEIGH -->
 <button class="sleigh-btn" id="sleighBtn" aria-label="點聖誕老公公領禮物">
-  <span>🦌🛷🎅</span>
-  <span class="sleigh-tag">點我掉禮物！🎁</span>
+  <span class="hd-ico" data-ico="sleigh" data-sz="76"></span>
+  <span class="sleigh-tag">點我掉禮物！<span class="hd-ico" data-ico="gift" data-sz="16"></span></span>
 </button>
 
 <!-- TOP CONTROLS -->
 <div class="top-controls">
-  <button class="ctrl-btn" id="skyModeBtn" aria-label="全景夜空遊樂場" title="看夜空放煙火" style="display:none;">🔭</button>
-  <button class="ctrl-btn" id="voiceBtn" aria-label="語音開關" title="語音開關">🗣️</button>
-  <button class="ctrl-btn" id="soundBtn" aria-label="音樂開關" title="音樂開關">🔇</button>
+  <button class="ctrl-btn" id="skyModeBtn" aria-label="收起卡片看夜空放煙火" title="收起卡片看夜空放煙火" style="display:none;"><span class="hd-ico" data-ico="telescope" data-sz="24"></span></button>
+  <button class="ctrl-btn" id="soundBtn" aria-label="音樂與音效開關" title="音樂與音效開關"><span class="hd-ico" data-ico="musicOff" data-sz="24"></span></button>
 </div>
 
 <!-- MINIMIZED SKY PLAYGROUND PILL -->
 <button class="sky-mode-pill" id="returnCardBtn">
-  <span>⚡ 叫小精靈回來玩遊戲！</span>
+  <span class="hd-ico" data-ico="bolt" data-sz="18"></span>
+  <span>叫小精靈回來玩遊戲！</span>
 </button>
 
 <main class="stage" id="mainStage">
   <!-- INTRO SCREEN -->
   <section class="intro-box" id="introBox">
-    <div class="north-pole-tag">🎅 NORTH POLE • 2026 🎄</div>
+    <div class="north-pole-tag"><span class="hd-ico" data-ico="santaFace" data-sz="18"></span><span>NORTH POLE • 2026</span><span class="hd-ico" data-ico="tree" data-sz="18"></span></div>
     <h1 class="intro-title">貝貝的聖誕魔法樂園 ✨</h1>
     <p class="intro-sub">點點發光的魔法球召喚小勇士夥伴！<br>月亮、聖誕樹、雪人跟聖誕襪也都藏了驚喜喔！</p>
 
@@ -989,18 +1012,18 @@
           <polygon points="70,56 74,65 84,66 76.5,72.5 78.5,82 70,77 61.5,82 63.5,72.5 56,66 66,65" fill="#f59e0b"/>
         </svg>
       </div>
-      <span class="tap-pill">⚡ 點點我打開！ ⚡</span>
+      <span class="tap-pill"><span class="hd-ico" data-ico="bolt" data-sz="18"></span><span>點點我打開！</span><span class="hd-ico" data-ico="bolt" data-sz="18"></span></span>
     </button>
   </section>
 
   <!-- INTERACTIVE PLAYGROUND CARD -->
   <section class="play-card" id="playCard">
     <div class="card-header">
-      <button class="santa-pill" id="santaHeaderBtn" title="聽聖誕老公公鼓勵">🎅 聖誕老公公給貝貝</button>
+      <button class="santa-pill" id="santaHeaderBtn" title="聖誕老公公的小鼓勵"><span class="hd-ico" data-ico="santaFace" data-sz="20"></span><span>聖誕老公公給貝貝</span></button>
       <div class="star-meter" aria-label="小勇士星星能量">
-        <span class="meter-star" id="star1">⭐</span>
-        <span class="meter-star" id="star2">⭐</span>
-        <span class="meter-star" id="star3">⭐</span>
+        <span class="meter-star" id="star1"><span class="hd-ico" data-ico="star" data-sz="21"></span></span>
+        <span class="meter-star" id="star2"><span class="hd-ico" data-ico="star" data-sz="21"></span></span>
+        <span class="meter-star" id="star3"><span class="hd-ico" data-ico="star" data-sz="21"></span></span>
       </div>
     </div>
 
@@ -1120,33 +1143,33 @@
 
       <!-- Dress-Up Wardrobe Chips -->
       <div class="dress-bar" aria-label="幫小精靈換裝備">
-        <button class="dress-chip active" data-acc="hat" title="聖誕帽">🎅</button>
-        <button class="dress-chip" data-acc="antlers" title="麋鹿角">🦌</button>
-        <button class="dress-chip" data-acc="band" title="閃電勇士頭帶">🦸</button>
-        <button class="dress-chip" data-acc="glasses" title="酷炫星光墨鏡">🕶️</button>
-        <button class="dress-chip locked" id="crownChip" data-acc="crown" title="集滿3顆星解鎖皇冠">👑</button>
+        <button class="dress-chip active" data-acc="hat" title="聖誕帽"><span class="hd-ico" data-ico="santaHat" data-sz="24"></span></button>
+        <button class="dress-chip" data-acc="antlers" title="麋鹿角"><span class="hd-ico" data-ico="antlers" data-sz="24"></span></button>
+        <button class="dress-chip" data-acc="band" title="閃電勇士頭帶"><span class="hd-ico" data-ico="headband" data-sz="24"></span></button>
+        <button class="dress-chip" data-acc="glasses" title="酷炫星光墨鏡"><span class="hd-ico" data-ico="glasses" data-sz="24"></span></button>
+        <button class="dress-chip locked" id="crownChip" data-acc="crown" title="集滿3顆星解鎖皇冠"><span class="hd-ico" data-ico="crown" data-sz="24"></span></button>
       </div>
 
       <!-- Feedback Bubble -->
       <div class="bubble-box" id="bubbleBox">
-        <span class="bubble-icon" id="bubbleIcon">🎄</span>
+        <span class="bubble-icon" id="bubbleIcon"><span class="hd-ico" data-ico="tree" data-sz="24"></span></span>
         <span id="bubbleText">摸摸小精靈的耳朵、肚肚、尾巴，或點下面玩 3 個超能力小遊戲！</span>
       </div>
 
       <!-- 3 Mini-Game Launchers -->
       <div class="action-grid">
         <button class="action-btn btn-brake" id="btnBrake">
-          <span class="big-emoji">🛡️</span>
+          <span class="big-emoji"><span class="hd-ico" data-ico="shield" data-sz="40"></span></span>
           <span class="btn-label">煞車拍拍球</span>
           <span class="play-badge">▶ 玩遊戲</span>
         </button>
         <button class="action-btn btn-hug" id="btnHug">
-          <span class="big-emoji">🧸</span>
+          <span class="big-emoji"><span class="hd-ico" data-ico="teddy" data-sz="40"></span></span>
           <span class="btn-label">餵餵小不點</span>
           <span class="play-badge">▶ 玩遊戲</span>
         </button>
         <button class="action-btn btn-spark" id="btnSpark">
-          <span class="big-emoji">⚡</span>
+          <span class="big-emoji"><span class="hd-ico" data-ico="bolt" data-sz="40"></span></span>
           <span class="btn-label">閃電接星星</span>
           <span class="play-badge">▶ 玩遊戲</span>
         </button>
@@ -1156,7 +1179,7 @@
     <!-- ACTIVE MINI-GAME VIEW -->
     <div class="minigame-panel" id="minigamePanel">
       <div class="mg-top">
-        <div class="mg-title" id="mgTitle">🛡️ 泡泡煞車盾牌</div>
+        <div class="mg-title" id="mgTitle"><span class="hd-ico" data-ico="shield" data-sz="20"></span><span>泡泡煞車盾牌</span></div>
         <button class="mg-back" id="mgBackBtn">↩ 回小精靈</button>
       </div>
       <div class="mg-progress" id="mgProgress"></div>
@@ -1164,8 +1187,7 @@
     </div>
 
     <div class="bottom-actions">
-      <button class="voice-replay-btn" id="replayVoiceBtn">🎅 聽聖誕老公公說話</button>
-      <button class="medal-btn" id="openMedalBtn">🏆 看我的勇士徽章！</button>
+      <button class="medal-btn" id="openMedalBtn"><span class="hd-ico" data-ico="trophy" data-sz="20"></span><span>看我的勇士徽章！</span></button>
     </div>
   </section>
 </main>
@@ -1174,22 +1196,22 @@
 <footer class="snowbank" aria-label="北極雪地驚喜角落">
   <button class="snow-spot" id="spotTree">
     <span class="peek-pop" id="peekTree">🌟</span>
-    <span class="spot-emoji" id="emojiTree">🎄</span>
+    <span class="spot-emoji" id="emojiTree"><span class="hd-ico" data-ico="tree" data-sz="34"></span></span>
     <span class="spot-lbl">點亮聖誕樹</span>
   </button>
   <button class="snow-spot" id="spotSnowman">
     <span class="peek-pop" id="peekSnowman">❄️</span>
-    <span class="spot-emoji" id="emojiSnowman">⛄</span>
+    <span class="spot-emoji" id="emojiSnowman"><span class="hd-ico" data-ico="snowman" data-sz="34"></span></span>
     <span class="spot-lbl">跳舞小雪人</span>
   </button>
   <button class="snow-spot" id="spotStocking">
     <span class="peek-pop" id="peekStocking">🧸</span>
-    <span class="spot-emoji" id="emojiStocking">🧦</span>
+    <span class="spot-emoji" id="emojiStocking"><span class="hd-ico" data-ico="stocking" data-sz="34"></span></span>
     <span class="spot-lbl">躲貓貓襪子</span>
   </button>
   <button class="snow-spot" id="spotBell">
     <span class="peek-pop" id="peekBell">🦌</span>
-    <span class="spot-emoji">🔔</span>
+    <span class="spot-emoji"><span class="hd-ico" data-ico="bell" data-sz="34"></span></span>
     <span class="spot-lbl">呼叫雪橇</span>
   </button>
 </footer>
@@ -1350,15 +1372,76 @@
   }
   animate();
 
-  /* ==================== AUDIO: MUSIC BOX WAV LOOP (iOS SILENT-MODE SAFE) + WEB AUDIO FX ==================== */
+  /* ==================== PLAYFUL HAND-DRAWN STORYBOOK SVG ICON KIT ==================== */
+  const HD_ICONS = {
+    telescope: `<svg viewBox="0 0 36 36" fill="none" stroke="#451a03" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 22 L12 32 M18 22 L24 32 M18 22 L18 31" stroke="#fcd34d" stroke-width="2.4"/><path d="M7 18 L24 10 L28 18 L10 24 Z" fill="#60a5fa"/><path d="M22 10.5 L27 8.5 L31 17 L26 19 Z" fill="#facc15"/><path d="M14 14.5 L17 21.5" stroke="#fef08a" stroke-width="2.4"/><circle cx="7.5" cy="21" r="2.8" fill="#fef08a"/><path d="M30 5 L31 7.5 L33.5 8.5 L31 9.5 L30 12 L29 9.5 L26.5 8.5 L29 7.5 Z" fill="#fde047" stroke="none"/></svg>`,
+    musicOn: `<svg viewBox="0 0 36 36" fill="none" stroke="#451a03" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 25 V10 L28 7 V22" stroke="#fde047" stroke-width="2.6"/><path d="M14 14 L28 11" stroke="#fde047" stroke-width="2.4"/><ellipse cx="11" cy="26" rx="4.5" ry="3.5" transform="rotate(-14 11 26)" fill="#fb7185"/><ellipse cx="25" cy="23" rx="4.5" ry="3.5" transform="rotate(-14 25 23)" fill="#facc15"/><circle cx="29" cy="10" r="1.4" fill="#fef08a" stroke="none"/><circle cx="8" cy="12" r="1.5" fill="#7dd3fc" stroke="none"/></svg>`,
+    musicOff: `<svg viewBox="0 0 36 36" fill="none" stroke="#475569" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 25 V10 L27 7 V22" stroke="#cbd5e1" stroke-width="2.4"/><ellipse cx="11" cy="26" rx="4.2" ry="3.2" transform="rotate(-14 11 26)" fill="#94a3b8"/><ellipse cx="24" cy="23" rx="4.2" ry="3.2" transform="rotate(-14 24 23)" fill="#94a3b8"/><path d="M6 7 L30 29" stroke="#f87171" stroke-width="3.2"/></svg>`,
+    moonSmile: `<svg viewBox="0 0 36 36" fill="none" stroke="#92400e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="14" fill="#fef08a"/><circle cx="12" cy="12" r="2.2" fill="#fde047" stroke="none"/><circle cx="24" cy="11" r="1.6" fill="#fde047" stroke="none"/><circle cx="13.5" cy="17" r="1.6" fill="#78350f" stroke="none"/><circle cx="22.5" cy="17" r="1.6" fill="#78350f" stroke="none"/><circle cx="10.5" cy="20.5" r="2.3" fill="#fda4af" stroke="none" opacity="0.8"/><circle cx="25.5" cy="20.5" r="2.3" fill="#fda4af" stroke="none" opacity="0.8"/><path d="M14.5 21.5 Q18 25 21.5 21.5"/></svg>`,
+    moonWink: `<svg viewBox="0 0 36 36" fill="none" stroke="#92400e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="14" fill="#fef08a"/><path d="M11 17 Q13.5 14.5 16 17" stroke-width="2.1"/><circle cx="22.5" cy="16.8" r="1.8" fill="#78350f" stroke="none"/><circle cx="10.5" cy="20.5" r="2.4" fill="#fda4af" stroke="none" opacity="0.85"/><circle cx="25.5" cy="20.5" r="2.4" fill="#fda4af" stroke="none" opacity="0.85"/><path d="M14.5 21.5 Q18 25.5 21.5 21.5"/><path d="M19 23.2 Q20.5 26.5 18 26.2 Q16 26 17 23.3" fill="#fb7185"/></svg>`,
+    moonStar: `<svg viewBox="0 0 36 36" fill="none" stroke="#92400e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="14" fill="#fef08a"/><polygon points="13,13 14.2,15.5 17,15.8 14.8,17.5 15.4,20 13,18.7 10.6,20 11.2,17.5 9,15.8 11.8,15.5" fill="#f59e0b" stroke="none"/><polygon points="23,13 24.2,15.5 27,15.8 24.8,17.5 25.4,20 23,18.7 20.6,20 21.2,17.5 19,15.8 21.8,15.5" fill="#f59e0b" stroke="none"/><path d="M14 22.5 Q18 26.5 22 22.5"/></svg>`,
+    moonParty: `<svg viewBox="0 0 36 36" fill="none" stroke="#92400e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="19" r="13" fill="#fef08a"/><path d="M11 18.5 Q13.5 15.5 16 18.5"/><path d="M20 18.5 Q22.5 15.5 25 18.5"/><circle cx="10.5" cy="21.5" r="2.2" fill="#fda4af" stroke="none" opacity="0.85"/><circle cx="25.5" cy="21.5" r="2.2" fill="#fda4af" stroke="none" opacity="0.85"/><path d="M14.5 22.5 Q18 26 21.5 22.5"/><path d="M27 6 L28.5 9 L31.5 10 L28.5 11 L27 14 L25.5 11 L22.5 10 L25.5 9 Z" fill="#38bdf8" stroke="none"/></svg>`,
+    santaHat: `<svg viewBox="0 0 36 36" fill="none" stroke="#7f1d1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26 Q14 7 29 14 Q23 18 27 25 Z" fill="#ef4444"/><rect x="4.5" y="23" width="24" height="6.5" rx="3.2" fill="#fffbeb" stroke="#cbd5e1" stroke-width="1.6"/><circle cx="30" cy="15" r="3.8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/></svg>`,
+    santaFace: `<svg viewBox="0 0 36 36" fill="none" stroke="#78350f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="19" r="10.5" fill="#fed7aa"/><path d="M8.5 20 Q8 32 18 33 Q28 32 27.5 20 Q23 23 18 21.5 Q13 23 8.5 20 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><path d="M8 14 Q15 4 27 9 Q23 12 27 15 Z" fill="#ef4444" stroke="#991b1b"/><rect x="7" y="12.5" width="21" height="4.2" rx="2.1" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/><circle cx="28.5" cy="10" r="2.6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/><circle cx="14.2" cy="18.2" r="1.3" fill="#1e293b" stroke="none"/><circle cx="21.8" cy="18.2" r="1.3" fill="#1e293b" stroke="none"/><circle cx="18" cy="20.4" r="1.9" fill="#fb7185" stroke="none"/></svg>`,
+    sleigh: `<svg viewBox="0 0 84 36" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 27 Q16 32 34 30 L40 26" stroke="#fde047" stroke-width="2.4"/><path d="M8 16 Q10 26 24 26 L36 26 Q38 19 32 18 L24 20 Q17 20 14 14 Z" fill="#ef4444"/><circle cx="19" cy="14" r="5" fill="#fed7aa"/><path d="M14 11 Q19 5 25 9 Z" fill="#dc2626"/><circle cx="26" cy="16" r="4.5" fill="#f59e0b"/><path d="M36 21 L54 20" stroke="#fde047" stroke-width="1.8" stroke-dasharray="3 2"/><ellipse cx="62" cy="22" rx="9" ry="5.5" fill="#b45309"/><circle cx="72" cy="15" r="5" fill="#b45309"/><path d="M70 10 L68 4 M70 7 L66 6 M74 10 L76 4 M74 7 L78 6" stroke="#78350f" stroke-width="1.8"/><circle cx="77" cy="15.5" r="2.2" fill="#ef4444" stroke="none"/><path d="M56 26 L54 32 M60 27 L60 32 M66 27 L68 32 M70 25 L74 31" stroke="#78350f" stroke-width="2"/></svg>`,
+    star: `<svg viewBox="0 0 36 36" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4.5 L21.8 12.6 L30.7 13.7 L24.1 19.9 L25.8 28.8 L18 24.4 L10.2 28.8 L11.9 19.9 L5.3 13.7 L14.2 12.6 Z" fill="#fde047"/><circle cx="15" cy="14" r="1.8" fill="#ffffff" stroke="none" opacity="0.8"/></svg>`,
+    antlers: `<svg viewBox="0 0 36 36" fill="none" stroke="#78350f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 24 C10 17 7 12 7 6 M9 15 L4 12 M8 10 L13 8"/><path d="M24 24 C26 17 29 12 29 6 M27 15 L32 12 M28 10 L23 8"/><circle cx="18" cy="26" r="5" fill="#ef4444" stroke="#991b1b" stroke-width="1.8"/><circle cx="16.5" cy="24.5" r="1.4" fill="#ffffff" stroke="none"/></svg>`,
+    headband: `<svg viewBox="0 0 36 36" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 Q18 11 32 18 L30 25 Q18 19 6 25 Z" fill="#3b82f6"/><rect x="11.5" y="13" width="13" height="10" rx="3" fill="#e2e8f0" stroke="#475569"/><polygon points="19,14.5 15.5,18.5 18,18.5 17,21.5 21,17.5 18.5,17.5" fill="#f59e0b" stroke="none"/></svg>`,
+    glasses: `<svg viewBox="0 0 36 36" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="15.5" y1="18" x2="20.5" y2="18" stroke="#fde047" stroke-width="2.6"/><polygon points="10.5,9 12.5,14.2 18,14.6 13.7,18 15,23.5 10.5,20.5 6,23.5 7.3,18 3,14.6 8.5,14.2" fill="#38bdf8" stroke="#fde047"/><polygon points="25.5,9 27.5,14.2 33,14.6 28.7,18 30,23.5 25.5,20.5 21,23.5 22.3,18 18,14.6 23.5,14.2" fill="#f59e0b" stroke="#fde047"/></svg>`,
+    crown: `<svg viewBox="0 0 36 36" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 L8 12 L14.5 19 L18 9 L21.5 19 L28 12 L31 27 Z" fill="#fde047"/><rect x="5" y="25" width="26" height="4" rx="2" fill="#f59e0b"/><circle cx="18" cy="20" r="2.2" fill="#ef4444" stroke="none"/><circle cx="11.5" cy="21.5" r="1.8" fill="#38bdf8" stroke="none"/><circle cx="24.5" cy="21.5" r="1.8" fill="#38bdf8" stroke="none"/></svg>`,
+    shield: `<svg viewBox="0 0 36 36" fill="none" stroke="#0c4a6e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4 L30 8.5 V17.5 C30 25 24.5 29.8 18 32.5 C11.5 29.8 6 25 6 17.5 V8.5 Z" fill="#38bdf8"/><path d="M18 8 L26 11.2 V17.5 C26 22.6 22.2 26.2 18 28.2 C13.8 26.2 10 22.6 10 17.5 V11.2 Z" fill="#bae6fd" stroke="none"/><path d="M18 12 V24 M12.5 15 L23.5 21 M23.5 15 L12.5 21" stroke="#0284c7" stroke-width="2.2"/><circle cx="18" cy="18" r="2.6" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/></svg>`,
+    teddy: `<svg viewBox="0 0 36 36" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="4.5" fill="#d97706"/><circle cx="10" cy="10" r="2.1" fill="#fde68a" stroke="none"/><circle cx="26" cy="10" r="4.5" fill="#d97706"/><circle cx="26" cy="10" r="2.1" fill="#fde68a" stroke="none"/><ellipse cx="18" cy="25.5" rx="9" ry="7.5" fill="#d97706"/><circle cx="18" cy="16" r="8.5" fill="#f59e0b"/><ellipse cx="18" cy="18.2" rx="4" ry="3" fill="#fef3c7" stroke="none"/><circle cx="14.5" cy="14.8" r="1.4" fill="#451a03" stroke="none"/><circle cx="21.5" cy="14.8" r="1.4" fill="#451a03" stroke="none"/><circle cx="18" cy="17.2" r="1.4" fill="#78350f" stroke="none"/><circle cx="12" cy="17.5" r="1.8" fill="#fda4af" stroke="none" opacity="0.8"/><circle cx="24" cy="17.5" r="1.8" fill="#fda4af" stroke="none" opacity="0.8"/><path d="M18 28.5 C15 26 14 23.5 16 23 C17 22.8 17.7 23.6 18 24.3 C18.3 23.6 19 22.8 20 23 C22 23.5 21 26 18 28.5 Z" fill="#fb7185" stroke="none"/></svg>`,
+    bolt: `<svg viewBox="0 0 36 36" fill="none" stroke="#92400e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="21,4 9,20 17.5,20 14.5,32 27.5,15.5 19,15.5" fill="#fde047"/><path d="M29 7 L30 9.5 L32.5 10.5 L30 11.5 L29 14 L28 11.5 L25.5 10.5 L28 9.5 Z" fill="#38bdf8" stroke="none"/></svg>`,
+    trophy: `<svg viewBox="0 0 36 36" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 8 H25 V16 C25 21 22 24 18 24 C14 24 11 21 11 16 Z" fill="#facc15"/><path d="M11 10 H7 C6 15 8 18 11.5 18"/><path d="M25 10 H29 C30 15 28 18 24.5 18"/><path d="M18 24 V29 M12 31 H24 L22 28 H14 Z" fill="#f59e0b"/><polygon points="18,11.5 19.3,14.2 22.2,14.6 20,16.6 20.6,19.5 18,18 15.4,19.5 16,16.6 13.8,14.6 16.7,14.2" fill="#fffbeb" stroke="none"/></svg>`,
+    tree: `<svg viewBox="0 0 36 36" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="27" width="6" height="5.5" rx="1.2" fill="#92400e" stroke="#451a03"/><path d="M18 8 L9 18 H13 L7 27 H29 L23 18 H27 Z" fill="#22c55e"/><polygon points="18,2.5 19.5,5.5 22.8,6 20.4,8.2 21,11.4 18,9.8 15,11.4 15.6,8.2 13.2,6 16.5,5.5" fill="#fde047" stroke="#b45309" stroke-width="1.3"/><circle cx="15" cy="17" r="2" fill="#ef4444" stroke="none"/><circle cx="21.5" cy="21" r="2" fill="#fde047" stroke="none"/><circle cx="13.5" cy="23.5" r="2" fill="#38bdf8" stroke="none"/></svg>`,
+    snowman: `<svg viewBox="0 0 36 36" fill="none" stroke="#334155" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="24.5" r="8" fill="#ffffff"/><circle cx="18" cy="13.5" r="6" fill="#ffffff"/><rect x="12.5" y="4.5" width="11" height="4.8" rx="1.4" fill="#1e293b"/><line x1="10.5" y1="9.2" x2="25.5" y2="9.2" stroke="#1e293b" stroke-width="2.4"/><path d="M12.5 18 Q18 20.5 23.5 18" stroke="#ef4444" stroke-width="3.2"/><path d="M21 19 L23 23.5" stroke="#ef4444" stroke-width="2.8"/><circle cx="16" cy="12.5" r="1.1" fill="#1e293b" stroke="none"/><circle cx="20" cy="12.5" r="1.1" fill="#1e293b" stroke="none"/><polygon points="18,14 24,15 18,16.2" fill="#f97316" stroke="none"/><circle cx="18" cy="23" r="1.2" fill="#334155" stroke="none"/><circle cx="18" cy="26.5" r="1.2" fill="#334155" stroke="none"/></svg>`,
+    snowmanSnow: `<svg viewBox="0 0 36 36" fill="none" stroke="#334155" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="24.5" r="8" fill="#e0f2fe"/><circle cx="18" cy="13.5" r="6" fill="#ffffff"/><path d="M10 21 L5 16 M26 21 L31 16" stroke="#78350f" stroke-width="2.2"/><path d="M12.5 18 Q18 20.5 23.5 18" stroke="#38bdf8" stroke-width="3.2"/><circle cx="16" cy="12.5" r="1.1" fill="#1e293b" stroke="none"/><circle cx="20" cy="12.5" r="1.1" fill="#1e293b" stroke="none"/><polygon points="18,14 24,15 18,16.2" fill="#f97316" stroke="none"/><circle cx="7" cy="8" r="1.5" fill="#bae6fd" stroke="none"/><circle cx="29" cy="8" r="1.5" fill="#bae6fd" stroke="none"/></svg>`,
+    stocking: `<svg viewBox="0 0 36 36" fill="none" stroke="#7f1d1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9 H25 V21 C25 27 20 31 13 31 C8.5 31 7 27.5 8.5 24.5 C10 21.8 14 21 14 19 Z" fill="#ef4444"/><path d="M14 15 H25 M13.5 20 H25" stroke="#fef08a" stroke-width="2.2"/><rect x="12" y="5.5" width="15" height="5.5" rx="2.7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/></svg>`,
+    bell: `<svg viewBox="0 0 36 36" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7 C12 7 9.5 12 9.5 18 L7 25 H29 L26.5 18 C26.5 12 24 7 18 7 Z" fill="#facc15"/><circle cx="18" cy="27.5" r="3" fill="#f59e0b"/><path d="M14 8 C11 5 11 10 15 10 M22 8 C25 5 25 10 21 10" stroke="#ef4444" stroke-width="2.4"/><circle cx="18" cy="8.5" r="2" fill="#ef4444" stroke="none"/></svg>`,
+    gift: `<svg viewBox="0 0 36 36" fill="none" stroke="#7f1d1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="14" width="22" height="16" rx="2.5" fill="#fb7185"/><rect x="5.5" y="10.5" width="25" height="5" rx="1.8" fill="#ef4444"/><line x1="18" y1="10.5" x2="18" y2="30" stroke="#fde047" stroke-width="3"/><path d="M18 10.5 C13 5 10 9.5 15 10.5 M18 10.5 C23 5 26 9.5 21 10.5" fill="#fde047" stroke="#b45309"/></svg>`,
+    heart: `<svg viewBox="0 0 36 36" fill="none" stroke="#9d174d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 30 C9 23 5 17 7 11.5 C9 7 14.5 7 18 11.5 C21.5 7 27 7 29 11.5 C31 17 27 23 18 30 Z" fill="#f472b6"/><circle cx="12.5" cy="13" r="1.8" fill="#ffffff" stroke="none" opacity="0.8"/></svg>`,
+    snowflake: `<svg viewBox="0 0 36 36" fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5 V31 M6.5 11.5 L29.5 24.5 M29.5 11.5 L6.5 24.5"/><path d="M15 8 L18 11 L21 8 M15 28 L18 25 L21 28"/><circle cx="18" cy="18" r="3.2" fill="#e0f2fe"/></svg>`,
+    sparkle: `<svg viewBox="0 0 36 36" fill="none"><path d="M18 4 L21 14 L31 17 L21 20 L18 30 L15 20 L5 17 L15 14 Z" fill="#fde047" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/><circle cx="28" cy="8" r="2.2" fill="#38bdf8"/></svg>`,
+    scarf: `<svg viewBox="0 0 36 36" fill="none" stroke="#7f1d1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12 Q18 18 30 12 L29 20 Q18 25 7 20 Z" fill="#ef4444"/><path d="M21 19 L25 30 L18 31 L16 20 Z" fill="#dc2626"/><path d="M11 15 V20 M18 17 V22 M25 15 V20" stroke="#fde047" stroke-width="2"/></svg>`,
+    rocket: `<svg viewBox="0 0 36 36" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5 C24 9 26 17 24 25 L12 25 C10 17 12 9 18 5 Z" fill="#f8fafc"/><path d="M12 20 L6 26 L12 25 Z M24 20 L30 26 L24 25 Z" fill="#ef4444"/><circle cx="18" cy="15" r="3.2" fill="#38bdf8"/><path d="M15 25 L18 32 L21 25 Z" fill="#facc15" stroke="#ea580c"/></svg>`,
+    cookie: `<svg viewBox="0 0 36 36" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="11" r="5.5" fill="#d97706"/><path d="M8 18 H28 L25 22 L22 22 L24 31 H19 L18 26 L17 31 H12 L14 22 L11 22 Z" fill="#d97706"/><circle cx="16" cy="10" r="1" fill="#ffffff" stroke="none"/><circle cx="20" cy="10" r="1" fill="#ffffff" stroke="none"/><circle cx="18" cy="20" r="1.4" fill="#ef4444" stroke="none"/><circle cx="18" cy="24" r="1.4" fill="#22c55e" stroke="none"/></svg>`
+  };
+
+  const EMOJI_TO_HD = {
+    '🎅': 'santaFace', '🎄': 'tree', '⭐': 'star', '🌟': 'star', '⚡': 'bolt',
+    '🛡️': 'shield', '🧸': 'teddy', '👑': 'crown', '🕶️': 'glasses', '🦌': 'antlers',
+    '⛄': 'snowman', '☃️': 'snowmanSnow', '🔔': 'bell', '🎁': 'gift', '💖': 'heart',
+    '💛': 'heart', '🎵': 'musicOn', '🔇': 'musicOff', '🌙': 'moonSmile', '🌠': 'sparkle',
+    '✨': 'sparkle', '🧣': 'scarf', '🚀': 'rocket', '🍪': 'cookie', '❄️': 'snowflake',
+    '😆': 'moonParty', '🏆': 'trophy', '🔭': 'telescope', '🧦': 'stocking'
+  };
+
+  function renderHdIcon(name, size = 24) {
+    const key = HD_ICONS[name] ? name : (EMOJI_TO_HD[name] || null);
+    if (!key) return name;
+    const svg = HD_ICONS[key];
+    const w = key === 'sleigh' ? size : size;
+    const h = key === 'sleigh' ? Math.round(size * 36 / 84) : size;
+    return svg.replace('<svg ', `<svg width="${w}" height="${h}" `);
+  }
+
+  function hydrateHdIcons(root = document) {
+    root.querySelectorAll('.hd-ico[data-ico]').forEach((el) => {
+      const name = el.dataset.ico;
+      const sz = Number(el.dataset.sz) || 24;
+      el.innerHTML = renderHdIcon(name, sz);
+    });
+  }
+  hydrateHdIcons();
+
+  /* ==================== AUDIO: MUSIC BOX WAV LOOP (iOS SILENT-MODE SAFE) + GLOBAL MUTE ==================== */
   let audioCtx = null;
+  let soundEnabled = false;
   let musicPlaying = false;
   let musicTimer = null;
   let usingFallbackSynth = false;
   let bgmAudio = null;
   const BGM_NORMAL_VOL = 0.62;
-  const BGM_DUCK_VOL = 0.26;
-  let duckRestoreTimer = null;
   const soundBtn = document.getElementById('soundBtn');
 
   function enablePlaybackAudioSession() {
@@ -1370,6 +1453,7 @@
   }
 
   function ensureAudio() {
+    if (!soundEnabled) return null;
     enablePlaybackAudioSession();
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -1383,6 +1467,7 @@
   }
 
   function playTone(freq, startTime, dur, vol = 0.14, type = 'sine') {
+    if (!soundEnabled) return;
     const ac = ensureAudio();
     if (!ac) return;
     const t0 = Math.max(startTime, ac.currentTime);
@@ -1400,6 +1485,7 @@
   }
 
   function playMagicChime() {
+    if (!soundEnabled) return;
     const ac = ensureAudio();
     if (!ac) return;
     [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
@@ -1408,6 +1494,7 @@
   }
 
   function playPopSound(pitchOffset = 0) {
+    if (!soundEnabled) return;
     const ac = ensureAudio();
     if (!ac) return;
     const osc = ac.createOscillator();
@@ -1425,6 +1512,7 @@
   }
 
   function playBoingSound() {
+    if (!soundEnabled) return;
     const ac = ensureAudio();
     if (!ac) return;
     const osc = ac.createOscillator();
@@ -1443,6 +1531,7 @@
   }
 
   function playSleighBells() {
+    if (!soundEnabled) return;
     const ac = ensureAudio();
     if (!ac) return;
     [1318.5, 1567.98, 1318.5, 1760, 1567.98].forEach((f, idx) => {
@@ -1451,6 +1540,7 @@
   }
 
   function playFanfare() {
+    if (!soundEnabled) return;
     const ac = ensureAudio();
     if (!ac) return;
     const notes = [[523.25, 0.13], [659.25, 0.13], [783.99, 0.13], [1046.5, 0.44]];
@@ -1569,9 +1659,9 @@
     if (!ac) return;
     usingFallbackSynth = true;
     function schedule() {
-      if (!musicPlaying || !usingFallbackSynth) return;
+      if (!soundEnabled || !musicPlaying || !usingFallbackSynth) return;
       const run = () => {
-        if (!musicPlaying || !usingFallbackSynth) return;
+        if (!soundEnabled || !musicPlaying || !usingFallbackSynth) return;
         let t = ac.currentTime + 0.08;
         let total = 0;
         for (const [f, d, b] of jingleMelody) {
@@ -1593,10 +1683,11 @@
   }
 
   function startMusicLoop() {
+    soundEnabled = true;
     enablePlaybackAudioSession();
     ensureAudio();
     musicPlaying = true;
-    soundBtn.textContent = '🎵';
+    soundBtn.innerHTML = `<span class="hd-ico">${renderHdIcon('musicOn', 24)}</span>`;
     clearTimeout(musicTimer);
 
     const a = initBgmAudio();
@@ -1607,7 +1698,7 @@
         const p = a.play();
         if (p && typeof p.catch === 'function') {
           p.catch(() => {
-            if (musicPlaying) startFallbackWebAudioLoop();
+            if (soundEnabled && musicPlaying) startFallbackWebAudioLoop();
           });
         }
         return;
@@ -1617,74 +1708,27 @@
   }
 
   function stopMusic() {
+    soundEnabled = false;
     musicPlaying = false;
     usingFallbackSynth = false;
-    soundBtn.textContent = '🔇';
+    soundBtn.innerHTML = `<span class="hd-ico">${renderHdIcon('musicOff', 24)}</span>`;
     clearTimeout(musicTimer);
     if (bgmAudio) {
       try { bgmAudio.pause(); } catch (_) {}
+    }
+    if (audioCtx && audioCtx.state === 'running') {
+      try { audioCtx.suspend().catch(() => {}); } catch (_) {}
     }
   }
 
   soundBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (musicPlaying) stopMusic();
+    if (musicPlaying || soundEnabled) stopMusic();
     else startMusicLoop();
   });
 
-  /* ==================== MANDARIN VOICE NARRATION (FOR NON-READER) ==================== */
-  let voiceEnabled = true;
-  let cachedVoices = [];
-  const voiceBtn = document.getElementById('voiceBtn');
-
-  function loadVoices() {
-    if (!('speechSynthesis' in window)) return;
-    cachedVoices = window.speechSynthesis.getVoices() || [];
-  }
-  loadVoices();
-  if ('speechSynthesis' in window && 'onvoiceschanged' in window.speechSynthesis) {
-    window.speechSynthesis.onvoiceschanged = loadVoices;
-  }
-
-  function restoreBgmVolume() {
-    clearTimeout(duckRestoreTimer);
-    if (bgmAudio && musicPlaying) bgmAudio.volume = BGM_NORMAL_VOL;
-  }
-
-  function speak(text, isSanta = false) {
-    if (!voiceEnabled || !('speechSynthesis' in window)) return;
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'zh-TW';
-      u.rate = isSanta ? 0.88 : 0.96;
-      u.pitch = isSanta ? 0.84 : 1.12;
-      const voices = cachedVoices.length ? cachedVoices : (window.speechSynthesis.getVoices() || []);
-      const twVoices = voices.filter(v => v.lang && v.lang.toLowerCase().includes('zh-tw'));
-      const zhVoices = twVoices.length ? twVoices : voices.filter(v => v.lang && v.lang.toLowerCase().includes('zh'));
-      if (zhVoices.length) {
-        const maleHint = zhVoices.find(v => /male|yun|zhi|hank|man|男/i.test(v.name));
-        u.voice = (isSanta && maleHint) ? maleHint : zhVoices[0];
-      }
-      if (bgmAudio && musicPlaying) {
-        bgmAudio.volume = BGM_DUCK_VOL;
-        clearTimeout(duckRestoreTimer);
-        duckRestoreTimer = setTimeout(restoreBgmVolume, Math.min(12000, Math.max(2500, text.length * 260)));
-      }
-      u.onend = restoreBgmVolume;
-      u.onerror = restoreBgmVolume;
-      window.speechSynthesis.speak(u);
-    } catch (_) {}
-  }
-
-  voiceBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    voiceEnabled = !voiceEnabled;
-    voiceBtn.textContent = voiceEnabled ? '🗣️' : '🔕';
-    if (!voiceEnabled && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-  });
+  // Voice narration intentionally removed per preference
+  function speak() {}
 
   /* ==================== SKY & SNOWBANK INTERACTIVE HOTSPOTS ==================== */
   const moonBtn = document.getElementById('moonBtn');
@@ -1723,8 +1767,8 @@
 
     const gift = document.createElement('button');
     gift.className = 'sky-gift';
-    const giftIcons = ['🎁', '🚀', '🧸', '⭐'];
-    gift.textContent = giftIcons[Math.floor(Math.random() * giftIcons.length)];
+    const giftIcons = ['gift', 'rocket', 'teddy', 'star'];
+    gift.innerHTML = `<span class="hd-ico">${renderHdIcon(giftIcons[Math.floor(Math.random() * giftIcons.length)], 38)}</span>`;
     gift.style.left = startX + 'px';
     gift.style.top = startY + 'px';
     document.body.appendChild(gift);
@@ -1759,7 +1803,6 @@
       const r = gift.getBoundingClientRect();
       spawnBurst(r.left + 30, r.top + 30, ['#fde047', '#f59e0b', '#38bdf8', '#ffffff'], 34, pick.emoji);
       setFeedback(pick.emoji, pick.msg);
-      speak(pick.msg);
       gift.remove();
     });
   }
@@ -1772,7 +1815,6 @@
     dropSkyGift(Math.max(40, Math.min(W - 90, r.left + 40)), r.bottom + 4);
     setTimeout(() => dropSkyGift(Math.max(50, Math.min(W - 90, W * 0.55)), 95), 320);
     setFeedback('🎅', 'Ho Ho Ho！快點點掉下來的禮物盒打開驚喜！');
-    speak('Ho Ho Ho！聖誕老公公送禮物下來囉，快點點空中的禮物盒！');
   });
 
   moonBtn.addEventListener('click', (e) => {
@@ -1782,30 +1824,26 @@
     const r = moonBtn.getBoundingClientRect();
     spawnBurst(r.left + 34, r.top + 34, ['#fde047', '#fef08a', '#38bdf8'], 26, '🌟');
     if (moonClicks === 1) {
-      moonFace.textContent = '😜';
+      moonFace.innerHTML = renderHdIcon('moonWink', 46);
       moonHat.classList.add('show');
       setFeedback('🌙', '月亮公公戴上聖誕帽對貝貝眨眨眼！');
-      speak('哈哈！月亮公公戴上聖誕帽，對貝貝眨眨眼！');
     } else if (moonClicks === 2) {
-      moonFace.textContent = '🤩';
+      moonFace.innerHTML = renderHdIcon('moonStar', 46);
       launchSleigh();
       setFeedback('🦌', '月亮召喚了聖誕老公公的麋鹿雪橇飛過來囉！');
-      speak('哇！聖誕老公公的麋鹿雪橇飛過夜空了，快點點它掉禮物！');
     } else if (moonClicks === 3) {
-      moonFace.textContent = '🥳';
+      moonFace.innerHTML = renderHdIcon('moonParty', 46);
       for (let i = 0; i < 4; i++) {
         setTimeout(() => {
           spawnBurst(W * (0.2 + i * 0.2), H * 0.22, ['#fde047', '#f59e0b', '#60a5fa'], 22, '🌠');
         }, i * 180);
       }
       setFeedback('🌠', '下流星雨囉！祝貝貝每天都開開心心！');
-      speak('哇！是超級流星雨！祝貝貝新的一年天天開心！');
     } else {
-      moonFace.textContent = '🌝';
+      moonFace.innerHTML = renderHdIcon('moonSmile', 46);
       moonHat.classList.remove('show');
       dropSkyGift(W * 0.35, 85);
       setFeedback('🎁', '月亮掉下一顆神秘聖誕禮物盒！快點開它！');
-      speak('月亮公公送了一顆神秘禮物盒下來喔！');
     }
   });
 
@@ -1814,7 +1852,7 @@
     spotEl.classList.remove('bounce');
     void spotEl.offsetWidth;
     spotEl.classList.add('bounce');
-    peekEl.textContent = emoji;
+    peekEl.innerHTML = `<span class="hd-ico">${renderHdIcon(emoji, 24)}</span>`;
     peekEl.classList.add('show');
     setTimeout(() => peekEl.classList.remove('show'), 1100);
   }
@@ -1835,7 +1873,6 @@
       '鈴鐺響叮噹！整棵聖誕樹都在為貝貝閃閃發光！'
     ];
     setFeedback('🎄', msgs[treeStage]);
-    speak(msgs[treeStage]);
   });
 
   let snowmanStage = 0;
@@ -1845,8 +1882,8 @@
     snowmanStage = (snowmanStage + 1) % 3;
     playBoingSound();
     const r = spotSnowman.getBoundingClientRect();
-    const icons = ['❄️', '🎩', '🫧'];
-    document.getElementById('emojiSnowman').textContent = snowmanStage === 1 ? '☃️' : '⛄';
+    const icons = ['❄️', '🌟', '✨'];
+    document.getElementById('emojiSnowman').innerHTML = `<span class="hd-ico">${renderHdIcon(snowmanStage === 1 ? 'snowmanSnow' : 'snowman', 34)}</span>`;
     triggerPeek(spotSnowman, document.getElementById('peekSnowman'), icons[snowmanStage]);
     spawnBurst(r.left + r.width / 2, r.top, ['#bae6fd', '#ffffff', '#38bdf8'], 24, '❄️');
     const msgs = [
@@ -1855,7 +1892,6 @@
       '好涼好舒服的雪花魔法，小雪人最喜歡跟貝貝玩！'
     ];
     setFeedback('⛄', msgs[snowmanStage]);
-    speak(msgs[snowmanStage]);
   });
 
   let stockingStage = 0;
@@ -1867,27 +1903,25 @@
     const r = spotStocking.getBoundingClientRect();
     const peeks = [
       { icon: '🧸', msg: '哇！小不點躲在聖誕襪裡探出頭跟你玩躲貓貓！' },
-      { icon: '🧝', msg: '北極小精靈從襪子跳出來說：貝貝好乖好棒！' },
-      { icon: '🍬', msg: '蹦！聖誕襪裡噴出甜甜的草莓糖果！' },
-      { icon: '🐶', msg: '汪汪！聖誕小狗狗也躲在襪子裡對你搖尾巴！' }
+      { icon: '🎅', msg: '北極小精靈從襪子跳出來說：貝貝好乖好棒！' },
+      { icon: '🍪', msg: '蹦！聖誕襪裡噴出甜甜的薑餅人點心！' },
+      { icon: '🎁', msg: '哇！聖誕襪裡藏著一顆閃閃發光的神秘小禮物！' }
     ];
     const cur = peeks[stockingStage];
     triggerPeek(spotStocking, document.getElementById('peekStocking'), cur.icon);
     spawnBurst(r.left + r.width / 2, r.top, ['#f472b6', '#fde047', '#ef4444'], 22, cur.icon);
     setFeedback(cur.icon, cur.msg);
-    speak(cur.msg);
   });
 
   const spotBell = document.getElementById('spotBell');
   spotBell.addEventListener('click', (e) => {
     e.stopPropagation();
-    triggerPeek(spotBell, document.getElementById('peekBell'), '🛷');
+    triggerPeek(spotBell, document.getElementById('peekBell'), '🦌');
     launchSleigh();
     dropSkyGift(W * 0.5, 92);
     const r = spotBell.getBoundingClientRect();
     spawnBurst(r.left + r.width / 2, r.top, ['#fde047', '#f59e0b', '#ffffff'], 24, '🔔');
     setFeedback('🔔', '叮噹叮噹！北極金鈴鐺把聖誕雪橇跟禮物叫來囉！');
-    speak('叮噹叮噹！聖誕老公公聽到鈴鐺聲，送禮物過來囉！');
   });
 
   /* ==================== BUDDY INTERACTION & DRESS-UP ==================== */
@@ -1912,7 +1946,7 @@
   let medalShownOnce = false;
 
   function setFeedback(icon, text) {
-    bubbleIcon.textContent = icon;
+    bubbleIcon.innerHTML = `<span class="hd-ico">${renderHdIcon(icon, 24)}</span>`;
     bubbleText.textContent = text;
   }
 
@@ -2208,7 +2242,7 @@
   function startBrakeGame() {
     buddyView.classList.add('hidden');
     minigamePanel.classList.add('show');
-    mgTitle.textContent = '🛡️ 點點生氣球，深呼吸變雪花！';
+    mgTitle.innerHTML = `<span class="hd-ico">${renderHdIcon('shield', 20)}</span><span>點點生氣球，深呼吸變雪花！</span>`;
     mgArena.innerHTML = '';
     const TOTAL = 5;
     const slots = buildSlots(TOTAL, '🫧');
@@ -2317,17 +2351,15 @@
   function startHugGame() {
     buddyView.classList.add('hidden');
     minigamePanel.classList.add('show');
-    mgTitle.textContent = '🧸 點愛心點心送給小不點！';
+    mgTitle.innerHTML = `<span class="hd-ico">${renderHdIcon('teddy', 20)}</span><span>點愛心點心送給小不點！</span>`;
     mgArena.innerHTML = '';
     const TOTAL = 5;
     const slots = buildSlots(TOTAL, '🤍');
     let score = 0;
 
-    speak('小不點肚子餓又想抱抱囉！快點點飄過來的愛心跟小點心送給小不點吧！');
-
     const plushie = document.createElement('button');
     plushie.className = 'plushie-center';
-    plushie.innerHTML = '<span>🧸</span><span style="font-size:15px;font-weight:900;color:#fbcfe8;">小不點</span>';
+    plushie.innerHTML = `<span class="hd-ico">${renderHdIcon('teddy', 38)}</span><span style="font-size:15px;font-weight:900;color:#fbcfe8;">小不點</span>`;
     mgArena.appendChild(plushie);
 
     plushie.addEventListener('click', (e) => {
@@ -2424,7 +2456,7 @@
   function startSparkGame() {
     buddyView.classList.add('hidden');
     minigamePanel.classList.add('show');
-    mgTitle.textContent = '⚡ 快點接住 6 顆閃電魔法星！';
+    mgTitle.innerHTML = `<span class="hd-ico">${renderHdIcon('bolt', 20)}</span><span>快點接住 6 顆閃電魔法星！</span>`;
     mgArena.innerHTML = '';
     const TOTAL = 6;
     const slots = buildSlots(TOTAL, '⚡');
@@ -2525,20 +2557,15 @@
     startSparkGame();
   });
 
-  // Replay Santa's full voice blessing
-  function playSantaVoice() {
+  // Santa header encouragement bubble (no TTS)
+  function showSantaGreeting() {
     playMagicChime();
     setHappyEyes(2600);
     setFeedback('🎅', 'Ho Ho Ho！聖誕老公公最喜歡聰明、善良又努力踩煞車的貝貝！');
-    speak('Ho Ho Ho！貝貝聖誕快樂！聖誕老公公知道你點子很多、很善良、也很努力練習踩煞車。不管遇到什麼困難，深呼吸、抱抱小不點，你永遠都是最棒的聖誕小勇士！', true);
   }
-  document.getElementById('replayVoiceBtn').addEventListener('click', (e) => {
-    e.stopPropagation();
-    playSantaVoice();
-  });
   document.getElementById('santaHeaderBtn').addEventListener('click', (e) => {
     e.stopPropagation();
-    playSantaVoice();
+    showSantaGreeting();
   });
 
   // Tap or drag anywhere on the open sky to launch electric star fireworks

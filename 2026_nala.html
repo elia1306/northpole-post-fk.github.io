@@ -749,6 +749,35 @@
     from { opacity: 0; transform: scale(0.88) translateY(18px); }
     to { opacity: 1; transform: scale(1) translateY(0); }
   }
+
+  /* Hand-Drawn Storybook Icon Styling */
+  .hd-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .hd-ico svg {
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 2px 3px rgba(30, 18, 52, 0.25));
+  }
+  .tab-btn, .return-pill, .sparkle-btn, .secret-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .sparkle-btn {
+    display: inline-flex;
+  }
+  .p-slot, .i-ico, .spell-icon, .d-ico, .cauldron-emoji, .wax-seal, .ctrl-btn, .moon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 </style>
 </head>
 <body>
@@ -756,11 +785,11 @@
 <canvas id="sky-canvas"></canvas>
 
 <!-- CLICKABLE MOON -->
-<button class="moon-btn" id="moonBtn" aria-label="Tap the glowing moon" title="Tap the moon for starlight!">✨</button>
+<button class="moon-btn" id="moonBtn" aria-label="Tap the glowing moon" title="Tap the moon for starlight!"><span class="hd-ico" data-ico="moonGlow" data-sz="42"></span></button>
 
 <!-- BUTTERFLY STARDUST COUNTER -->
 <button class="dust-pill" id="dustPill" title="Tap flying butterflies in the sky to catch Stardust!">
-  <span>🦋</span>
+  <span class="hd-ico" data-ico="butterfly" data-sz="18"></span>
   <span id="dustCount">0 / 7</span>
 </button>
 
@@ -773,8 +802,8 @@
 
 <!-- FLYING SNOWY OWL POST -->
 <button class="owl-btn" id="owlBtn" aria-label="Catch the Snowy Owl Post">
-  <span class="owl-emoji">🦉</span>
-  <span>✉️ Owl Post! Tap me</span>
+  <span class="owl-emoji"><span class="hd-ico" data-ico="owl" data-sz="28"></span></span>
+  <span style="display:inline-flex;align-items:center;gap:5px;"><span class="hd-ico" data-ico="envelope" data-sz="16"></span> Owl Post! Tap me</span>
 </button>
 
 <!-- OWL POST / SECRET TOAST -->
@@ -785,12 +814,12 @@
 
 <!-- TOP-RIGHT CONTROLS -->
 <div class="top-controls">
-  <button class="ctrl-btn" id="skyToggleBtn" aria-label="Explore Night Sky" title="Explore Night Sky" style="display:none;">🔭</button>
-  <button class="ctrl-btn" id="soundBtn" aria-label="Toggle music" title="Toggle music">🔇</button>
+  <button class="ctrl-btn" id="skyToggleBtn" aria-label="Hide Card & Explore Night Sky" title="Hide Card & Explore Night Sky" style="display:none;"><span class="hd-ico" data-ico="telescope" data-sz="23"></span></button>
+  <button class="ctrl-btn" id="soundBtn" aria-label="Toggle music and sound" title="Toggle music and sound"><span class="hd-ico" data-ico="musicOff" data-sz="23"></span></button>
 </div>
 
 <!-- RETURN TO PARCHMENT PILL -->
-<button class="return-pill" id="returnPill">📜 Open Santa’s Parchment Card</button>
+<button class="return-pill" id="returnPill"><span class="hd-ico" data-ico="scroll" data-sz="18"></span><span>Open Santa’s Parchment Card</span></button>
 
 <main class="stage">
   <!-- INTRO SCREEN -->
@@ -824,7 +853,7 @@
 
   <!-- REVEALED MAGIC CARD WITH 3 INTERACTIVE TABS -->
   <section class="magic-card" id="magicCard">
-    <button class="wax-seal" id="waxSeal" title="Official North Pole Wax Seal">🦋</button>
+    <button class="wax-seal" id="waxSeal" title="Official North Pole Wax Seal"><span class="hd-ico" data-ico="butterfly" data-sz="24"></span></button>
 
     <div class="card-badge">★ Official North Pole Magic ★</div>
     <h2 class="card-heading">Merry Christmas, Nala!</h2>
@@ -832,9 +861,9 @@
 
     <!-- 3 Interactive Tabs -->
     <div class="card-tabs" role="tablist">
-      <button class="tab-btn active" data-tab="letter">📜 Letter</button>
-      <button class="tab-btn" data-tab="potions">🧪 Potions</button>
-      <button class="tab-btn" data-tab="spells">🪄 Spells</button>
+      <button class="tab-btn active" data-tab="letter"><span class="hd-ico" data-ico="scroll" data-sz="16"></span><span>Letter</span></button>
+      <button class="tab-btn" data-tab="potions"><span class="hd-ico" data-ico="potion" data-sz="16"></span><span>Potions</span></button>
+      <button class="tab-btn" data-tab="spells"><span class="hd-ico" data-ico="wand" data-sz="16"></span><span>Spells</span></button>
     </div>
 
     <!-- TAB 1: SANTA'S LETTER + INVISIBLE INK + BLESSINGS -->
@@ -846,7 +875,7 @@
 
       <!-- Clickable Invisible Ink Secret P.S. -->
       <div class="secret-ink" id="secretInk" role="button" tabindex="0">
-        <div class="secret-label" id="secretLabel">🪄 Tap to Cast “Revelio” on Secret Ink</div>
+        <div class="secret-label" id="secretLabel"><span class="hd-ico" data-ico="wand" data-sz="16"></span><span>Tap to Cast “Revelio” on Secret Ink</span></div>
         <div class="secret-text" id="secretText">• • • Hidden North Pole Message Sealed in Starlight • • •</div>
       </div>
 
@@ -854,11 +883,11 @@
         “May your new year shine bright with magic, joy, and sweet surprises!” ✨
       </div>
 
-      <button class="sparkle-btn" id="sparkleBtn">🦋 Another Magic Blessing</button>
+      <button class="sparkle-btn" id="sparkleBtn"><span class="hd-ico" data-ico="butterfly" data-sz="18"></span><span>Another Magic Blessing</span></button>
 
       <div class="card-sign">
         Always cheering for you,
-        <strong>Santa Claus &amp; the Elves 🎅</strong>
+        <strong>Santa Claus &amp; the Elves</strong>
       </div>
     </div>
 
@@ -866,7 +895,7 @@
     <div class="tab-pane" id="tab-potions">
       <p class="potion-intro">Pick any 3 magical ingredients to brew a Christmas elixir!</p>
       <div class="cauldron-box">
-        <div class="cauldron-emoji" id="cauldronEmoji">⚗️</div>
+        <div class="cauldron-emoji" id="cauldronEmoji"><span class="hd-ico" data-ico="cauldron" data-sz="48"></span></div>
         <div class="cauldron-slots">
           <div class="p-slot" id="pSlot0">?</div>
           <div class="p-slot" id="pSlot1">?</div>
@@ -876,23 +905,23 @@
       </div>
 
       <div class="ing-grid">
-        <button class="ing-btn" data-ing="wisteria" data-ico="🟣">
-          <span class="i-ico">🟣</span><span class="i-name">Wisteria Glow</span>
+        <button class="ing-btn" data-ing="wisteria" data-ico="wisteria" data-label="Wisteria Glow">
+          <span class="i-ico"><span class="hd-ico" data-ico="wisteria" data-sz="28"></span></span><span class="i-name">Wisteria Glow</span>
         </button>
-        <button class="ing-btn" data-ing="star" data-ico="⭐">
-          <span class="i-ico">⭐</span><span class="i-name">Starlight Dust</span>
+        <button class="ing-btn" data-ing="star" data-ico="starjar" data-label="Starlight Dust">
+          <span class="i-ico"><span class="hd-ico" data-ico="starjar" data-sz="28"></span></span><span class="i-name">Starlight Dust</span>
         </button>
-        <button class="ing-btn" data-ing="snow" data-ico="❄️">
-          <span class="i-ico">❄️</span><span class="i-name">Snowdrop Dew</span>
+        <button class="ing-btn" data-ing="snow" data-ico="snowflake" data-label="Snowdrop Dew">
+          <span class="i-ico"><span class="hd-ico" data-ico="snowflake" data-sz="28"></span></span><span class="i-name">Snowdrop Dew</span>
         </button>
-        <button class="ing-btn" data-ing="cocoa" data-ico="🍫">
-          <span class="i-ico">🍫</span><span class="i-name">Elf Cocoa</span>
+        <button class="ing-btn" data-ing="cocoa" data-ico="cocoa" data-label="Elf Cocoa">
+          <span class="i-ico"><span class="hd-ico" data-ico="cocoa" data-sz="28"></span></span><span class="i-name">Elf Cocoa</span>
         </button>
-        <button class="ing-btn" data-ing="owl" data-ico="🦉">
-          <span class="i-ico">🦉</span><span class="i-name">Owl Feather</span>
+        <button class="ing-btn" data-ing="owl" data-ico="feather" data-label="Owl Feather">
+          <span class="i-ico"><span class="hd-ico" data-ico="feather" data-sz="28"></span></span><span class="i-name">Owl Feather</span>
         </button>
-        <button class="ing-btn" data-ing="pine" data-ico="🎄">
-          <span class="i-ico">🎄</span><span class="i-name">Pine Sparkle</span>
+        <button class="ing-btn" data-ing="pine" data-ico="pine" data-label="Pine Sparkle">
+          <span class="i-ico"><span class="hd-ico" data-ico="pine" data-sz="28"></span></span><span class="i-name">Pine Sparkle</span>
         </button>
       </div>
     </div>
@@ -901,21 +930,21 @@
     <div class="tab-pane" id="tab-spells">
       <div class="spell-list">
         <button class="spell-card" id="spellButterfly">
-          <span class="spell-icon">🦋</span>
+          <span class="spell-icon"><span class="hd-ico" data-ico="butterfly" data-sz="30"></span></span>
           <div>
             <div class="spell-name">Butterfly Dance (Shinobu Charm)</div>
             <div class="spell-desc">Summon a swirling ring of glowing violet &amp; gold wisteria butterflies!</div>
           </div>
         </button>
         <button class="spell-card" id="spellLumos">
-          <span class="spell-icon">🕯️</span>
+          <span class="spell-icon"><span class="hd-ico" data-ico="candle" data-sz="30"></span></span>
           <div>
             <div class="spell-name">Lumos Maxima! (Great Hall Candles)</div>
             <div class="spell-desc">Float enchanted golden candles &amp; warm starlight upward across the night sky.</div>
           </div>
         </button>
         <button class="spell-card" id="spellAurora">
-          <span class="spell-icon">🌌</span>
+          <span class="spell-icon"><span class="hd-ico" data-ico="aurora" data-sz="30"></span></span>
           <div>
             <div class="spell-name">Expecto Aurora! (Northern Lights)</div>
             <div class="spell-desc">Paint violet-emerald North Pole auroras &amp; shooting stars across the sky!</div>
@@ -923,7 +952,7 @@
         </button>
       </div>
       <div class="quest-bar" id="questBar">
-        ✨ <strong>Sky Secrets:</strong> Tap 🔭 to explore! Catch <strong>7 flying butterflies</strong>, connect the <strong>5 glowing stars (✦)</strong>, or catch the <strong>Snowy Owl 🦉</strong>!
+        ✨ <strong>Sky Secrets:</strong> Tap <strong>Sky View</strong> to hide the card! Catch <strong>7 flying butterflies</strong>, connect the <strong>5 glowing stars (✦)</strong>, or tap the <strong>Snowy Owl</strong>!
       </div>
     </div>
   </section>
@@ -932,19 +961,19 @@
 <!-- BOTTOM INTERACTIVE MAGIC PROP DOCK -->
 <footer class="magic-dock" aria-label="Interactive Christmas Magic Props">
   <button class="dock-btn" id="dockCandle">
-    <span class="d-ico">🕯️</span>
+    <span class="d-ico"><span class="hd-ico" data-ico="candle" data-sz="24"></span></span>
     <span class="d-lbl">Float Candle</span>
   </button>
   <button class="dock-btn" id="dockOwl">
-    <span class="d-ico">🦉</span>
+    <span class="d-ico"><span class="hd-ico" data-ico="owl" data-sz="24"></span></span>
     <span class="d-lbl">Owl Post</span>
   </button>
   <button class="dock-btn" id="dockSwarm">
-    <span class="d-ico">🦋</span>
+    <span class="d-ico"><span class="hd-ico" data-ico="butterfly" data-sz="24"></span></span>
     <span class="d-lbl">Butterflies</span>
   </button>
   <button class="dock-btn" id="dockSky">
-    <span class="d-ico">🔭</span>
+    <span class="d-ico"><span class="hd-ico" data-ico="telescope" data-sz="24"></span></span>
     <span class="d-lbl" id="dockSkyLbl">Sky View</span>
   </button>
 </footer>
@@ -1235,8 +1264,50 @@
   }
   animate();
 
-  /* ==================== AUDIO: CELESTA MUSIC BOX WAV LOOP (iOS SILENT-MODE SAFE) + SPELL CHIMES ==================== */
+  /* ==================== WHIMSICAL HAND-DRAWN WISTERIA & HOGWARTS SVG ICON KIT ==================== */
+  const HD_ICONS = {
+    telescope: `<svg viewBox="0 0 36 36" fill="none" stroke="#3b1d5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 22 L12 32 M18 22 L24 32 M18 22 L18 31" stroke="#f5d98e" stroke-width="2.3"/><path d="M7 18 L24 10 L28 18 L10 24 Z" fill="#a855f7"/><path d="M22 10.5 L27 8.5 L31 17 L26 19 Z" fill="#fce9b5"/><path d="M14 14.5 L17 21.5" stroke="#e9d5ff" stroke-width="2.2"/><circle cx="7.5" cy="21" r="2.7" fill="#fce9b5"/><path d="M30 5 L31 7.5 L33.5 8.5 L31 9.5 L30 12 L29 9.5 L26.5 8.5 L29 7.5 Z" fill="#fde047" stroke="none"/></svg>`,
+    musicOn: `<svg viewBox="0 0 36 36" fill="none" stroke="#3b1d5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 25 V10 L28 7 V22" stroke="#fce9b5" stroke-width="2.5"/><path d="M14 14 L28 11" stroke="#fce9b5" stroke-width="2.3"/><ellipse cx="11" cy="26" rx="4.5" ry="3.4" transform="rotate(-14 11 26)" fill="#c084fc"/><ellipse cx="25" cy="23" rx="4.5" ry="3.4" transform="rotate(-14 25 23)" fill="#fce9b5"/><circle cx="29" cy="10" r="1.4" fill="#e9d5ff" stroke="none"/></svg>`,
+    musicOff: `<svg viewBox="0 0 36 36" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 25 V10 L27 7 V22" stroke="#cbd5e1" stroke-width="2.3"/><ellipse cx="11" cy="26" rx="4.2" ry="3.1" transform="rotate(-14 11 26)" fill="#94a3b8"/><ellipse cx="24" cy="23" rx="4.2" ry="3.1" transform="rotate(-14 24 23)" fill="#94a3b8"/><path d="M6 7 L30 29" stroke="#f87171" stroke-width="3"/></svg>`,
+    moonGlow: `<svg viewBox="0 0 36 36" fill="none" stroke="#78350f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7 C15 7 9 13 9 20 C9 27 15 31 22 30 C16 28 14 22 15.5 16 C17 11 20 8.5 23 7 Z" fill="#fef08a"/><path d="M26 11 L27.3 14 L30.3 15 L27.3 16 L26 19 L24.7 16 L21.7 15 L24.7 14 Z" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.2"/><circle cx="23" cy="24" r="1.6" fill="#fde047" stroke="none"/></svg>`,
+    moonCrescent: `<svg viewBox="0 0 36 36" fill="none" stroke="#6b21a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="13" fill="#fef3c7"/><circle cx="14" cy="16.5" r="1.4" fill="#6b21a8" stroke="none"/><circle cx="22" cy="16.5" r="1.4" fill="#6b21a8" stroke="none"/><circle cx="11.5" cy="19.5" r="2" fill="#f0abfc" stroke="none" opacity="0.8"/><circle cx="24.5" cy="19.5" r="2" fill="#f0abfc" stroke="none" opacity="0.8"/><path d="M15 21 Q18 24 21 21"/></svg>`,
+    butterfly: `<svg viewBox="0 0 36 36" fill="none" stroke="#4c1d95" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 18 C11 6 3 9 5 18 C6 23 13 23 18 20" fill="#c084fc"/><path d="M18 18 C25 6 33 9 31 18 C30 23 23 23 18 20" fill="#c084fc"/><path d="M18 20 C12 22 9 30 14 31 C17 31.5 18 26 18 21" fill="#e9d5ff"/><path d="M18 20 C24 22 27 30 22 31 C19 31.5 18 26 18 21" fill="#e9d5ff"/><circle cx="11" cy="15" r="1.8" fill="#fef08a" stroke="none"/><circle cx="25" cy="15" r="1.8" fill="#fef08a" stroke="none"/><line x1="18" y1="12" x2="18" y2="27" stroke="#fde047" stroke-width="2.2"/><path d="M18 12 Q15 7 13 8 M18 12 Q21 7 23 8" stroke="#fde047" stroke-width="1.5"/></svg>`,
+    owl: `<svg viewBox="0 0 36 36" fill="none" stroke="#4c1d95" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="18" cy="21" rx="10" ry="11" fill="#fffbeb"/><path d="M10 13 L8 7 L14 10 M26 13 L28 7 L22 10" fill="#fef3c7"/><circle cx="14" cy="16.5" r="3.4" fill="#fde047"/><circle cx="22" cy="16.5" r="3.4" fill="#fde047"/><circle cx="14" cy="16.5" r="1.5" fill="#1e1b4b" stroke="none"/><circle cx="22" cy="16.5" r="1.5" fill="#1e1b4b" stroke="none"/><polygon points="18,18.5 16,21.5 20,21.5" fill="#f59e0b" stroke="none"/><path d="M8 21 C5 24 6 28 10 28 M28 21 C31 24 30 28 26 28" fill="#e9d5ff"/><path d="M14 25 Q18 27 22 25" stroke="#d8b4fe" stroke-width="1.8"/></svg>`,
+    envelope: `<svg viewBox="0 0 36 36" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="26" height="18" rx="3" fill="#fffbeb"/><path d="M6 11 L18 21 L30 11"/><circle cx="18" cy="20" r="3.2" fill="#a855f7" stroke="#fce9b5" stroke-width="1.4"/></svg>`,
+    scroll: `<svg viewBox="0 0 36 36" fill="none" stroke="#78350f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9 H27 V27 H9 Z" fill="#fef3c7"/><rect x="6" y="6.5" width="24" height="4.5" rx="2.2" fill="#fde68a"/><rect x="6" y="25" width="24" height="4.5" rx="2.2" fill="#fde68a"/><line x1="13" y1="15" x2="23" y2="15" stroke="#b45309" stroke-width="1.6"/><line x1="13" y1="19.5" x2="21" y2="19.5" stroke="#b45309" stroke-width="1.6"/><circle cx="23" cy="22.5" r="2.6" fill="#a855f7" stroke="#fce9b5" stroke-width="1.2"/></svg>`,
+    potion: `<svg viewBox="0 0 36 36" fill="none" stroke="#4c1d95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14.5" y="5" width="7" height="4" rx="1.5" fill="#d97706"/><path d="M15 9 V14 L8.5 23.5 C7 26.5 9 31 13 31 H23 C27 31 29 26.5 27.5 23.5 L21 14 V9 Z" fill="#f3e8ff"/><path d="M10.5 22 H25.5 L27 24.5 C27.8 26.8 26.2 29.8 23 29.8 H13 C9.8 29.8 8.2 26.8 9 24.5 Z" fill="#a855f7" stroke="none"/><circle cx="15" cy="25.5" r="1.6" fill="#fef08a" stroke="none"/><circle cx="21" cy="24" r="1.3" fill="#e9d5ff" stroke="none"/></svg>`,
+    wand: `<svg viewBox="0 0 36 36" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="29" x2="23" y2="13" stroke="#92400e" stroke-width="3.6"/><line x1="20" y1="16" x2="23.5" y2="12.5" stroke="#fde047" stroke-width="3.6"/><path d="M26 5 L27.5 9.2 L31.8 10.5 L27.5 11.8 L26 16 L24.5 11.8 L20.2 10.5 L24.5 9.2 Z" fill="#fde047" stroke="#b45309" stroke-width="1.4"/><circle cx="15" cy="9" r="1.6" fill="#c084fc" stroke="none"/><circle cx="29" cy="20" r="1.5" fill="#7dd3fc" stroke="none"/></svg>`,
+    cauldron: `<svg viewBox="0 0 36 36" fill="none" stroke="#3b1d5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 H27 C29 19 29 27 23 30 H13 C7 27 7 19 9 15 Z" fill="#312e81"/><rect x="7.5" y="13" width="21" height="3.5" rx="1.7" fill="#4c1d95"/><path d="M11 13 Q18 9 25 13" fill="#c084fc" stroke="none"/><circle cx="14" cy="9" r="2.2" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.3"/><circle cx="20.5" cy="6.5" r="2.6" fill="#fde047" stroke="#b45309" stroke-width="1.3"/><circle cx="24.5" cy="10.5" r="1.6" fill="#d8b4fe" stroke="none"/><path d="M12 30 L10.5 33 M24 30 L25.5 33" stroke="#312e81" stroke-width="2.4"/></svg>`,
+    wisteria: `<svg viewBox="0 0 36 36" fill="none" stroke="#581c87" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9 Q18 6 28 10" stroke="#15803d" stroke-width="2.4"/><path d="M18 8 C22 4 27 6 25 10 C22 11 19 10 18 8 Z" fill="#4ade80" stroke="#15803d"/><circle cx="14" cy="14" r="3.4" fill="#c084fc"/><circle cx="21" cy="14.5" r="3.4" fill="#a855f7"/><circle cx="15.5" cy="20" r="3.2" fill="#d8b4fe"/><circle cx="20.5" cy="20.5" r="3" fill="#c084fc"/><circle cx="18" cy="26" r="2.9" fill="#e9d5ff"/><circle cx="18" cy="30.5" r="2" fill="#f3e8ff"/></svg>`,
+    starjar: `<svg viewBox="0 0 36 36" fill="none" stroke="#4c1d95" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="13.5" y="5" width="9" height="4" rx="1.4" fill="#d97706"/><rect x="9" y="10" width="18" height="21" rx="6" fill="#ede9fe"/><polygon points="18,14 19.6,17.8 23.6,18.2 20.5,20.8 21.4,24.8 18,22.7 14.6,24.8 15.5,20.8 12.4,18.2 16.4,17.8" fill="#facc15" stroke="#b45309" stroke-width="1.3"/><circle cx="13" cy="26" r="1.4" fill="#fde047" stroke="none"/><circle cx="23" cy="14" r="1.3" fill="#c084fc" stroke="none"/></svg>`,
+    snowflake: `<svg viewBox="0 0 36 36" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5 V31 M6.5 11.5 L29.5 24.5 M29.5 11.5 L6.5 24.5"/><path d="M15 8 L18 11 L21 8 M15 28 L18 25 L21 28"/><circle cx="18" cy="18" r="3.2" fill="#e0f2fe"/></svg>`,
+    cocoa: `<svg viewBox="0 0 36 36" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14 H24 V25 C24 28.5 21 31 16 31 C11 31 8 28.5 8 25 Z" fill="#f472b6"/><path d="M24 16 H27.5 C29.5 16 30 18 30 20 C30 22 29 24 27 24 H24" fill="none"/><ellipse cx="16" cy="14" rx="8" ry="2.6" fill="#78350f"/><circle cx="13.5" cy="13.8" r="2.2" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/><circle cx="18.5" cy="13.6" r="2" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/><path d="M13 8.5 Q14 6 13 4 M19 8.5 Q20 6 19 4" stroke="#f9a8d4" stroke-width="1.8"/></svg>`,
+    feather: `<svg viewBox="0 0 36 36" fill="none" stroke="#4c1d95" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M28 6 C18 7 10 15 9 27 C17 25 27 18 28 6 Z" fill="#fffbeb"/><path d="M7 30 L25 10" stroke="#f59e0b" stroke-width="2.2"/><path d="M15 16 L19 16 M13 21 L18 21" stroke="#d8b4fe" stroke-width="1.6"/></svg>`,
+    pine: `<svg viewBox="0 0 36 36" fill="none" stroke="#14532d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="15.5" y="27" width="5" height="5" rx="1" fill="#92400e" stroke="#451a03"/><path d="M18 8 L10 18 H13.5 L8 27 H28 L22.5 18 H26 Z" fill="#22c55e"/><polygon points="18,3 19.3,5.8 22.3,6.2 20,8.2 20.6,11.2 18,9.7 15.4,11.2 16,8.2 13.7,6.2 16.7,5.8" fill="#fde047" stroke="#b45309" stroke-width="1.2"/><circle cx="16" cy="19" r="1.8" fill="#e9d5ff" stroke="none"/><circle cx="21" cy="23" r="1.8" fill="#fde047" stroke="none"/></svg>`,
+    candle: `<svg viewBox="0 0 36 36" fill="none" stroke="#78350f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="15" width="10" height="16" rx="2.5" fill="#fffbeb"/><path d="M13 17 Q16 20 18 17 Q20 20 23 17" fill="#fef3c7" stroke="none"/><path d="M18 4 C21.5 8 22 11.5 18 13.8 C14 11.5 14.5 8 18 4 Z" fill="#facc15" stroke="#ea580c"/><circle cx="18" cy="10.5" r="1.8" fill="#fffbeb" stroke="none"/></svg>`,
+    aurora: `<svg viewBox="0 0 36 36" fill="none" stroke="#4c1d95" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="26" height="24" rx="6" fill="#1e1b4b"/><path d="M7 22 Q13 11 19 17 T30 11" stroke="#34d399" stroke-width="3.6" fill="none"/><path d="M7 25 Q15 16 21 21 T30 16" stroke="#c084fc" stroke-width="3.2" fill="none"/><circle cx="11" cy="11" r="1.3" fill="#fde047" stroke="none"/><circle cx="25" cy="24" r="1.4" fill="#fde047" stroke="none"/></svg>`,
+    star: `<svg viewBox="0 0 36 36" fill="none" stroke="#b45309" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4.5 L21.8 12.6 L30.7 13.7 L24.1 19.9 L25.8 28.8 L18 24.4 L10.2 28.8 L11.9 19.9 L5.3 13.7 L14.2 12.6 Z" fill="#fde047"/><circle cx="15" cy="14" r="1.8" fill="#ffffff" stroke="none" opacity="0.8"/></svg>`,
+    sparkle: `<svg viewBox="0 0 36 36" fill="none"><path d="M18 4 L21 14 L31 17 L21 20 L18 30 L15 20 L5 17 L15 14 Z" fill="#fde047" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/><circle cx="28" cy="8" r="2.2" fill="#d8b4fe"/></svg>`
+  };
+
+  function renderHdIcon(name, size = 24) {
+    const svg = HD_ICONS[name];
+    if (!svg) return name;
+    return svg.replace('<svg ', `<svg width="${size}" height="${size}" `);
+  }
+
+  function hydrateHdIcons(root = document) {
+    root.querySelectorAll('.hd-ico[data-ico]').forEach((el) => {
+      const name = el.dataset.ico;
+      const sz = Number(el.dataset.sz) || 24;
+      el.innerHTML = renderHdIcon(name, sz);
+    });
+  }
+  hydrateHdIcons();
+
+  /* ==================== AUDIO: CELESTA MUSIC BOX WAV LOOP (iOS SILENT-MODE SAFE) + GLOBAL MUTE ==================== */
   let audioCtx = null;
+  let soundEnabled = false;
   let musicPlaying = false;
   let musicTimer = null;
   let usingFallbackSynth = false;
@@ -1252,6 +1323,7 @@
   }
 
   function ensureAudio() {
+    if (!soundEnabled) return null;
     enablePlaybackAudioSession();
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -1265,6 +1337,7 @@
   }
 
   function playNote(freq, startTime, dur, vol = 0.14, type = 'sine') {
+    if (!soundEnabled) return;
     const ac = ensureAudio();
     if (!ac) return;
     const t0 = Math.max(startTime, ac.currentTime);
@@ -1282,6 +1355,7 @@
   }
 
   function playSparkleChime(high = false) {
+    if (!soundEnabled) return;
     const ac = ensureAudio();
     if (!ac) return;
     const notes = high ? [659.25, 880, 1046.5, 1318.5] : [523.25, 659.25, 783.99, 1046.5];
@@ -1391,9 +1465,9 @@
     if (!ac) return;
     usingFallbackSynth = true;
     function scheduleMelody() {
-      if (!musicPlaying || !usingFallbackSynth) return;
+      if (!soundEnabled || !musicPlaying || !usingFallbackSynth) return;
       const run = () => {
-        if (!musicPlaying || !usingFallbackSynth) return;
+        if (!soundEnabled || !musicPlaying || !usingFallbackSynth) return;
         let t = ac.currentTime + 0.05;
         let total = 0;
         for (const [freq, dur, bass] of melody) {
@@ -1415,10 +1489,11 @@
   }
 
   function startMusicLoop() {
+    soundEnabled = true;
     enablePlaybackAudioSession();
     ensureAudio();
     musicPlaying = true;
-    soundBtn.textContent = '🔊';
+    soundBtn.innerHTML = `<span class="hd-ico">${renderHdIcon('musicOn', 23)}</span>`;
     clearTimeout(musicTimer);
 
     const a = initBgmAudio();
@@ -1429,7 +1504,7 @@
         const p = a.play();
         if (p && typeof p.catch === 'function') {
           p.catch(() => {
-            if (musicPlaying) startFallbackWebAudioLoop();
+            if (soundEnabled && musicPlaying) startFallbackWebAudioLoop();
           });
         }
         return;
@@ -1439,18 +1514,22 @@
   }
 
   function stopMusic() {
+    soundEnabled = false;
     musicPlaying = false;
     usingFallbackSynth = false;
-    soundBtn.textContent = '🔇';
+    soundBtn.innerHTML = `<span class="hd-ico">${renderHdIcon('musicOff', 23)}</span>`;
     clearTimeout(musicTimer);
     if (bgmAudio) {
       try { bgmAudio.pause(); } catch (_) {}
+    }
+    if (audioCtx && audioCtx.state === 'running') {
+      try { audioCtx.suspend().catch(() => {}); } catch (_) {}
     }
   }
 
   soundBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (musicPlaying) stopMusic();
+    if (musicPlaying || soundEnabled) stopMusic();
     else startMusicLoop();
   });
 
@@ -1475,11 +1554,11 @@
   /* ==================== SKY HOTSPOTS: MOON, OWL POST, CONSTELLATION, BUTTERFLY CATCHING ==================== */
   const moonBtn = document.getElementById('moonBtn');
   let moonStage = 0;
-  const moonIcons = ['✨', '🌙', '🦋', '⭐'];
+  const moonIcons = ['moonGlow', 'moonCrescent', 'butterfly', 'star'];
   moonBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     moonStage = (moonStage + 1) % 4;
-    moonBtn.textContent = moonIcons[moonStage];
+    moonBtn.innerHTML = `<span class="hd-ico">${renderHdIcon(moonIcons[moonStage], 42)}</span>`;
     moonBtn.classList.toggle('aurora-lit', moonStage % 2 === 1);
     playSparkleChime(true);
     const r = moonBtn.getBoundingClientRect();
@@ -1731,18 +1810,18 @@
   function brewPotion(items) {
     const set = new Set(items);
     if (set.has('wisteria') && set.has('star')) {
-      return { ico: '🦋', title: 'Shinobu’s Wisteria Starlight Elixir!', effect: 'butterflies', desc: 'A swirl of violet-gold butterflies dances across the sky!' };
+      return { ico: 'butterfly', title: 'Shinobu’s Wisteria Starlight Elixir!', effect: 'butterflies', desc: 'A swirl of violet-gold butterflies dances across the sky!' };
     }
     if (set.has('owl') && set.has('star')) {
-      return { ico: '🦉', title: 'Hogwarts Midnight Express Brew!', effect: 'owl', desc: 'Golden candles float upward and the Snowy Owl takes flight!' };
+      return { ico: 'owl', title: 'Hogwarts Midnight Express Brew!', effect: 'owl', desc: 'Golden candles float upward and the Snowy Owl takes flight!' };
     }
     if (set.has('cocoa') && set.has('snow')) {
-      return { ico: '☕', title: 'Santa’s Cozy Marshmallow Potion!', effect: 'candles', desc: 'Warm golden sparkles & sweet winter magic fill the air!' };
+      return { ico: 'cocoa', title: 'Santa’s Cozy Marshmallow Potion!', effect: 'candles', desc: 'Warm golden sparkles & sweet winter magic fill the air!' };
     }
     if (set.has('pine') && set.has('wisteria')) {
-      return { ico: '🌌', title: 'Aurora Forest Charm!', effect: 'aurora', desc: 'Violet-emerald Northern Lights illuminate the night!' };
+      return { ico: 'aurora', title: 'Aurora Forest Charm!', effect: 'aurora', desc: 'Violet-emerald Northern Lights illuminate the night!' };
     }
-    return { ico: '✨', title: 'Nala’s Wonder Sparkle Elixir!', effect: 'all', desc: 'Pure 2026 Christmas luck, laughter, and shooting stars!' };
+    return { ico: 'sparkle', title: 'Nala’s Wonder Sparkle Elixir!', effect: 'all', desc: 'Pure 2026 Christmas luck, laughter, and shooting stars!' };
   }
 
   ingBtns.forEach((btn) => {
@@ -1752,14 +1831,16 @@
         pickedIngs = [];
         pSlots.forEach(s => { s.textContent = '?'; s.classList.remove('filled'); });
         ingBtns.forEach(b => b.classList.remove('picked'));
+        cauldronEmoji.innerHTML = `<span class="hd-ico">${renderHdIcon('cauldron', 48)}</span>`;
       }
 
       const key = btn.dataset.ing;
       const ico = btn.dataset.ico;
+      const label = btn.dataset.label || key;
       pickedIngs.push(key);
       btn.classList.add('picked');
       const slot = pSlots[pickedIngs.length - 1];
-      slot.textContent = ico;
+      slot.innerHTML = `<span class="hd-ico">${renderHdIcon(ico, 22)}</span>`;
       slot.classList.add('filled');
 
       playSparkleChime(pickedIngs.length === 3);
@@ -1771,10 +1852,10 @@
       spawnSparkles(r.left + 20, r.top + 20, 14);
 
       if (pickedIngs.length < 3) {
-        potionResult.textContent = `Added ${ico}! Choose ${3 - pickedIngs.length} more ingredient(s)...`;
+        potionResult.textContent = `Added ${label}! Choose ${3 - pickedIngs.length} more ingredient(s)...`;
       } else {
         const res = brewPotion(pickedIngs);
-        cauldronEmoji.textContent = res.ico;
+        cauldronEmoji.innerHTML = `<span class="hd-ico">${renderHdIcon(res.ico, 48)}</span>`;
         potionResult.innerHTML = `<strong>${res.title}</strong><br>${res.desc}`;
         spawnSparkles(W / 2, H / 2, 34);
 
